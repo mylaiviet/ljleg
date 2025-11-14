@@ -4,7 +4,7 @@ alembic==1.12.1
 altair==5.5.0
 APScheduler==3.10.4
 annotated-types==0.7.0
-anyio==3.7.1
+anyio==4.11.0
 attrs==25.4.0
 bcrypt==4.1.1
 beautifulsoup4==4.14.2
