@@ -1,0 +1,307 @@
+# Generic Docker Build Configuration Template
+# Copy this file to your project root and customize for your needs
+#
+# Version: 1.0
+# Compatible with: Any Docker-based project
+
+# ==============================================================================
+# Project Metadata
+# ==============================================================================
+project:
+  name: "myproject"                    # Project name (used in image names, docs)
+  production_url: "https://myproject.com"  # Production domain
+  staging_url: "https://staging.myproject.com"  # Staging domain (optional)
+
+  # Port configuration
+  ports:
+    backend: 8000                      # Backend service port
+    frontend: 3000                     # Frontend service port
+
+  # Infrastructure (optional)
+  infrastructure:
+    provider: "aws"                    # aws, gcp, azure, or custom
+    region: "us-east-1"
+    registry: ""                       # Docker registry URL (e.g., ECR, Docker Hub)
+
+# ==============================================================================
+# Docker Images
+# ==============================================================================
+images:
+  # Backend image configuration
+  backend:
+    enabled: true
+    name: "myproject-backend"          # Image name
+    dockerfile: "backend/Dockerfile"   # Path to Dockerfile
+    context: "backend/"                # Build context directory
+    base_image: "python:3.11-slim"    # Base image (for documentation)
+    port: 8000                         # Container port
+
+    # Build arguments (passed with --build-arg)
+    build_args:
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"       # Auto-replaced during build
+      - name: "GIT_COMMIT"
+        value: "{{ git_commit }}"      # Auto-replaced during build
+      - name: "GIT_BRANCH"
+        value: "{{ git_branch }}"      # Auto-replaced during build
+
+    # Health check configuration
+    health_check:
+      enabled: true
+      endpoint: "/health"              # Health check URL path
+      interval: 30                     # Seconds between checks
+      timeout: 10                      # Timeout in seconds
+      retries: 3                       # Number of retries
+
+    # Required environment variables (runtime)
+    required_env_vars:
+      - DATABASE_URL                   # PostgreSQL connection string
+      - SECRET_KEY                     # JWT secret key
+
+    # Optional environment variables (runtime)
+    optional_env_vars:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_REGION
+      - S3_BUCKET_NAME
+
+  # Frontend image configuration
+  frontend:
+    enabled: true
+    name: "myproject-frontend"         # Image name
+    dockerfile: "frontend/Dockerfile.prod"  # Path to Dockerfile
+    context: "frontend/"               # Build context directory
+    base_image: "node:18-alpine"      # Base image (for documentation)
+    port: 3000                         # Container port
+
+    # Build arguments (CRITICAL for frontend)
+    build_args:
+      - name: "NEXT_PUBLIC_API_URL"    # Or REACT_APP_API_URL, VITE_API_URL
+        value: "{{ production_url }}/api"  # Auto-replaced from project.production_url
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"
+      - name: "GIT_COMMIT"
+        value: "{{ git_commit }}"
+      - name: "GIT_BRANCH"
+        value: "{{ git_branch }}"
+
+    # Health check configuration
+    health_check:
+      enabled: false                   # Frontend usually doesn't need health check
+      endpoint: "/"
+
+    # No runtime environment variables needed (all baked into build)
+    required_env_vars: []
+    optional_env_vars: []
+
+  # Additional services (add as needed)
+  # database:
+  #   enabled: false
+  #   name: "myproject-db"
+  #   dockerfile: "db/Dockerfile"
+  #   context: "db/"
+  #   port: 5432
+
+# ==============================================================================
+# Validation Rules
+# ==============================================================================
+validation:
+  # Required files that must exist before build
+  required_files:
+    - "backend/Dockerfile"
+    - "frontend/Dockerfile.prod"
+    - "docker-compose.prod.yml"
+    - "backend/requirements.txt"       # or package.json for Node.js
+    - "frontend/package.json"
+
+  # Files that should be in .dockerignore
+  dockerignore_must_exclude:
+    - ".env"
+    - ".env.local"
+    - ".env.*.local"
+    - "*.pem"
+    - "*.key"
+    - "__pycache__"                    # Python
+    - "node_modules"                   # Node.js
+    - ".venv"                          # Python
+    - "venv"                           # Python
+
+  # Patterns to detect in production builds (will fail validation)
+  production_forbidden_patterns:
+    - "localhost:8000"
+    - "localhost:3000"
+    - "127.0.0.1"
+    - "http://localhost"
+
+  # Minimum disk space required (GB)
+  min_disk_space_gb: 5
+
+  # Minimum Docker version
+  min_docker_version: "20.10.0"
+
+  # Minimum Docker Compose version
+  min_compose_version: "1.29.0"
+
+# ==============================================================================
+# Build Configuration
+# ==============================================================================
+build:
+  # Tagging strategy
+  tags:
+    - "latest"                         # Always tag as latest
+    - "{{ timestamp }}"                # Tag with build timestamp
+    - "{{ git_commit }}"               # Tag with git commit hash
+
+  # Build options
+  options:
+    no_cache: false                    # Set to true to disable layer caching
+    pull: true                         # Always pull latest base image
+    compress: true                     # Compress build context
+
+  # Post-build actions
+  post_build:
+    verify_image: true                 # Run post-build verification
+    scan_security: false               # Run security scan (requires Trivy)
+    generate_report: true              # Generate build report
+
+  # Save images as tar files (for EC2 upload)
+  save_tar:
+    enabled: false                     # Set to true to save images
+    compress: true                     # Compress tar files
+    output_dir: "."                    # Where to save tar files
+
+# ==============================================================================
+# Deployment Configuration
+# ==============================================================================
+deployment:
+  # Backup strategy
+  backup:
+    enabled: true                      # Always backup before deployment
+    tag_prefix: "backup-"              # Prefix for backup tags
+    keep_last_n: 5                     # Number of backups to keep
+
+  # Rollback strategy
+  rollback:
+    enabled: true                      # Enable quick rollback
+    method: "tag"                      # tag, image-id, or timestamp
+
+  # Environment-specific settings
+  environments:
+    local:
+      api_url: "http://localhost:8000"
+      skip_validations: []             # No skipped validations
+
+    staging:
+      api_url: "{{ staging_url }}/api"
+      skip_validations:
+        - "localhost_check"            # May use localhost for local testing
+
+    production:
+      api_url: "{{ production_url }}/api"
+      skip_validations: []             # No skipped validations
+      require_approval: true           # Require manual approval
+
+# ==============================================================================
+# Monitoring & Alerting (Optional)
+# ==============================================================================
+monitoring:
+  enabled: false
+
+  # Health check endpoints
+  health_endpoints:
+    - name: "Backend Health"
+      url: "{{ production_url }}/api/health"
+      expected_status: 200
+      expected_body: '{"status":"healthy"}'
+
+    - name: "Frontend Health"
+      url: "{{ production_url }}/"
+      expected_status: 200
+
+  # Resource limits
+  resource_limits:
+    backend:
+      memory: "512M"
+      cpu: "0.5"
+    frontend:
+      memory: "256M"
+      cpu: "0.25"
+
+# ==============================================================================
+# Custom Scripts (Optional)
+# ==============================================================================
+scripts:
+  # Pre-build hooks
+  pre_build:
+    - name: "Run tests"
+      command: "pytest"
+      enabled: false
+      required: false
+
+  # Post-build hooks
+  post_build:
+    - name: "Update documentation"
+      command: "./scripts/update-docs.sh"
+      enabled: false
+      required: false
+
+  # Pre-deployment hooks
+  pre_deploy:
+    - name: "Database migrations"
+      command: "alembic upgrade head"
+      enabled: false
+      required: true                   # Deployment fails if this fails
+
+  # Post-deployment hooks
+  post_deploy:
+    - name: "Smoke tests"
+      command: "./scripts/smoke-test.sh"
+      enabled: false
+      required: false
+
+# ==============================================================================
+# Notifications (Optional)
+# ==============================================================================
+notifications:
+  enabled: false
+
+  channels:
+    slack:
+      enabled: false
+      webhook_url: ""                  # Slack webhook URL
+      notify_on:
+        - build_start
+        - build_success
+        - build_failure
+        - deployment_start
+        - deployment_success
+        - deployment_failure
+
+    email:
+      enabled: false
+      recipients: []
+      notify_on:
+        - build_failure
+        - deployment_failure
+
+# ==============================================================================
+# Documentation Generation
+# ==============================================================================
+documentation:
+  # Auto-generate documentation from this config
+  auto_generate:
+    enabled: true
+    output_dir: "docs/"
+
+    templates:
+      - name: "Docker Rebuild Checklist"
+        template: "templates/CHECKLIST_TEMPLATE.md"
+        output: "docs/checklists/DOCKER_REBUILD_CHECKLIST.md"
+
+      - name: "Production Deployment Runbook"
+        template: "templates/RUNBOOK_TEMPLATE.md"
+        output: "docs/runbooks/PRODUCTION_DEPLOYMENT.md"
+
+      - name: "README Deployment Section"
+        template: "templates/README_DEPLOYMENT_SECTION.md"
+        output: "docs/generated/README_DEPLOYMENT.md"

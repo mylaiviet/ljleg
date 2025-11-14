@@ -1,0 +1,487 @@
+{
+  "test_date": "2025-11-09 09:30:08",
+  "test_subject": "Tricia Nguyen Documents",
+  "model_used": "anthropic.claude-3-haiku-20240307-v1:0",
+  "total_files": 15,
+  "correct": 10,
+  "incorrect": 4,
+  "errors": 1,
+  "accuracy": 0.7142857142857143,
+  "by_document_type": {
+    "control_substance": {
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    },
+    "other": {
+      "correct": 5,
+      "total": 9,
+      "accuracy": 0.5555555555555556
+    },
+    "dea": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "state_license": {
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    },
+    "cme": {
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "control_substance": {
+      "control_substance": 1
+    },
+    "other": {
+      "state_license": 4,
+      "other": 5
+    },
+    "dea": {
+      "dea": 2
+    },
+    "state_license": {
+      "state_license": 1
+    },
+    "cme": {
+      "cme": 1
+    }
+  },
+  "detailed_results": [
+    {
+      "filename": "BNDD.pdf",
+      "description": "Missouri Controlled Substance Registration (BNDD)",
+      "expected": "control_substance",
+      "predicted": "control_substance",
+      "confidence": 0.95,
+      "reasoning": "This document is a Missouri state controlled substances registration certificate. It has the key features required for this classification, including the 'Missouri Department of Health and Senior Services' header, the state seal, the Jefferson City, MO location, and the BNDD (Bureau of Narcotics and Dangerous Drugs) identifier.",
+      "visual_features": {
+        "header_text": [
+          "BUREAU OF NARCOTICS AND DANGEROUS DRUGS",
+          "MISSOURI DEPARTMENT OF HEALTH AND SENIOR SERVICES"
+        ],
+        "detected_logos": [
+          "Missouri state seal"
+        ],
+        "key_fields": [
+          "BNDD Number: 2500065000",
+          "CONTROLLED SUBSTANCES REGISTRATION"
+        ],
+        "detected_keywords": [
+          "MISSOURI",
+          "BNDD",
+          "CONTROLLED SUBSTANCES"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 7.979989051818848
+    },
+    {
+      "filename": "20251029_DEA-Reg-Receipt_W25158913C_20251029-171419164.pdf",
+      "description": "DEA Registration Application Receipt (NOT a certificate)",
+      "expected": "other",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "reasoning": "This document is a state medical license certificate issued by the Missouri Division of Professional Registration, as evidenced by the Missouri state seal, the header text 'APPLICATION FOR REGISTRATION UNDER CONTROLLED SUBSTANCES ACT OF 1970', and the license number '2500065000'.",
+      "visual_features": {
+        "header_text": [
+          "APPLICATION FOR REGISTRATION UNDER CONTROLLED SUBSTANCES ACT OF 1970"
+        ],
+        "detected_logos": [
+          "Missouri state seal"
+        ],
+        "key_fields": [
+          "State License No. 2500065000",
+          "Expire Date: 10-31-2026"
+        ],
+        "detected_keywords": [
+          "Missouri",
+          "Division of Professional Registration",
+          "Controlled Substances Act"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": false,
+      "processing_time": 6.647278308868408
+    },
+    {
+      "filename": "20251030_DEA-Cert-223_FN6220975_20251104-032418553.pdf",
+      "description": "DEA Certificate Schedule II-III",
+      "expected": "dea",
+      "predicted": "dea",
+      "confidence": 0.99,
+      "reasoning": "DEA certificate detected via pattern matching (4/4 key patterns found: USDOJ, DEA, Washington DC, Registration Certificate)",
+      "visual_features": {
+        "header_text": [
+          "CONTROLLED SUBSTANCE REGISTRATION CERTIFICATE"
+        ],
+        "detected_logos": [
+          "Federal DEA seal"
+        ],
+        "key_fields": [
+          "USDOJ",
+          "DEA",
+          "Washington D.C. 20537"
+        ],
+        "detected_keywords": [
+          "DRUG ENFORCEMENT ADMINISTRATION",
+          "CONTROLLED SUBSTANCE"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 0.7997021675109863
+    },
+    {
+      "filename": "20251030_DEA-Cert-223_FN6220975_20251105-060535469.pdf",
+      "description": "DEA Certificate Schedule II-III (duplicate)",
+      "expected": "dea",
+      "predicted": "dea",
+      "confidence": 0.99,
+      "reasoning": "DEA certificate detected via pattern matching (4/4 key patterns found: USDOJ, DEA, Washington DC, Registration Certificate)",
+      "visual_features": {
+        "header_text": [
+          "CONTROLLED SUBSTANCE REGISTRATION CERTIFICATE"
+        ],
+        "detected_logos": [
+          "Federal DEA seal"
+        ],
+        "key_fields": [
+          "USDOJ",
+          "DEA",
+          "Washington D.C. 20537"
+        ],
+        "detected_keywords": [
+          "DRUG ENFORCEMENT ADMINISTRATION",
+          "CONTROLLED SUBSTANCE"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 0.9473042488098145
+    },
+    {
+      "filename": "Missouri Medical License.png",
+      "description": "Missouri State Medical License",
+      "expected": "state_license",
+      "predicted": "state_license",
+      "confidence": 0.98,
+      "reasoning": "This document is clearly a state medical license issued by the Missouri Division of Professional Registration. It contains a state seal, license number, and all key information typically found on a state medical license including licensee name, profession, license number, and expiration date.",
+      "visual_features": {
+        "header_text": [
+          "MISSOURI DIVISION OF PROFESSIONAL REGISTRATION"
+        ],
+        "detected_logos": [
+          "Missouri state seal"
+        ],
+        "key_fields": [
+          "License Number: 2020031811",
+          "Expiration Date: 1/31/2026"
+        ],
+        "detected_keywords": [
+          "Licensee Details",
+          "Medical Physician/Surgeon (M.D.)",
+          "Method of License: Exam"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 14.3651864528656
+    },
+    {
+      "filename": "ABIM IM.png",
+      "description": "ABIM Internal Medicine Board Certification (out of scope)",
+      "expected": "other",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "reasoning": "This document is a state medical license certificate issued by the American Board of Internal Medicine. It has all the key features of a state medical license, including the header 'The American Board of Internal Medicine', the state seal, the license holder's name, and the signatures of the Board of Directors.",
+      "visual_features": {
+        "header_text": [
+          "THE AMERICAN BOARD OF INTERNAL MEDICINE"
+        ],
+        "detected_logos": [
+          "American Board of Internal Medicine logo"
+        ],
+        "key_fields": [
+          "Tricia H. Nguyen",
+          "Internal Medicine"
+        ],
+        "detected_keywords": [
+          "state medical license",
+          "board of directors"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": false,
+      "processing_time": 11.354111909866333
+    },
+    {
+      "filename": "Geriatric Board.png",
+      "description": "Geriatric Medicine Board Certification (out of scope)",
+      "expected": "other",
+      "predicted": null,
+      "confidence": 0.0,
+      "reasoning": "Error: Failed to classify document: AWS Bedrock error: messages.0.content.0.image.source.base64: image exceeds 5 MB maximum: 5477592 bytes > 5242880 bytes",
+      "visual_features": {},
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": false,
+      "processing_time": 8.255589008331299
+    },
+    {
+      "filename": "Fellowship Cert.png",
+      "description": "Fellowship Completion Certificate",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.9,
+      "reasoning": "This document appears to be a fellowship certificate from the University of Missouri-Kansas City School of Medicine. The header contains the university name and the term 'Affiliated Hospitals', indicating this is a certificate from the academic institution rather than a state medical board. The text and signatures also indicate this is a fellowship completion certificate, which would be classified as 'other' rather than a core credential type.",
+      "visual_features": {
+        "header_text": [
+          "University of Missouri-Kansas City",
+          "School of Medicine",
+          "Affiliated Hospitals"
+        ],
+        "detected_logos": [
+          "University seal"
+        ],
+        "key_fields": [
+          "Tricia Huong Nguyen, M.D., MBA",
+          "Fellowship in Geriatric Medicine",
+          "12 months ending on the 31st day of October, 2021"
+        ],
+        "detected_keywords": [
+          "Fellowship",
+          "Geriatric Medicine"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 13.443559408187866
+    },
+    {
+      "filename": "Medical School.png",
+      "description": "Medical School Diploma (out of scope)",
+      "expected": "other",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "reasoning": "This document appears to be a state medical license certificate issued by the Missouri Division of Professional Registration. It includes the Missouri state seal, the graduate's name, and the text indicating the completion of the required course of study for the Doctor of Medicine degree.",
+      "visual_features": {
+        "header_text": [
+          "The Curators of the University of Missouri"
+        ],
+        "detected_logos": [
+          "Missouri state seal"
+        ],
+        "key_fields": [
+          "Tricia Huong Nguyen, BS",
+          "Doctor of Medicine"
+        ],
+        "detected_keywords": [
+          "Missouri",
+          "Division of Professional Registration",
+          "Doctor of Medicine"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": false,
+      "processing_time": 5.899521350860596
+    },
+    {
+      "filename": "THE UNIVERSITY OF TENNESSEE.pdf",
+      "description": "University of Tennessee Medical Diploma (out of scope)",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.98,
+      "reasoning": "This document is a certificate issued by a university (The University of Tennessee Health Science Center) for completion of a medical residency program. It is not a state medical license, DEA certificate, controlled substance registration, or CME certificate. University-issued certificates are classified as 'other'.",
+      "visual_features": {
+        "header_text": [
+          "THE UNIVERSITY OF TENNESSEE HEALTH SCIENCE CENTER",
+          "COLLEGE OF MEDICINE"
+        ],
+        "detected_logos": [
+          "University seal (faintly visible)"
+        ],
+        "key_fields": [
+          "Resident in Medicine and Pediatrics",
+          "June 23, 1996 - June 30, 2000"
+        ],
+        "detected_keywords": [
+          "University of Tennessee",
+          "Health Science Center",
+          "College of Medicine",
+          "Resident"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 34.470049142837524
+    },
+    {
+      "filename": "Nguyen certificate UTHSC.pdf",
+      "description": "UTHSC Residency Certificate (out of scope)",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.95,
+      "reasoning": "This document is a residency certificate issued by the University of Tennessee Health Science Center, which is a university institution and not a state medical board. Therefore, it is classified as an 'other' type of medical credential rather than a state medical license.",
+      "visual_features": {
+        "header_text": [
+          "THE UNIVERSITY OF TENNESSEE",
+          "HEALTH SCIENCE CENTER",
+          "COLLEGE OF MEDICINE",
+          "DEPARTMENT OF MEDICINE AND DEPARTMENT OF PEDIATRICS"
+        ],
+        "detected_logos": [
+          "University logo"
+        ],
+        "key_fields": [
+          "Tricia Huong Nguyen, M.D.",
+          "Resident in Medicine and Pediatrics",
+          "June 23, 1996 - June 30, 2000"
+        ],
+        "detected_keywords": [
+          "university",
+          "residency"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 15.163809061050415
+    },
+    {
+      "filename": "Residency and Internship.png",
+      "description": "Residency/Internship Completion Certificate",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.95,
+      "reasoning": "This document appears to be a medical residency certificate issued by the University of Tennessee Health Science Center, which does not meet the criteria for any of the core document types. The header, issuing authority, and format indicate this is a university-issued residency completion certificate, which should be classified as 'other'.",
+      "visual_features": {
+        "header_text": [
+          "THE UNIVERSITY OF TENNESSEE HEALTH SCIENCE CENTER",
+          "COLLEGE OF MEDICINE",
+          "DEPARTMENT OF MEDICINE AND DEPARTMENT OF PEDIATRICS"
+        ],
+        "detected_logos": [
+          "University of Tennessee seal"
+        ],
+        "key_fields": [
+          "Tricia Huong Nguyen, M.D.",
+          "Resident in Medicine and Pediatrics",
+          "June 23, 1996 - June 30, 2000"
+        ],
+        "detected_keywords": [
+          "University",
+          "Residency",
+          "Medicine",
+          "Pediatrics"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 18.385907411575317
+    },
+    {
+      "filename": "Continuing Medical Education (CME) _ ACP Online.pdf",
+      "description": "CME Certificate from ACP Online",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by the American College of Physicians (ACP). It contains the key features required for a CME classification, including the 'AMA PRA Category 1 Credit\u2122' designation, the total number of credits earned, and the issuing organization's logo and branding.",
+      "visual_features": {
+        "header_text": [
+          "Continuing Medical Education",
+          "Transcript of Earned Credits"
+        ],
+        "detected_logos": [
+          "American College of Physicians (ACP) logo"
+        ],
+        "key_fields": [
+          "Total Credits: 57.5",
+          "PHYSICIAN: Tricia Nguyen, MD",
+          "ACP #01498716",
+          "8807 NE 89th St, Kansas City, MO 64157-8578"
+        ],
+        "detected_keywords": [
+          "AMA PRA Category 1 Credit\u2122",
+          "Continuing Medical Education"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 6.949048280715942
+    },
+    {
+      "filename": "Tricia Drivers License Mo exp 2031.pdf",
+      "description": "Missouri Driver's License (out of scope)",
+      "expected": "other",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "reasoning": "This appears to be a Missouri state medical license certificate. It has the key features of a state-issued medical license, including the 'Missouri Division of Professional Registration' header, the Missouri state seal, the license number, and the physician's name and address.",
+      "visual_features": {
+        "header_text": [
+          "MISSOURI",
+          "DRIVER LICENSE"
+        ],
+        "detected_logos": [
+          "Missouri state seal"
+        ],
+        "key_fields": [
+          "NGUYEN, TRICIA HONG THI",
+          "6/11/1972",
+          "KANSAS CITY, MO 64147",
+          "License #01142660-1"
+        ],
+        "detected_keywords": [
+          "state medical license",
+          "Missouri Division of Professional Registration"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": false,
+      "processing_time": 4.942540407180786
+    },
+    {
+      "filename": "Trica Nguyen Photo.jpeg",
+      "description": "Profile photo (not a document)",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.99,
+      "reasoning": "This image is a professional portrait photograph of a woman. It does not contain any text or features related to medical credentials, licenses, or certificates. The classification is 'other' because it's simply a headshot photo, which falls under the 'other' category in the decision tree.",
+      "visual_features": {
+        "header_text": [],
+        "detected_logos": [],
+        "key_fields": [],
+        "detected_keywords": [
+          "portrait",
+          "photograph",
+          "headshot"
+        ]
+      },
+      "secondary_type": null,
+      "secondary_confidence": null,
+      "correct": true,
+      "processing_time": 11.647163152694702
+    }
+  ],
+  "avg_processing_time": 10.928226453917366,
+  "min_processing_time": 0.7997021675109863,
+  "max_processing_time": 34.470049142837524
+}

@@ -1,0 +1,2 @@
+Auth_Type,Purpose,Generation_Location,Storage_Location,Expiry_Time,Rotation_Policy
+JWT_Access_Token,User authentication for API requests,backend/app/core/security.py:84-102,httpOnly cookie; Authorization header,30 minutes,Generated on each login

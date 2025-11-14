@@ -1,0 +1,65 @@
+version: 1.0
+last_synced: 2025-11-04T00:00:00-06:00
+
+# Module API contracts
+modules:
+  auth:
+    api_contract: v1.0
+    backend_version: v1.0
+    frontend_expects: v1.0
+    owner: claude_code
+    consumers: [cursor_ai]
+    last_updated: 2025-11-04
+    breaking_changes: false
+
+  cme_activities:
+    api_contract: v1.0
+    backend_version: v1.0
+    frontend_expects: v1.0
+    owner: claude_code
+    consumers: [cursor_ai]
+    last_updated: 2025-11-04
+    breaking_changes: false
+
+  licenses:
+    api_contract: v1.0
+    backend_version: v1.0
+    frontend_expects: v1.0
+    owner: claude_code
+    consumers: [cursor_ai]
+    last_updated: 2025-11-04
+    breaking_changes: false
+
+  dashboard:
+    api_contract: v1.0
+    backend_version: v1.0
+    frontend_expects: v1.0
+    owner: claude_code
+    consumers: [cursor_ai]
+    last_updated: 2025-11-04
+    breaking_changes: false
+
+  ai_upload:
+    api_contract: v1.0
+    backend_version: v1.0
+    frontend_expects: v1.0
+    owner: claude_code
+    consumers: [cursor_ai]
+    last_updated: 2025-11-04
+    breaking_changes: false
+
+# Sync policy
+sync_policy:
+  - rule: "Flag drift if backend contract version != frontend expected version"
+  - rule: "Require integration tests after any version bump"
+  - rule: "Breaking changes require both agents to coordinate"
+  - rule: "Document all breaking changes in MODULE-README.md"
+
+# Integration testing requirements
+integration_tests:
+  required_for:
+    - "Backend version bump"
+    - "Frontend version bump"
+    - "Breaking changes"
+  location: "tests/integration/"
+  run_before_merge: true

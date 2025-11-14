@@ -1,0 +1,4 @@
+Task_ID,Task_Name,Description,Agent,Status,Priority,Dependencies,Module,Estimated_Hours,Created_At,Updated_At,Owner
+TASK-001,Test Task 1,Description 1,Claude Code,✅ Completed,🔴 Critical,None,Core,2,2025-11-10 10:00:00 CST,2025-11-10 12:00:00 CST,Claude Code
+TASK-002,Test Task 2,Description 2,Cursor AI,In Progress,🟡 High,TASK-001,Frontend,3,2025-11-10 10:00:00 CST,2025-11-10 10:00:00 CST,Cursor AI
+TASK-003,Test Task 3,Description 3,Claude Code,Planned,🟢 Medium,None,Backend,1,2025-11-10 10:00:00 CST,2025-11-10 10:00:00 CST,Claude Code

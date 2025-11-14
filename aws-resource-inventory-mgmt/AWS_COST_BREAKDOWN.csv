@@ -1,0 +1,23 @@
+Project,Cost_Category,Resource_Type,Resource_Name,Monthly_Cost_USD,Annual_Cost_USD,Cost_Driver,Optimization_Opportunity,Priority,Notes
+CredentialMate,Compute,EC2,t3.small instance,15.00,180.00,Always-on instance,Consider reserved instance or stop when not needed,Medium,"Running 24/7. $0.0208/hour * 730 hours"
+CredentialMate,Database,RDS,credentialmate-db (db.t3.micro),12.00,144.00,Database instance + storage,Consider Aurora Serverless or stop dev instances,Medium,"Single-AZ PostgreSQL 15.8, 20GB storage"
+CredentialMate,Storage,EBS,vol-0ed0662555378a42f,2.00,24.00,20GB gp3 volume,Monitor actual usage,Low,"$0.08/GB-month * 20GB + IOPS. Contains Docker images."
+CredentialMate,Storage,S3,credentialmate-documents,0.00,0.00,Empty bucket,N/A,N/A,No data stored
+CredentialMate,Storage,S3,credentialmate-backups,0.00,0.00,Empty bucket,N/A,N/A,No data stored
+CredentialMate,Storage,ECR,cdk-container-assets,0.00,0.00,Empty repository,Delete unused repository,Low,Can be deleted
+CredentialMate,Networking,Data Transfer,Outbound data,2.00,24.00,Internet egress,Monitor traffic patterns,Low,Estimated $0.09/GB
+CredentialMate,TOTAL,ALL,CredentialMate Total,31.00,372.00,,,,"Monthly: $31, Annual: $372"
+KareMatch,Database,RDS,karematch-production-db (db.t4g.micro),12.00,144.00,Database instance + storage,Consider Aurora Serverless,Medium,"Single-AZ PostgreSQL 15.14, 20GB storage, Deletion protection ON"
+KareMatch,Networking,NAT Gateway,nat-gateway-1,32.00,384.00,Always-on NAT + data processing,**HIGH COST** - Consider alternatives,Critical,"$0.045/hour * 730 hours + data charges. Biggest cost driver!"
+KareMatch,Networking,NAT Gateway,nat-gateway-2,32.00,384.00,Always-on NAT + data processing,**HIGH COST** - Consolidate or use VPC endpoints,Critical,"$0.045/hour * 730 hours + data charges. Biggest cost driver!"
+KareMatch,Storage,ECR,karematch-lambda (50 images),2.10,25.20,10.5GB of images,Clean up old/unused images,High,"$0.10/GB-month * 10.5GB. 50 images is excessive."
+KareMatch,Compute,Lambda,Lambda executions,5.00,60.00,Function invocations + duration,Monitor unused functions,Low,Estimated based on serverless architecture
+KareMatch,Networking,Data Transfer,Outbound data,3.00,36.00,Internet egress through NAT,Optimize data transfer,Medium,Estimated $0.09/GB
+KareMatch,TOTAL,ALL,KareMatch Total,86.10,1033.20,,,,"Monthly: $86.10, Annual: $1,033.20. NAT Gateways = 74% of cost!"
+OpenEMR,Unknown,Unknown,All resources,0.00,0.00,No tagged resources,Audit and tag all resources,High,NEEDS VERIFICATION - costs may exist but untracked
+ACCOUNT,TOTAL,ALL,Total AWS Account,117.10,1405.40,,,,Estimated monthly: $117.10 | Annual: $1,405.40
+ACCOUNT,OPTIMIZATION,NAT Gateways,Replace with VPC Endpoints,-64.00,-768.00,Switch to VPC endpoints for AWS services,Replace NAT Gateways,Critical,"Could save $64/month by using VPC endpoints instead of NAT gateways for AWS service access"
+ACCOUNT,OPTIMIZATION,ECR Cleanup,Delete old images,-1.50,-18.00,Remove unused/old Docker images,Clean up ECR repository,High,"Remove 15-20 old images from KareMatch ECR, keep only latest 5-10"
+ACCOUNT,OPTIMIZATION,Reserved Instances,1-year RI for EC2,-5.00,-60.00,Reserved instance savings,Purchase reserved instance,Medium,Could save ~33% on EC2 with 1-year reserved instance
+ACCOUNT,OPTIMIZATION POTENTIAL,ALL,Total Savings Opportunity,-70.50,-846.00,,,,"Potential monthly savings: $70.50 (60% reduction!)"
+ACCOUNT,OPTIMIZED TOTAL,ALL,Optimized Monthly Cost,46.60,559.40,,,,"After optimizations: Monthly $46.60, Annual $559.40"

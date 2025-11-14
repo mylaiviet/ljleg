@@ -1,0 +1,10 @@
+document_type,total_attempts,successes,failures,accuracy,avg_confidence,avg_processing_time,common_error
+control_substance,2,2,0,100.0%,0.95,5.55s,None
+dea,6,5,1,33.3%,0.79,4.25s,misclassification
+state_license,2,2,0,100.0%,0.95,3.38s,None
+board_certification,4,2,2,50.0%,0.47,2.54s,image_size
+other,6,5,1,33.3%,0.78,3.30s,misclassification
+diploma,6,6,0,33.3%,0.95,8.78s,misclassification
+cme,2,2,0,100.0%,0.95,4.04s,None
+drivers_license,2,2,0,100.0%,0.95,2.10s,None
+OVERALL,30,26,4,53.3%,0.82,4.61s,misclassification

@@ -1,0 +1,136 @@
+AUTH MECHANISM ANALYSIS: CredentialMate Authentication System
+
+1. JWT_ACCESS_TOKEN
+Type: JWT,Purpose: User authentication for API requests
+Generation: backend/app/core/security.py:84-102
+Storage: httpOnly cookie; Authorization header
+Expiry: 30 minutes
+Rotation: Generated on each login; Refreshed via refresh token endpoint
+Secure Storage: HS256 signed with SECRET_KEY; Includes JTI for revocation; Claims: sub, email, exp, iat, type, jti
+HIPAA: HIPAA-008 XSS protection via httpOnly; HIPAA-005 revocable via token_blacklist; HIPAA-001 logged to audit trail
+
+2. JWT_REFRESH_TOKEN
+Type: JWT,Purpose: Get new access token without re-authentication
+Generation: backend/app/core/security.py:106-124
+Storage: httpOnly cookie; Not in response body
+Expiry: 7 days
+Rotation: Issued with each login; New token on each refresh
+Secure Storage: HS256 signed with SECRET_KEY; Includes JTI; Claims: sub, exp, iat, type, jti
+HIPAA: HIPAA-005 session extension; HIPAA-001 refresh logged; Enforces max session duration
+
+3. HTTPONLY_COOKIE_ACCESS
+Type: HTTP Cookie,Purpose: XSS-protected auth token delivery
+Generation: backend/app/routers/auth.py:113-125
+Storage: Browser httpOnly cookie; Set-Cookie header
+Expiry: 30 minutes
+Rotation: Set on login; Cleared on logout with Max-Age=0
+Secure Storage: httponly=True; secure=production; samesite=strict; max_age=1800; path=/
+HIPAA: HIPAA-008 XSS protection; CSRF Protection via SameSite; HTTPS-only in production
+
+4. HTTPONLY_COOKIE_REFRESH
+Type: HTTP Cookie,Purpose: Secure refresh token delivery
+Generation: backend/app/routers/auth.py:127-138
+Storage: Browser httpOnly cookie; Set-Cookie header
+Expiry: 7 days
+Rotation: Set on login; Cleared on logout with Max-Age=0
+Secure Storage: httponly=True; secure=production; samesite=strict; max_age=604800; path=/
+HIPAA: HIPAA-008 XSS protection; CSRF protection; HTTPS-only in production
+
+5. TOKEN_BLACKLIST
+Type: Database Revocation List,Purpose: Session termination and token revocation
+Generation: backend/app/services/token_blacklist.py
+Storage: PostgreSQL table: token_blacklist; Indexed on token_jti
+Expiry: Same as original token expiry
+Rotation: Tokens added on logout; Expired tokens cleaned up daily
+Secure Storage: UUID primary key; token_jti unique index; expires_at indexed; user_id indexed; reason field
+HIPAA: HIPAA-005 immediate revocation; HIPAA-001 reason logged; Cleanup prevents unbounded growth; <5ms lookups
+
+6. PASSWORD_RESET_TOKEN
+Type: Single-use Token,Purpose: Secure password reset without authentication
+Generation: backend/app/models/password_reset.py
+Storage: PostgreSQL password_reset_tokens table; Sent via email
+Expiry: 1 hour
+Rotation: Single-use flag; Old tokens invalidated on new request
+Secure Storage: 64-char cryptographically secure random (secrets.token_urlsafe); UNIQUE index; expires_at indexed
+HIPAA: HIPAA-001 all attempts logged; HIPAA-007 no password/NPI in email; Single-use prevents replay; Rate limited 3/hour
+
+7. SESSION_TIMEOUT_INACTIVITY
+Type: Token Expiry,Purpose: Automatic logout after inactivity
+Generation: Core token expiry mechanism
+Storage: Token expiration in JWT exp claim
+Expiry: 30 minutes access token
+Rotation: New token on refresh; Inactivity timeout via expiry
+Secure Storage: Access tokens expire after 30 min; User must refresh to continue; Max session 7 days
+HIPAA: HIPAA-005 45 CFR 164.308(a)(5)(ii)(D) Automatic Logoff; Server-side enforcement
+
+8. AUTO_LOGOUT_MECHANISM
+Type: Session Termination,Purpose: Force logout on request or system trigger
+Generation: backend/app/routers/auth.py:240-286
+Storage: Token blacklist; Cookie removal (Max-Age=0)
+Expiry: Immediate
+Rotation: Triggered by logout; token expiration; admin revocation; password reset
+Secure Storage: Extract token; decode for jti and expiration; add to blacklist; clear cookies with Max-Age=0
+HIPAA: HIPAA-005 automatic logoff; HIPAA-001 logout event logged with timestamp and reason
+
+9. RATE_LIMITING_LOGIN
+Type: IP-based Rate Limit,Purpose: Prevent brute force password attacks
+Generation: backend/app/core/rate_limit.py
+Storage: slowapi limiter; In-memory storage (memory://)
+Expiry: Per-request; Resets every 15 minutes
+Rotation: 5 login attempts per 15 minutes per IP address
+Secure Storage: Storage memory://; Key get_remote_address; Headers enabled for client awareness
+HIPAA: HIPAA-002 prevents brute force; HIPAA-001 violations logged; Protects credential guessing
+
+10. RATE_LIMITING_REGISTER
+Type: IP-based Rate Limit,Purpose: Prevent spam account creation
+Generation: backend/app/routers/auth.py:48-49
+Storage: slowapi limiter; In-memory storage
+Expiry: Per-request; Resets hourly
+Rotation: 3 registrations per hour per IP address
+Secure Storage: In-memory; IP address keying; Headers enabled
+HIPAA: HIPAA-002 prevents abuse; Audit logs excessive attempts; Prevents enumeration
+
+11. RATE_LIMITING_REFRESH
+Type: IP-based Rate Limit,Purpose: Prevent token brute force attacks
+Generation: backend/app/routers/auth.py:163
+Storage: In-memory storage via slowapi; Per IP address
+Expiry: Per-request; Resets every minute
+Rotation: 10 refresh attempts per minute per IP address
+Secure Storage: In-memory; IP address key; Headers enabled
+HIPAA: HIPAA-002 prevents token brute force; Detects session hijacking attempts
+
+12. AUDIT_LOGGING_AUTH
+Type: Database Audit Log,Purpose: Comprehensive authentication event tracking
+Generation: backend/app/services/audit_service.py
+Storage: PostgreSQL audit_log table; Indexed by user_id; created_at timestamp
+Expiry: N/A - Permanent audit trail (6 year retention minimum)
+Rotation: Logs retained per data retention policy
+Secure Storage: Fields: user_id, user_email, user_role, action_type, ip_address, user_agent, endpoint, http_method, request_id, status, timestamp
+HIPAA: HIPAA-001 45 CFR 164.312(b); All auth events logged; Immutable audit trail; Enables incident investigation
+
+13. FIELD_LEVEL_ENCRYPTION
+Type: AES Encryption,Purpose: NPI and SSN field encryption
+Generation: backend/app/services/encryption_service.py
+Storage: Database user table; npi_encrypted and ssn_encrypted (LargeBinary)
+Expiry: N/A - Static encryption
+Rotation: N/A - Always encrypted; No plaintext storage
+Secure Storage: NPI 10-digit format; SSN XXX-XX-XXXX format; Key from AWS Secrets Manager; Transparent properties
+HIPAA: HIPAA-007 field-level encryption required; HIPAA-004 keys via AWS Secrets Manager; All access logged; DBAs cannot read plaintext
+
+14. CORS_SECURITY
+Type: Origin Control,Purpose: Cross-Origin Request protection
+Generation: backend/app/core/config.py:41-49
+Storage: Config CORS_ORIGINS comma-separated list; FastAPI CORS middleware
+Expiry: N/A - Static configuration
+Rotation: Dev: localhost:3000/3001; Prod: explicit .env
+Secure Storage: Middleware enforces origin validation; No unauthorized domain requests; SameSite cookies additional CSRF
+HIPAA: HIPAA-014 prevents XSS via cross-origin; Production explicit whitelist; No wildcards
+
+15. SECURITY_HEADERS
+Type: HTTP Headers,Purpose: HTTP security header enforcement
+Generation: backend/app/middleware/security_headers.py
+Storage: Response headers on all HTTP responses; Per-request
+Expiry: N/A - Response headers; Per-request
+Rotation: N/A - Set once per response
+Secure Storage: X-Content-Type-Options nosniff; X-Frame-Options DENY; X-XSS-Protection 1; HSTS max-age 1 year; CSP; Referrer-Policy
+HIPAA: HIPAA-006 security misconfiguration prevention; Prevents clickjacking; HSTS enforces HTTPS; CSP restricts XSS

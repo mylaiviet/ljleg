@@ -1,0 +1,232 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate SNS Webhook API
+  description: AWS SNS webhook endpoints for email bounce and complaint notifications
+  version: 1.0.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: notification_service
+  x-compliance:
+    - HIPAA 45 CFR 164.312(b) - Audit Controls
+    - SOC 2 CC7.2 - System Monitoring
+
+servers:
+  - url: http://localhost:8000
+    description: Local development
+  - url: https://credentialmate.com
+    description: Production
+
+paths:
+  /webhooks/sns/bounce:
+    post:
+      summary: Process email bounce notifications
+      operationId: processBounceNotification
+      description: Handle AWS SNS notifications for email bounces (hard/soft bounces)
+      tags:
+        - SNS Webhooks
+      x-auth-required: false
+      x-signature-validation: SNS message signature (optional)
+      x-rate-limit: 1000/min
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SNSNotification'
+          text/plain:
+            schema:
+              type: string
+              description: Raw SNS notification payload
+      responses:
+        '200':
+          description: Bounce notification processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Bounce notification processed"
+                  notification_id:
+                    type: string
+                    format: uuid
+                    description: ID of cancelled notification (if found)
+        '400':
+          description: Invalid SNS notification format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /webhooks/sns/complaint:
+    post:
+      summary: Process email complaint notifications
+      operationId: processComplaintNotification
+      description: Handle AWS SNS notifications for email complaints (spam reports)
+      tags:
+        - SNS Webhooks
+      x-auth-required: false
+      x-signature-validation: SNS message signature (optional)
+      x-rate-limit: 1000/min
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SNSNotification'
+          text/plain:
+            schema:
+              type: string
+              description: Raw SNS notification payload
+      responses:
+        '200':
+          description: Complaint notification processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Complaint notification processed"
+                  notification_id:
+                    type: string
+                    format: uuid
+                    description: ID of cancelled notification (if found)
+        '400':
+          description: Invalid SNS notification format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    SNSNotification:
+      type: object
+      description: AWS SNS notification message structure
+      required:
+        - Type
+        - MessageId
+      properties:
+        Type:
+          type: string
+          enum: [Notification, SubscriptionConfirmation, UnsubscribeConfirmation]
+          description: SNS message type
+        MessageId:
+          type: string
+          description: Unique message identifier
+        TopicArn:
+          type: string
+          description: ARN of SNS topic
+          example: "arn:aws:sns:us-east-1:123456789012:credentialmate-email-events"
+        Message:
+          type: string
+          description: JSON-encoded bounce/complaint message
+        Timestamp:
+          type: string
+          format: date-time
+          description: Message timestamp (ISO 8601)
+        SignatureVersion:
+          type: string
+          description: Signature version
+          example: "1"
+        Signature:
+          type: string
+          description: Message signature for verification
+        SigningCertURL:
+          type: string
+          format: uri
+          description: URL to AWS signing certificate
+          example: "https://sns.us-east-1.amazonaws.com/cert.pem"
+        SubscribeURL:
+          type: string
+          format: uri
+          description: Subscription confirmation URL (for SubscriptionConfirmation type)
+        Token:
+          type: string
+          description: Subscription confirmation token
+
+    BounceMessage:
+      type: object
+      description: SES bounce notification payload (inside SNS Message field)
+      properties:
+        notificationType:
+          type: string
+          enum: [Bounce]
+        bounce:
+          type: object
+          properties:
+            bounceType:
+              type: string
+              enum: [Undetermined, Permanent, Transient]
+              description: Hard bounce (Permanent) or soft bounce (Transient)
+            bouncedRecipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: string
+                    format: email
+                  action:
+                    type: string
+                  status:
+                    type: string
+                  diagnosticCode:
+                    type: string
+            timestamp:
+              type: string
+              format: date-time
+            feedbackId:
+              type: string
+
+    ComplaintMessage:
+      type: object
+      description: SES complaint notification payload (inside SNS Message field)
+      properties:
+        notificationType:
+          type: string
+          enum: [Complaint]
+        complaint:
+          type: object
+          properties:
+            complainedRecipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: string
+                    format: email
+            timestamp:
+              type: string
+              format: date-time
+            feedbackId:
+              type: string
+            complaintFeedbackType:
+              type: string
+              enum: [abuse, auth-failure, fraud, not-spam, other, virus]
+
+  responses:
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string

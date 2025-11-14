@@ -1,0 +1,99 @@
+# ============================================================================
+# CredentialMate Frontend Production Dockerfile
+# ============================================================================
+# This Dockerfile builds the Next.js frontend for production deployment.
+# It uses a multi-stage build to optimize image size.
+#
+# CRITICAL CONFIGURATION NOTES:
+# -----------------------------
+# 1. NEVER copy .env.local into this image - it contains localhost URLs!
+# 2. ALWAYS use build arguments (ARG) for environment variables
+# 3. NEXT_PUBLIC_* variables are baked into the build at build-time
+# 4. The .dockerignore file MUST exclude all .env* files
+#
+# Common Mistakes to Avoid:
+# -------------------------
+# ❌ WRONG: COPY .env.local .
+# ✅ RIGHT: Use ARG NEXT_PUBLIC_API_URL with --build-arg
+#
+# ❌ WRONG: Default ARG value contains localhost
+# ✅ RIGHT: Default ARG value uses production URL
+#
+# Build Instructions:
+# -------------------
+# For production:
+#   docker build -f frontend/Dockerfile.prod \
+#     --build-arg NEXT_PUBLIC_API_URL=https://credentialmate.com \
+#     -t credentialmate-frontend:latest \
+#     frontend/
+#
+# For staging:
+#   docker build -f frontend/Dockerfile.prod \
+#     --build-arg NEXT_PUBLIC_API_URL=https://staging.credentialmate.com \
+#     -t credentialmate-frontend:staging \
+#     frontend/
+#
+# Verification After Build:
+# -------------------------
+# Always verify the API URL is correct:
+#   docker run --rm credentialmate-frontend:latest sh -c 'echo $NEXT_PUBLIC_API_URL'
+#   docker run --rm credentialmate-frontend:latest sh -c 'grep -r "localhost:8000" /app/.next || echo "OK"'
+#
+# See: docs/checklists/DOCKER_REBUILD_CHECKLIST.md for full build process
+# ============================================================================
+
+# ============================================================================
+# Stage 1: Build
+# ============================================================================
+FROM node:18-alpine AS build
+
+WORKDIR /app
+
+# Build arguments for environment variables
+# IMPORTANT: These values are BAKED INTO THE BUILD and cannot be changed at runtime
+# Default value is for production - override with --build-arg for other environments
+ARG NEXT_PUBLIC_API_URL=https://credentialmate.com
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+
+# Build metadata (optional but recommended for tracking)
+ARG BUILD_DATE
+ARG GIT_COMMIT
+ARG GIT_BRANCH
+LABEL build.date="${BUILD_DATE}"
+LABEL git.commit="${GIT_COMMIT}"
+LABEL git.branch="${GIT_BRANCH}"
+
+# Install dependencies
+# Use npm ci for deterministic installs from package-lock.json
+COPY package*.json ./
+RUN npm ci
+
+# Copy source code
+# NOTE: .dockerignore excludes .env files to prevent accidental inclusion
+COPY . .
+
+# Build the Next.js application
+# This creates the optimized production build in .next/
+RUN npm run build
+
+# ============================================================================
+# Stage 2: Production Runtime
+# ============================================================================
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy only the necessary files from build stage
+COPY --from=build /app/.next ./.next
+COPY --from=build /app/package*.json ./
+COPY --from=build /app/next.config.js ./
+
+# Install only production dependencies
+RUN npm ci --only=production
+
+# Expose port 3000 (Next.js default)
+# Note: This is the container port, not the host port
+EXPOSE 3000
+
+# Start the Next.js production server
+CMD ["npm", "start"]

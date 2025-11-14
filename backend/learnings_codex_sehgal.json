@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "agent_name": "codex",
+    "timestamp": "2025-11-06T13:25:18.438330",
+    "total_documents": 1,
+    "successful_parses": 0,
+    "failed_parses": 1
+  },
+  "learnings": [
+    {
+      "filename": "AshokSehgalCME2.pdf",
+      "timestamp": "2025-11-06T13:25:14.303584",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 4970708,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": false,
+        "confidence_score": null,
+        "document_type": null
+      },
+      "error_info": {
+        "type": "exception",
+        "message": "\"Attempt to overwrite 'filename' in LogRecord\""
+      },
+      "ai_analysis": {
+        "reasoning": null,
+        "field_confidence": null,
+        "parsed_data_summary": null
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [
+          {
+            "type": "exception",
+            "exception_type": "KeyError",
+            "message": "\"Attempt to overwrite 'filename' in LogRecord\"",
+            "suggested_fix": "Add error handling for this case"
+          }
+        ],
+        "suggested_improvements": []
+      }
+    }
+  ]
+}

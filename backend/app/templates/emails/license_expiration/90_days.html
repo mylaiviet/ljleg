@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}License Renewal Reminder - 90 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <p>This is a friendly reminder that your <strong>{{ license_type }}</strong> in <strong>{{ state }}</strong> is due for renewal soon.</p>
+
+    <div class="info-box">
+        <p style="margin: 0;"><strong>License Expiration Date:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Days Remaining:</strong> {{ days_remaining }} days</p>
+    </div>
+
+    <p>You have plenty of time to complete your renewal, but we recommend starting the process early to avoid any last-minute complications.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Next Steps:</h3>
+    <ul>
+        <li>Review your license information in your dashboard</li>
+        <li>Check if you need any additional CME credits</li>
+        <li>Gather required documentation for renewal</li>
+        <li>Visit your state licensing board website to begin renewal</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ renewal_url|default('https://credentialmate.com/dashboard') }}" class="button">
+        View License Details
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        CredentialMate will continue to send you reminders as your expiration date approaches.
+        If you've already renewed, please update your license information in your dashboard.
+    </p>
+</div>
+{% endblock %}

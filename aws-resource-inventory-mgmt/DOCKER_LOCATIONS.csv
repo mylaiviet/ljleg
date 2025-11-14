@@ -1,0 +1,5 @@
+Project,Docker_Deployment_Type,Location,Resource_ID,Repository_Name,Image_Count,Total_Size_GB,Storage_Location,Container_Runtime,Deployment_Method,Monthly_Cost_Est,Notes
+CredentialMate,EC2-Hosted,EC2 Instance,i-0c0ab2d5900615cd6,N/A (Local),Unknown,~5-10,EBS Volume: vol-0ed0662555378a42f,Docker Compose,docker-compose.yml,$2.00 (EBS storage),"Images stored locally on EC2 EBS volume. Use 'docker images' on EC2 to inventory. NOT using ECR."
+CredentialMate,ECR (Unused),ECR Repository,cdk-hnb659fds-container-assets-051826703172-us-east-1,cdk-container-assets,0,0,ECR,N/A,N/A,$0,"Empty ECR repository created by CDK. Never used. Can be deleted."
+KareMatch,ECR,ECR Repository,karematch-karematch-lambda,karematch-lambda,50,10.5,ECR,AWS Lambda,Serverless,$2.10,"50 Docker images stored in ECR for Lambda functions. Images range 49MB-227MB. Regular cleanup recommended."
+OpenEMR,Unknown,Unknown,Unknown,N/A,Unknown,Unknown,Unknown,Unknown,Manual Install,Unknown,"No Docker deployment detected. Likely manual install or traditional deployment. NEEDS VERIFICATION."

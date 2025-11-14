@@ -1,0 +1,32 @@
+# WSL2 Configuration for CredentialMate Development
+# Location: C:\Users\<username>\.wslconfig
+# Created: 2025-11-11
+# Purpose: Enable Docker port forwarding to Windows host
+
+[wsl2]
+# Enable mirrored networking mode for proper Docker port forwarding
+# This allows Docker container ports to be accessible from Windows host
+# Reference: https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking
+networkingMode=mirrored
+
+# Enable DNS tunneling for better DNS resolution
+# Allows WSL2 to use Windows DNS settings
+dnsTunneling=true
+
+# Enable automatic memory reclaim when WSL2 VM memory is unused
+# Improves system performance by releasing memory back to Windows
+autoMemoryReclaim=gradual
+
+# Optional: Set memory limit for WSL2 VM (adjust based on your system)
+# memory=8GB
+
+# Optional: Set CPU limit (adjust based on your system cores)
+# processors=4
+
+# TROUBLESHOOTING:
+# If Docker ports are still not accessible after adding this file:
+# 1. Shutdown WSL2:   wsl --shutdown
+# 2. Restart Docker Desktop
+# 3. Verify:          Test-NetConnection localhost -Port 5434
+#
+# If still not working, try restarting Windows entirely.

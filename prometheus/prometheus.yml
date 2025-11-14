@@ -1,0 +1,62 @@
+# Prometheus Configuration for CredentialMate
+#
+# This configuration scrapes metrics from the FastAPI backend
+# and stores them for Grafana visualization.
+#
+# Phase 3: TelemetryOps - Observability and Telemetry
+# Compliance: HIPAA 45 CFR 164.308(a)(1)(ii)(D), SOC 2 CC7.2
+#
+# Author: Claude Code (Orchestration)
+# Session: 20251112-121523
+
+global:
+  scrape_interval: 15s  # Scrape metrics every 15 seconds
+  evaluation_interval: 15s  # Evaluate rules every 15 seconds
+  external_labels:
+    environment: 'development'
+    application: 'credentialmate'
+
+# Alerting rules for governance compliance and operational alerts
+rule_files:
+  - 'rules.yml'  # API governance, audit, and SLO alerts
+
+# Alerting configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+          # - 'alertmanager:9093'  # Uncomment when alertmanager is deployed
+
+# Scrape configurations
+scrape_configs:
+  # FastAPI Backend
+  - job_name: 'credentialmate-backend'
+    static_configs:
+      - targets: ['backend:8000']  # Docker service name
+        labels:
+          service: 'backend'
+          component: 'api'
+
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+    scrape_timeout: 10s
+
+  # Worker (Background Jobs)
+  - job_name: 'credentialmate-worker'
+    static_configs:
+      - targets: ['worker:8001']  # Worker metrics endpoint (if added)
+        labels:
+          service: 'worker'
+          component: 'background-jobs'
+
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+    scrape_timeout: 10s
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+          component: 'monitoring'

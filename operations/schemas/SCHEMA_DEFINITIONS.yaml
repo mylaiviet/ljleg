@@ -1,0 +1,389 @@
+# CredentialMate CSV Schema Definitions
+# Defines structure, types, constraints, and foreign key relationships for all orchestration CSV files
+
+SESSIONS:
+  description: "Tracks all orchestration sessions (development, QA, automation, etc.)"
+  columns:
+    Session_ID:
+      type: string
+      pattern: "^(HIST-)?\\d{8}-\\d{6}(-\\d{3})?$"
+      required: true
+      primary_key: true
+      description: "Unique session identifier in format YYYYMMDD-HHMMSS"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "Session start timestamp"
+    Session_Type:
+      type: enum
+      values: [Development, QA, Planning, Orchestration, Documentation, Automation, Maintenance]
+      required: true
+      description: "Type of session activity"
+    Status:
+      type: enum
+      values: [In_Progress, Complete, Suspended, Failed]
+      required: true
+      description: "Current session status"
+    Agent:
+      type: string
+      required: true
+      max_length: 100
+      description: "Name of agent/tool executing the session"
+    Summary:
+      type: string
+      required: true
+      max_length: 500
+      description: "Session summary/description"
+    Duration_sec:
+      type: float
+      required: false
+      min_value: 0
+      description: "Session duration in seconds (populated on completion)"
+
+PROJECT_PLAN:
+  description: "Master project plan with all tasks and dependencies"
+  columns:
+    Task_ID:
+      type: string
+      pattern: "^[A-Z]+-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique task identifier (e.g., AUTH-001, CME-002)"
+    Task_Name:
+      type: string
+      required: true
+      max_length: 200
+      description: "Human-readable task name"
+    Phase:
+      type: enum
+      values: [Foundation, Core Features, Compliance, Testing, Deployment, Maintenance]
+      required: true
+      description: "Project phase"
+    Priority:
+      type: enum
+      values: [Critical, High, Medium, Low]
+      required: true
+      description: "Task priority"
+    Status:
+      type: enum
+      values: [Not Started, In Progress, Blocked, Complete, Deferred]
+      required: true
+      description: "Current task status"
+    Assigned_To:
+      type: string
+      required: true
+      max_length: 100
+      description: "Agent/team member assigned"
+    Start_Date:
+      type: date
+      required: false
+      description: "Task start date"
+    End_Date:
+      type: date
+      required: false
+      description: "Task completion date"
+    Dependencies:
+      type: string
+      required: false
+      max_length: 500
+      description: "Comma-separated list of dependent task IDs"
+    Notes:
+      type: string
+      required: false
+      max_length: 1000
+      description: "Additional notes or context"
+
+TASK_LOG:
+  description: "Append-only log of task changes and updates"
+  columns:
+    Log_ID:
+      type: string
+      pattern: "^LOG-\\d+-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique log entry ID (LOG-timestamp-sequence)"
+    Task_ID:
+      type: string
+      foreign_key: PROJECT_PLAN.Task_ID
+      required: true
+      description: "Reference to PROJECT_PLAN task"
+    Session_ID:
+      type: string
+      foreign_key: SESSIONS.Session_ID
+      required: true
+      description: "Session that made the change"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "When the change was made"
+    Change_Type:
+      type: enum
+      values: [Created, Status Update, Assignment, Priority Change, Completed, Blocked, Note Added]
+      required: true
+      description: "Type of change"
+    Old_Value:
+      type: string
+      required: false
+      max_length: 500
+      description: "Previous value (if applicable)"
+    New_Value:
+      type: string
+      required: false
+      max_length: 500
+      description: "New value"
+    Description:
+      type: string
+      required: true
+      max_length: 1000
+      description: "Description of the change"
+    Agent:
+      type: string
+      required: true
+      max_length: 100
+      description: "Agent that made the change"
+
+ISSUES_LOG:
+  description: "Tracks all issues, bugs, and problems encountered"
+  columns:
+    Issue_ID:
+      type: string
+      pattern: "^(HIST-)?ISSUE-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique issue identifier"
+    Session_ID:
+      type: string
+      foreign_key: SESSIONS.Session_ID
+      required: false
+      description: "Session where issue was identified (optional for historical)"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "When issue was logged"
+    Severity:
+      type: enum
+      values: [Critical, High, Medium, Low]
+      required: true
+      description: "Issue severity level"
+    Category:
+      type: enum
+      values: [Bug, Enhancement, Documentation, Configuration, Security, Performance, Other]
+      required: true
+      description: "Issue category"
+    Component:
+      type: string
+      required: false
+      max_length: 100
+      description: "Component/module affected"
+    Description:
+      type: string
+      required: true
+      max_length: 2000
+      description: "Detailed issue description"
+    Status:
+      type: enum
+      values: [Open, In Progress, Resolved, Closed, Deferred, Won't Fix]
+      required: true
+      description: "Current issue status"
+    Resolution:
+      type: string
+      required: false
+      max_length: 2000
+      description: "Resolution description (when resolved)"
+    Root_Cause:
+      type: string
+      required: false
+      max_length: 1000
+      description: "Root cause analysis"
+    Related_Task:
+      type: string
+      foreign_key: PROJECT_PLAN.Task_ID
+      required: false
+      description: "Related project task (if any)"
+    Resolved_Date:
+      type: date
+      required: false
+      description: "Date issue was resolved"
+
+CHANGES_LOG:
+  description: "Tracks major changes and refactorings to the codebase"
+  columns:
+    Change_ID:
+      type: string
+      pattern: "^CHG-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique change identifier"
+    Session_ID:
+      type: string
+      foreign_key: SESSIONS.Session_ID
+      required: false
+      description: "Session where change was made"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "When change was made"
+    Change_Type:
+      type: enum
+      values: [Feature Addition, Refactoring, Bug Fix, Configuration, Documentation, Migration, Restructuring]
+      required: true
+      description: "Type of change"
+    Component:
+      type: string
+      required: true
+      max_length: 200
+      description: "Component/area affected"
+    Description:
+      type: string
+      required: true
+      max_length: 2000
+      description: "Detailed change description"
+    Rationale:
+      type: string
+      required: true
+      max_length: 1000
+      description: "Why the change was made"
+    Impact:
+      type: enum
+      values: [High, Medium, Low]
+      required: true
+      description: "Impact level of the change"
+    Files_Changed:
+      type: integer
+      required: false
+      min_value: 0
+      description: "Number of files changed"
+    File_Hash:
+      type: string
+      required: false
+      pattern: "^[a-f0-9]{64}$"
+      description: "SHA-256 hash of affected files (for integrity)"
+
+KNOWLEDGE_BASE:
+  description: "Repository of lessons learned, patterns, and solutions"
+  columns:
+    KB_ID:
+      type: string
+      pattern: "^KB-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique knowledge base entry ID"
+    Session_ID:
+      type: string
+      foreign_key: SESSIONS.Session_ID
+      required: false
+      description: "Session where knowledge was captured"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "When entry was created"
+    Category:
+      type: enum
+      values: [Pattern, Bug, Lesson Learned, Best Practice, Anti-Pattern, Tool, Troubleshooting]
+      required: true
+      description: "Knowledge category"
+    Technology:
+      type: string
+      required: false
+      max_length: 100
+      description: "Technology/language involved (Python, React, etc.)"
+    Problem:
+      type: string
+      required: true
+      max_length: 1000
+      description: "Problem or question addressed"
+    Solution:
+      type: string
+      required: true
+      max_length: 2000
+      description: "Solution or answer"
+    Context:
+      type: string
+      required: false
+      max_length: 1000
+      description: "Additional context"
+    Tags:
+      type: string
+      required: false
+      max_length: 500
+      description: "Comma-separated tags for searchability"
+    Related_Issue:
+      type: string
+      foreign_key: ISSUES_LOG.Issue_ID
+      required: false
+      description: "Related issue (if any)"
+
+AUTOMATION_LOG:
+  description: "Logs all automated phase executions and orchestration runs"
+  columns:
+    Event_ID:
+      type: string
+      pattern: "^\\d+-\\d+$"
+      required: true
+      primary_key: true
+      description: "Unique event ID (phase-timestamp)"
+    Timestamp:
+      type: datetime
+      required: true
+      description: "When event occurred"
+    Phase:
+      type: integer
+      required: true
+      min_value: 0
+      max_value: 6
+      description: "Phase number (0-6)"
+    Name:
+      type: string
+      required: true
+      max_length: 200
+      description: "Phase name/description"
+    Status:
+      type: enum
+      values: [SUCCESS, FAIL, ERROR, SKIPPED]
+      required: true
+      description: "Execution status"
+    Duration_sec:
+      type: float
+      required: true
+      min_value: 0
+      description: "Execution duration in seconds"
+    Details:
+      type: string
+      required: false
+      max_length: 500
+      description: "Additional details, output, or error messages"
+    Triggered_By:
+      type: string
+      required: false
+      max_length: 100
+      description: "What triggered the automation (CI/CD, manual, scheduled)"
+
+# Validation Rules
+validation_rules:
+  - name: "Session must exist before logging tasks"
+    check: "All TASK_LOG.Session_ID values must exist in SESSIONS.Session_ID"
+
+  - name: "Tasks must exist before logging changes"
+    check: "All TASK_LOG.Task_ID values must exist in PROJECT_PLAN.Task_ID"
+
+  - name: "No duplicate primary keys"
+    check: "All primary_key columns must have unique values"
+
+  - name: "Required fields must not be empty"
+    check: "All columns marked required=true must have non-empty values"
+
+  - name: "Enum values must match allowed values"
+    check: "All enum type columns must contain only values from their values list"
+
+  - name: "Dates must be valid"
+    check: "All date/datetime fields must be parseable in specified format"
+
+  - name: "Foreign keys must reference existing records"
+    check: "All foreign_key columns must reference existing primary keys in target tables"
+
+# Metadata
+metadata:
+  version: "3.0"
+  created: "2025-11-08"
+  description: "CredentialMate CSV-first orchestration schema definitions"
+  author: "AI Build Orchestrator"

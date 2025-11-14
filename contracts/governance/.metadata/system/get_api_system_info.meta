@@ -1,0 +1,16 @@
+endpoint: system
+method: GET
+path: /api/system/info
+description: System information and health check APIs
+auth_required: false
+auth_dependency: None
+request_schema: None
+response_schema: application/json
+owner: System
+version: 1.0.0
+last_updated: '2025-11-12T19:14:43.342602'
+security: None
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

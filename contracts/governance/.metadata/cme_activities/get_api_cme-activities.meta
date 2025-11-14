@@ -1,0 +1,20 @@
+endpoint: cme_activities
+method: GET
+path: /api/cme-activities
+description: 'Continuing Medical Education (CME) activity tracking API.
+
+  Manages user CME activities with state-specific compliance tracking.
+
+  '
+auth_required: true
+auth_dependency: bearerAuth
+request_schema: None
+response_schema: application/json
+owner: Cme Activities
+version: 1.0.0
+last_updated: '2025-11-12T19:14:43.076625'
+security: JWT
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

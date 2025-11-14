@@ -1,0 +1,25 @@
+Hi {{ first_name }},
+
+We received a request to reset your password for your CredentialMate account.
+
+Click the link below to reset your password. This link will expire in {{ reset_token_expires }}.
+
+{{ reset_link }}
+
+SECURITY NOTICE
+===============
+Do not share this link with anyone. This is a secure, one-time link for your account only.
+
+Keep this link secure. Anyone with access to this link can reset your password.
+
+Didn't request a password reset?
+=================================
+If you didn't request this, you can safely ignore this email. Your password will not be changed.
+
+For security reasons, we recommend changing your password if you suspect unauthorized access to your account.
+
+Need help? Contact our support team at {{ support_url }}
+
+---
+CredentialMate - Professional License & Credential Management
+© {{ current_year }} CredentialMate. All rights reserved.

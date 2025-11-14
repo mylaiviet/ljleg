@@ -1,0 +1,16 @@
+endpoint: licenses
+method: GET
+path: /api/licenses/{license_id}
+description: Professional licenses management API
+auth_required: true
+auth_dependency: bearerAuth
+request_schema: None
+response_schema: application/json
+owner: Licenses
+version: 1.0.0
+last_updated: '2025-11-12T19:14:43.261273'
+security: JWT
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

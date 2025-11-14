@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ alert_title }}{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    {% if alert_severity == 'error' %}
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 600;">🚨 {{ alert_title }}</p>
+        <p style="margin: 8px 0 0 0;">{{ alert_message }}</p>
+    </div>
+    {% elif alert_severity == 'warning' %}
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">⚠️ {{ alert_title }}</p>
+        <p style="margin: 8px 0 0 0;">{{ alert_message }}</p>
+    </div>
+    {% else %}
+    <div class="info-box">
+        <p style="margin: 0; font-weight: 600;">ℹ️ {{ alert_title }}</p>
+        <p style="margin: 8px 0 0 0;">{{ alert_message }}</p>
+    </div>
+    {% endif %}
+</div>
+
+{% if alert_action_url and alert_action_text %}
+<div class="button-container">
+    <a href="{{ alert_action_url }}" class="button">
+        {{ alert_action_text }}
+    </a>
+</div>
+{% endif %}
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        We appreciate your patience and understanding. If you have any questions or concerns, please don't hesitate to reach out to our support team.
+    </p>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 13px; color: #9ca3af;">
+        Need help? Contact our support team at <a href="{{ support_url }}" style="color: #3b82f6;">{{ support_url }}</a>
+    </p>
+</div>
+{% endblock %}

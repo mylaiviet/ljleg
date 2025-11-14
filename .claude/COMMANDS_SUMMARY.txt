@@ -1,0 +1,230 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  INTEGRATED DEVELOPMENT WORKFLOW                           ║
+║            Test-Driven Development + Real-time Governance Tracking        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📋 14 SLASH COMMANDS AVAILABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SESSION MANAGEMENT (2)
+  /start      Initialize session with TDD, agent declaration, context loading
+  /end        Close session with comprehensive summary generation
+
+🔴🟢🔵 TDD DEVELOPMENT (3)
+  /tdd        View test dashboard (RED/GREEN/REFACTOR status)
+  /phase      Track TDD phase in TASKS.md
+  /test       Record QA validation results
+
+⚡ REAL-TIME TRACKING (5)
+  /issue      Log & resolve errors immediately (< 60 sec)
+  /tracker    Create tasks as they emerge during development
+  /knowledge  Capture learning in real-time (don't batch!)
+  /compliance Link trackers to compliance requirements
+  /metrics    Record governance metrics snapshot
+
+✅ SESSION CLOSURE (3)
+  /summary    Generate comprehensive session report
+  /validate   Check all CSVs for integrity
+  [Already have /end above]
+
+📚 REFERENCE (2)
+  /QUICKSTART One-page quick reference card
+  /README     Complete command guide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 WORKFLOW SEQUENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/start SESSION
+  │
+  ├─ Declare specialization
+  ├─ Get SESSION_ID
+  ├─ Load context
+  └─ /tdd (view baseline)
+      │
+      │ 🔴 RED PHASE (Write failing tests)
+      │   ├─ /tdd (confirm RED)
+      │   └─ /phase TASK 1 "RED – Tests written 🔴"
+      │
+      │ 🟢 GREEN PHASE (Implement code)
+      │   ├─ /tdd (confirm GREEN)
+      │   └─ /phase TASK 2 "GREEN – Tests passing 🟢"
+      │
+      │ 🔵 REFACTOR PHASE (Clean code)
+      │   ├─ /tdd (confirm REFACTOR)
+      │   └─ /phase TASK 3 "REFACTOR – Code clean 🔵"
+      │
+      │ REAL-TIME ACTIONS:
+      │   ├─ Hit error? → /issue log → /issue resolve
+      │   ├─ New task? → /tracker create
+      │   └─ Learn something? → /knowledge add
+      │
+      │ REPEAT FOR NEXT TASK
+      │
+      └─ QA & Compliance
+          ├─ /test (record results)
+          └─ /compliance (link if needed)
+
+/summary (generate comprehensive report)
+/metrics (record final metrics)
+/validate (check data integrity)
+/end (close session)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ TIMING GUIDELINES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMMEDIATE (< 60 seconds)
+  • Error encountered        → /issue log
+  • Solution found           → /issue resolve
+  • New task emerges         → /tracker create
+  • Important learning       → /knowledge add
+
+FREQUENT (Throughout work)
+  • Before starting          → /tdd
+  • After major changes      → /tdd
+  • Phase transitions        → /phase
+  • QA validation            → /test
+
+AT SESSION END (10 minutes)
+  • Generate report          → /summary
+  • Record metrics           → /metrics
+  • Validate integrity       → /validate
+  • Close session            → /end
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 CSV FILES UPDATED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Session Tracking:
+  SESSIONS.csv               ← /start, /end
+  SESSIONS/[ID]_SUMMARY.md   ← /summary
+
+Development Tracking:
+  ISSUES_LOG.csv             ← /issue log, /issue resolve
+  TRACKERS.csv               ← /tracker create, /test
+  KNOWLEDGE_BASE.csv         ← /knowledge add
+  TASK_LOG.csv               ← /phase
+
+Compliance & Quality:
+  COMPLIANCE.csv             ← /compliance
+  METRICS_HISTORY.csv        ← /metrics
+  TASKS.md                   ← /phase
+
+TDD Tracking:
+  tdd_dashboard.html         ← /tdd
+  .tdd_reports/              ← /tdd
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 KEY FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Complete TDD Tracking
+   - RED phase (failing tests)
+   - GREEN phase (passing tests)
+   - REFACTOR phase (code cleanup)
+   - Phase duration tracking
+   - Test coverage metrics
+
+✅ Real-time Issue Management
+   - Log errors immediately (< 60 sec)
+   - Attempt fixes within 15 minutes
+   - Mark as Critical if blocking
+   - Track resolution time
+   - Full audit trail
+
+✅ Task Generation Tracking
+   - Create trackers as tasks emerge
+   - 7 task types supported
+   - 4 priority levels
+   - Session linkage
+   - Parent-child linking
+
+✅ Knowledge Capture
+   - 8 knowledge categories
+   - Tag-based search
+   - Session attribution
+   - Searchable KNOWLEDGE_BASE.csv
+   - Real-time documentation
+
+✅ Governance & Compliance
+   - SESSION_ID traceability
+   - CSV audit trails
+   - Compliance coverage metrics
+   - Data validation
+   - Metrics trending
+
+✅ Comprehensive Summaries
+   - Auto-generated reports
+   - Task/issue/knowledge enumeration
+   - TDD progress documentation
+   - Metrics snapshots
+   - Handoff notes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ CRITICAL RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. NO BATCHING              Log issues/tasks/knowledge IMMEDIATELY
+2. TDD FIRST                Check /tdd before/after major changes
+3. ISSUE RESOLUTION         Attempt fix within 15 minutes
+4. SAVE SESSION_ID          Use in all commands throughout session
+5. REAL-TIME TRACKING       Each discovery logged right away
+6. COMPREHENSIVE SUMMARY    Create detailed report before close
+7. VALIDATE BEFORE CLOSE    Always run /validate before /end
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quick Start:
+  .claude/commands/QUICKSTART.md     ← ONE-PAGE REFERENCE
+
+Complete Guide:
+  .claude/commands/README.md         ← Full command documentation
+
+System Overview:
+  .claude/INTEGRATION_GUIDE.md       ← Complete system guide
+
+Individual Commands:
+  .claude/commands/[command].md      ← Detailed help per command
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Start session:
+   /start
+   → Declare specialization
+   → Get SESSION_ID
+   → View context
+
+2. View baseline:
+   /tdd
+   → Check test status (🔴 RED / 🟢 GREEN / 🔵 REFACTOR)
+
+3. Begin development:
+   Write tests → /tdd → /phase 1 → Implement → /tdd → /phase 2 → Refactor → /tdd → /phase 3
+
+4. Handle real-time events:
+   Error? → /issue log + fix + /issue resolve
+   New task? → /tracker create
+   Learn something? → /knowledge add
+
+5. Close session:
+   /summary → /metrics → /validate → /end
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ IMPLEMENTATION COMPLETE
+   14 commands, 16 documentation files, full auditability, TDD-first workflow
+
+🎉 Ready to build with complete governance tracking!
+

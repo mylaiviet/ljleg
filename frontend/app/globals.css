@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* React Big Calendar styles */
+@import "react-big-calendar/lib/css/react-big-calendar.css";
+
+@layer base {
+  :root {
+    /* CredentialMate Deep Blue Theme */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    /* Card & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: Deep Blue (#1E40AF - blue-800) */
+    --primary: 221 83% 40%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary: Bright Blue (#3B82F6 - blue-500) */
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent: Light Blue (#60A5FA - blue-400) */
+    --accent: 213 94% 68%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Brand Colors */
+    --navy-blue: 210 35% 17%;  /* Navy Blue for titles - #1e2b3a */
+    --deep-teal: 184 91% 28%;  /* Deep Teal for emphasis words - rich teal */
+
+    /* Muted: Light slate background */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 40%;
+
+    /* Border Radius */
+    --radius: 0.5rem;
+
+    /* Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(221 83% 40%), hsl(217 91% 60%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
+    --gradient-overlay: linear-gradient(135deg, hsl(221 83% 40% / 0.1), hsl(217 91% 60% / 0.05));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1);
+    --shadow-primary: 0 4px 14px hsl(221 83% 40% / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* CredentialMate Dark Mode: Deep Blue Theme */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    /* Card & Surfaces */
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary: Lighter Blue for dark mode */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+
+    /* Secondary: Deep Blue */
+    --secondary: 221 83% 40%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Accent: Light Blue */
+    --accent: 213 94% 68%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Muted: Dark slate */
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    /* Borders & Inputs */
+    --border: 217 33% 24%;
+    --input: 217 33% 24%;
+    --ring: 217 91% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(213 94% 68%));
+    --gradient-subtle: linear-gradient(180deg, hsl(222 47% 11%), hsl(222 47% 15%));
+    --gradient-overlay: linear-gradient(135deg, hsl(217 91% 60% / 0.15), hsl(213 94% 68% / 0.08));
+
+    /* Brand Colors */
+    --navy-blue: 215 55% 50%;  /* Navy Blue for titles (lighter for dark mode) */
+    --deep-teal: 184 91% 50%;  /* Deep Teal for emphasis words (lighter for dark mode) */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Shimmer Animation for Headers */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@layer utilities {
+  .shimmer-header {
+    background: linear-gradient(
+      90deg,
+      #1e3a8a 0%,
+      #0891b2 25%,
+      #14b8a6 50%,
+      #0891b2 75%,
+      #1e3a8a 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .shimmer-header-once {
+    background: linear-gradient(
+      90deg,
+      #1e3a8a 0%,
+      #0891b2 25%,
+      #14b8a6 50%,
+      #0891b2 75%,
+      #1e3a8a 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s ease-in-out 1;
+    animation-fill-mode: forwards;
+  }
+}

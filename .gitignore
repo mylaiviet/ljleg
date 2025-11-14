@@ -1,0 +1,311 @@
+# CredentialMate .gitignore
+
+# ============================================================================
+# Python / Backend
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Alembic
+alembic/versions/__pycache__/
+
+# ============================================================================
+# Node.js / Frontend
+# ============================================================================
+
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# Turbopack
+.turbo/
+
+# ============================================================================
+# Environment Variables & Secrets
+# ============================================================================
+
+.env
+.env.production
+.env.staging
+*.env
+
+# AWS credentials (NEVER commit these)
+*.pem
+*.key
+credentials
+config
+
+# ============================================================================
+# Infrastructure
+# ============================================================================
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Docker
+docker-compose.override.yml
+
+# ============================================================================
+# Database
+# ============================================================================
+
+# SQLite (should not be used, but just in case)
+*.db
+*.sqlite
+*.sqlite3
+
+# PostgreSQL
+*.sql.gz
+
+# ============================================================================
+# Logs
+# ============================================================================
+
+logs/
+*.log
+
+# ============================================================================
+# OS Files
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================================================================
+# IDE / Editor
+# ============================================================================
+
+# JetBrains IDEs (PyCharm, WebStorm, etc.)
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============================================================================
+# Testing
+# ============================================================================
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+
+# ============================================================================
+# Documentation (Generated)
+# ============================================================================
+
+# Sphinx
+docs/_build/
+
+# ============================================================================
+# Temporary Files
+# ============================================================================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+tmp/
+temp/
+
+# Windows reserved filenames (cause OneDrive sync issues)
+# These should never exist as actual files, but prevent them just in case
+nul
+NUL
+con
+CON
+prn
+PRN
+aux
+AUX
+com[1-9]
+COM[1-9]
+lpt[1-9]
+LPT[1-9]
+
+# ============================================================================
+# Project-Specific
+# ============================================================================
+
+# Sample documents (may contain PHI in testing - NEVER commit)
+sample_documents/real_*.pdf
+sample_documents/test_*.pdf
+
+# Seed data with real information (NEVER commit)
+seed_data/real_*.json
+seed_data/production_*.json
+
+# Secrets and credentials files (NEVER commit)
+**/infrastructure-outputs.json
+**/*secret*.py
+**/*production*.py
+**/seed*.py
+frontend.env
+final_test_token.json
+**/*.secret
+**/credentials*.json
+
+# Local test files
+test_output/
+scratch/
+
+# Archive/temp files (preserved locally, not committed)
+TEMP/
+archive/
+*.archive
+
+# Orchestration email configuration (contains credentials - NEVER commit)
+.orchestration/email_config.yaml
+
+# ============================================================================
+# IMPORTANT: Files to ALWAYS Include (Do NOT Add to .gitignore)
+# ============================================================================
+
+# These files are critical for multi-agent coordination:
+# - .orchestration/AGENT-OWNERSHIP.yaml
+# - .orchestration/CONTRACT-VERSIONS.yaml
+# - .orchestration/SYNC-CHECK.py
+# - .ai/agents/*.md
+# - CHANGES_LOG.md
+# - ISSUES_LOG.md
+# - KNOWLEDGE_BASE.md
+# - DOCUMENTATION-STANDARDS.md
+# - CLAUDE.md
+# - .cursorrules
+# - README.md
+
+# Planning documentation (essential context):
+# - docs/planning/*.md
+
+# Governance documentation:
+# - docs/governance/*.md
+*.tar

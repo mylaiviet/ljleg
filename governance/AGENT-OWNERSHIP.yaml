@@ -1,0 +1,151 @@
+version: 1.0
+last_updated: 2025-11-04T00:00:00-06:00  # CST timezone
+
+# Define which agent owns which files/directories
+agents:
+  claude_code:
+    role: Lead Developer & Architect
+    primary_responsibility: Backend, infrastructure, database, security
+
+    owns:
+      # Backend
+      - path: "backend/**"
+        permissions: [read, write, delete]
+        exceptions:
+          - "backend/package.json"  # Generated, don't edit manually
+
+      # Infrastructure
+      - path: "infrastructure/**"
+        permissions: [read, write, delete]
+
+      # Module backends
+      - path: "modules/*/backend/**"
+        permissions: [read, write, delete]
+
+      # Orchestration system
+      - path: ".orchestration/**"
+        permissions: [read, write]
+
+      # Documentation (shared)
+      - path: "docs/**"
+        permissions: [read, write]
+      note: "Shared with all agents, coordinate changes"
+
+    can_read:
+      - "frontend/**"  # Read-only access to understand integration
+      - "scripts/**"
+
+    cannot_touch:
+      - "frontend/node_modules/**"
+      - ".next/**"
+
+  cursor_ai:
+    role: Frontend Developer & UI Specialist
+    primary_responsibility: Frontend, UI components, user experience
+
+    owns:
+      # Frontend
+      - path: "frontend/**"
+        permissions: [read, write, delete]
+        exceptions:
+          - "frontend/.next/**"  # Build artifacts, don't commit
+
+      # Module frontends
+      - path: "modules/*/frontend/**"
+        permissions: [read, write, delete]
+
+      # UI documentation (shared)
+      - path: "docs/ui/**"
+        permissions: [read, write]
+
+    can_read:
+      - "backend/app/routers/**"  # Read API endpoints to understand contracts
+      - "backend/app/schemas/**"  # Read Pydantic schemas for types
+
+    cannot_touch:
+      - "backend/**"  # No backend modifications
+      - "infrastructure/**"
+      - ".orchestration/**"
+
+  chatgpt_codex:
+    role: Utility Builder & Script Generator & Test Orchestrator
+    primary_responsibility: Scripts, seed data, test fixtures, test orchestration
+
+    owns:
+      # Scripts
+      - path: "scripts/**"
+        permissions: [read, write, delete]
+      note: "Includes test orchestration scripts (run_all_tests.py)"
+
+      # Seed data
+      - path: "seed_data/**"
+        permissions: [read, write, delete]
+
+      # Test fixtures (data only, not test code)
+      - path: "tests/fixtures/**"
+        permissions: [read, write, delete]
+
+      # Test orchestration scripts
+      - path: "backend/tests/setup_test_db.ps1"
+        permissions: [read, write]
+      note: "Windows database setup script"
+
+      - path: "backend/tests/setup_test_db.sh"
+        permissions: [read]
+      note: "Can read bash version for reference, but don't modify (Claude Code owns)"
+
+      # Test results directory
+      - path: "test_results/**"
+        permissions: [read, write, delete]
+      note: "Stores test reports and logs"
+
+      # Script documentation
+      - path: "docs/scripts/**"
+        permissions: [read, write]
+
+    can_read:
+      - "backend/app/models/**"  # Read models to generate seed data
+      - "frontend/src/components/**"  # Read components to create fixtures
+      - "backend/tests/**"  # Read test code to understand what to run
+      - "frontend/tests/**"  # Read test code to understand what to run
+
+    can_execute:
+      - "pytest"  # Run backend tests
+      - "npm test"  # Run frontend tests
+      - "npm run test:e2e"  # Run E2E tests
+    note: "Can RUN tests but cannot WRITE test code"
+
+    cannot_touch:
+      - "backend/app/core/**"  # No security/config changes
+      - "infrastructure/**"
+      - "frontend/src/**"  # No frontend code
+      - "backend/tests/test_*.py"  # Cannot modify test code (read-only)
+      - "backend/tests/conftest.py"  # Cannot modify test config (read-only)
+      - "frontend/tests/**/*.test.tsx"  # Cannot modify test code (read-only)
+
+# Shared ownership (requires coordination)
+shared:
+  - path: "docs/**"
+    agents: [claude_code, cursor_ai, chatgpt_codex]
+    rule: "Coordinate changes, update CHANGES_LOG.md"
+
+  - path: "README.md"
+    agents: [claude_code, cursor_ai]
+    rule: "Claude Code owns structure, Cursor AI updates UI sections"
+
+# Protected resources (require explicit permission)
+protected:
+  - path: "backend/app/core/security.py"
+    reason: "HIPAA compliance verified, critical security"
+    owner: claude_code
+    modification_requires: "User approval + security review"
+
+  - path: "backend/app/database.py"
+    reason: "Stable configuration, production-tested"
+    owner: claude_code
+    modification_requires: "User approval + testing"
+
+  - path: "infrastructure/terraform/main.tf"
+    reason: "Production infrastructure"
+    owner: claude_code
+    modification_requires: "User approval + dry-run"

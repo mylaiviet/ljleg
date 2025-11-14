@@ -1,0 +1,5664 @@
+{
+  "AK": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Alaska Medical Association",
+      "Alaska Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 12,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required in each two-year cycle",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and addiction medicine for DEA licensees",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid abuse education (strongly encouraged)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required in each two-year cycle",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and addiction medicine for DEA licensees",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid abuse education (strongly encouraged)",
+        "hours_required": 2,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Alaska accepts practice improvement activities as Category 2. Special requirements: 20 hours must be AMA PRA Category 1 or equivalent; Licensees with DEA registration must complete opioid education; Keep CME records for at least four years",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ak-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ak-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "AK",
+    "state_name": "Alaska",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "AL": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Alabama Medical Association",
+      "Alabama Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substance prescribing for DEA registrants",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "General CME": {
+        "description": "Total CME hours required each year",
+        "hours_required": 25,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing best practices (counts toward total)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing for DEA registrants",
+        "hours_required": 2,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME hours required each year",
+        "hours_required": 25,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing best practices (counts toward total)",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Alabama board guidance varies by authorization status. Special requirements: At least 12 hours must be AMA PRA Category 1 credit; 2 hours of controlled substance prescribing for ACSC applicants; License renewed annually on the licensee's birth month",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@al-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://al-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "AL",
+    "state_name": "Alabama",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 25,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "AR": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Arkansas Medical Association",
+      "Arkansas Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Annual CME requirement across approved categories",
+        "hours_required": 20,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Drug safety or prescribing practices required for prescribers",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Palliative Care": {
+        "description": "Palliative and end-of-life care (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "palliative_care"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Annual CME requirement across approved categories",
+        "hours_required": 20,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Drug safety or prescribing practices required for prescribers",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Track these hours to support specialty board attestations.",
+        "description": "Palliative and end-of-life care (recommended)",
+        "hours_required": 0,
+        "key": "palliative_care",
+        "mandatory": false,
+        "name": "Palliative Care"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Arkansas audits at least 5% of licensees annually. Special requirements: At least half of CME must be AMA PRA Category 1 or AOA Category 1A; Prescribers must complete 3 hours in prescribing practice every 5 years; Maintain documentation for minimum four years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ar-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://ar-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "AR",
+    "state_name": "Arkansas",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 20,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "AZ": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Arizona Medical Association",
+      "Arizona Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "End-of-Life Care": {
+        "description": "End-of-life care topics (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "end_of_life_care"
+      },
+      "General CME": {
+        "description": "General CME hours for each biennial renewal",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid, substance use, or addiction-focused CME for DEA registrants",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME hours for each biennial renewal",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid, substance use, or addiction-focused CME for DEA registrants",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Track these hours to support specialty board attestations.",
+        "description": "End-of-life care topics (recommended)",
+        "hours_required": 0,
+        "key": "end_of_life_care",
+        "mandatory": false,
+        "name": "End-of-Life Care"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Arizona allows up to 20 hours of Category 2 credit. Special requirements: No more than 20 hours may be self-instructed CME; 3 hours in controlled substance prescribing for those with a DEA number; Report compliance during license renewal attestation",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@az-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://az-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "AZ",
+    "state_name": "Arizona",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "CA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "California Medical Association",
+      "California Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural and linguistic competency (optional)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "General CME hours",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing (must be included in the 50 hours)",
+        "hours_required": 12,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME hours",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing (must be included in the 50 hours)",
+        "hours_required": 12,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Track these hours to support specialty board attestations.",
+        "description": "Cultural and linguistic competency (optional)",
+        "hours_required": 0,
+        "key": "cultural_competency",
+        "mandatory": false,
+        "name": "Cultural Competency"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "California requires pain management CME as part of total hours. Special requirements: Must include 12 hours of pain management and opioid prescribing; Must be AMA PRA Category 1 or AAFP Prescribed credit; License renewal every 2 years",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 12,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ca-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ca-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "CA",
+    "state_name": "California",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "CO": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Colorado Medical Association",
+      "Colorado Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 19,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total continuing professional development hours each triennium",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Safe opioid prescribing for physicians treating chronic pain",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Self-Assessment Activities": {
+        "description": "Practice improvement or self-assessment activities",
+        "hours_required": 21,
+        "mandatory": true,
+        "slug": "self_assessment_activities"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total continuing professional development hours each triennium",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Safe opioid prescribing for physicians treating chronic pain",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Practice improvement or self-assessment activities",
+        "hours_required": 21,
+        "key": "self_assessment_activities",
+        "mandatory": true,
+        "name": "Self-Assessment Activities"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Colorado emphasizes practice improvement modules. Special requirements: Colorado uses a CPD credit system with documentation of learning plans; At least 25 hours must be Category 1 CME or equivalent; Retain CPD documentation for at least six years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@co-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://co-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "CO",
+    "state_name": "Colorado",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "CT": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Connecticut Medical Association",
+      "Connecticut Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural competency or implicit bias education",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Overall CME requirement per biennium",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Infection Control": {
+        "description": "Infection control training",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "infection_control"
+      },
+      "Risk Management": {
+        "description": "Risk management, professional liability, or legal issues",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "risk_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competency or implicit bias education",
+        "hours_required": 1,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Overall CME requirement per biennium",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Infection control training",
+        "hours_required": 1,
+        "key": "infection_control",
+        "mandatory": true,
+        "name": "Infection Control"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Risk management, professional liability, or legal issues",
+        "hours_required": 1,
+        "key": "risk_management",
+        "mandatory": true,
+        "name": "Risk Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Connecticut mandates several topic-specific CME hours. Special requirements: Licensees must complete mandatory topics once per renewal cycle; No more than 10 hours may be on-line self-assessment without interactive component; First-time renewal requires 3 hours in cultural competency",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "low",
+      "contact_email": "compliance@ct-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://ct-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "CT",
+    "state_name": "Connecticut",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "DE": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Delaware Medical Association",
+      "Delaware Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 10,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substance prescribing and diversion awareness",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Patient Safety": {
+        "description": "Patient safety, medical ethics, or professional responsibility",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "patient_safety"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing and diversion awareness",
+        "hours_required": 3,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Patient safety, medical ethics, or professional responsibility",
+        "hours_required": 2,
+        "key": "patient_safety",
+        "mandatory": true,
+        "name": "Patient Safety"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Delaware audits CME submissions for 10% of licensees. Special requirements: All controlled substance registrants must complete 2 hours on opioid prescribing; Medical ethics/quality improvement strongly encouraged; Report CME hours at renewal via online portal",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "low",
+      "contact_email": "compliance@de-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://de-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "DE",
+    "state_name": "Delaware",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "FL": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Florida Medical Association",
+      "Florida Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 11,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Safe and effective prescribing of controlled substances",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "Domestic Violence": {
+        "description": "Domestic violence education (every third biennium)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "domestic_violence"
+      },
+      "General CME": {
+        "description": "General medical education (Category 1 or 2)",
+        "hours_required": 34,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Medical Errors": {
+        "description": "Prevention of medical errors (mandatory each biennium)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "medical_errors"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Safe and effective prescribing of controlled substances",
+        "hours_required": 2,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Domestic violence education (every third biennium)",
+        "hours_required": 2,
+        "key": "domestic_violence",
+        "mandatory": true,
+        "name": "Domestic Violence"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General medical education (Category 1 or 2)",
+        "hours_required": 34,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Prevention of medical errors (mandatory each biennium)",
+        "hours_required": 2,
+        "key": "medical_errors",
+        "mandatory": true,
+        "name": "Medical Errors"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Florida breaks out mandatory topics within the 40-hour total. Special requirements: DEA-registered physicians must complete controlled substance course; Domestic violence course required every third renewal (counts toward total); First-time renewal requires 1 hour HIV/AIDS training",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "low",
+      "contact_email": "compliance@fl-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://fl-cme.example.test/online-portal",
+      "self_reporting_required": true,
+      "submission_method": "online_portal"
+    },
+    "state": "FL",
+    "state_name": "Florida",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "GA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Georgia Medical Association",
+      "Georgia Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "General CME activities acceptable to the Composite Medical Board",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Prescribing controlled substances and opioid stewardship",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Telehealth & Telemedicine": {
+        "description": "Telemedicine competency education (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "telehealth_telemedicine"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME activities acceptable to the Composite Medical Board",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Prescribing controlled substances and opioid stewardship",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Document telehealth training focus areas for audits.",
+        "description": "Telemedicine competency education (recommended)",
+        "hours_required": 0,
+        "key": "telehealth_telemedicine",
+        "mandatory": false,
+        "name": "Telehealth & Telemedicine"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": true
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Georgia counts opioid training toward the 40-hour total. Special requirements: Controlled substance prescribers must complete opioid training once; No more than 10 hours may be self-reported Category 2; Random CME audits conducted annually",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ga-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ga-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "GA",
+    "state_name": "Georgia",
+    "telehealth_training_required": true,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "HI": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Hawaii Medical Association",
+      "Hawaii Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Native Hawaiian health and cultural awareness (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "CME related to physician's practice",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid and controlled substance prescribing education",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "CME related to physician's practice",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid and controlled substance prescribing education",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Track these hours to support specialty board attestations.",
+        "description": "Native Hawaiian health and cultural awareness (recommended)",
+        "hours_required": 0,
+        "key": "cultural_competency",
+        "mandatory": false,
+        "name": "Cultural Competency"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Hawaii encourages CME on local health disparities. Special requirements: Controlled substance registrants must complete 2 hours of opioid CME; Physicians must attest to completion at renewal; Keep CME documentation for 4 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@hi-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://hi-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "HI",
+    "state_name": "Hawaii",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "IA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Iowa Medical Association",
+      "Iowa Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "End-of-Life Care": {
+        "description": "End-of-life care, hospice, or palliative care",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "end_of_life_care"
+      },
+      "General CME": {
+        "description": "General CME requirement per biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Chronic pain management or opioid prescribing (every 5 years)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "End-of-life care, hospice, or palliative care",
+        "hours_required": 2,
+        "key": "end_of_life_care",
+        "mandatory": true,
+        "name": "End-of-Life Care"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME requirement per biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Chronic pain management or opioid prescribing (every 5 years)",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Iowa tracks mandated content on a five-year rolling basis. Special requirements: Physicians must complete 2 hours in chronic pain or end-of-life care every 5 years; At least 20 hours must be Category 1 CME; Maintain CME records for six years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ia-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ia-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "IA",
+    "state_name": "Iowa",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "ID": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Idaho Medical Association",
+      "Idaho Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Ethics & Professional Responsibility": {
+        "description": "Professional ethics or jurisprudence",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "ethics_professional_responsibility"
+      },
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid, addiction, or pain management for prescribers",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Retain course syllabus highlighting ethics competencies.",
+        "description": "Professional ethics or jurisprudence",
+        "hours_required": 1,
+        "key": "ethics_professional_responsibility",
+        "mandatory": true,
+        "name": "Ethics & Professional Responsibility"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid, addiction, or pain management for prescribers",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Idaho allows up to 20 hours of Category 2 activities. Special requirements: Must include at least 20 hours of Category 1 credit; DEA-registered physicians must complete opioid CME every renewal; Maintain documentation for 7 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@id-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://id-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "ID",
+    "state_name": "Idaho",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "IL": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Illinois Medical Association",
+      "Illinois Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 24,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required (minimum 60 hours formal Category 1)",
+        "hours_required": 150,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Implicit Bias": {
+        "description": "Implicit bias awareness training",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "implicit_bias"
+      },
+      "Opioid Prescribing": {
+        "description": "Safe opioid prescribing for controlled substance licensees",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Sexual Harassment Prevention": {
+        "description": "State-mandated sexual harassment prevention training",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "sexual_harassment_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required (minimum 60 hours formal Category 1)",
+        "hours_required": 150,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Implicit bias awareness training",
+        "hours_required": 1,
+        "key": "implicit_bias",
+        "mandatory": true,
+        "name": "Implicit Bias"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Safe opioid prescribing for controlled substance licensees",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "State-mandated sexual harassment prevention training",
+        "hours_required": 1,
+        "key": "sexual_harassment_prevention",
+        "mandatory": true,
+        "name": "Sexual Harassment Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Illinois requires multiple mandated topics within the 150-hour total. Special requirements: At least 60 hours must be Category 1 CME; 3 hours opioid education required for controlled substance licensees; One-time 3-hour safe opioid course for initial controlled substance license",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@il-board.example.test",
+      "documentation_retention_years": 7,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://il-cme.example.test/online-portal",
+      "self_reporting_required": true,
+      "submission_method": "online_portal"
+    },
+    "state": "IL",
+    "state_name": "Illinois",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 150,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "IN": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Indiana Medical Association",
+      "Indiana Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "CME required by the Medical Licensing Board",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Human Trafficking Awareness": {
+        "description": "Human trafficking recognition and referral (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "human_trafficking_awareness"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and abuse awareness for prescribers",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "CME required by the Medical Licensing Board",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Human trafficking recognition and referral (one-time requirement)",
+        "hours_required": 1,
+        "key": "human_trafficking_awareness",
+        "mandatory": true,
+        "name": "Human Trafficking Awareness"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and abuse awareness for prescribers",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Indiana requires attestation of opioid education at renewal. Special requirements: Physicians must complete 2 hours opioid CME by the biennial renewal; No more than 2 hours of CME may relate to non-clinical practice management; Up to 10 hours may be Category 2 self-study",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@in-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://in-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "IN",
+    "state_name": "Indiana",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "KS": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Kansas Medical Association",
+      "Kansas Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "Category 1 CME": {
+        "description": "Minimum Category 1 CME each year",
+        "hours_required": 20,
+        "mandatory": true,
+        "slug": "category_1_cme"
+      },
+      "General CME": {
+        "description": "Annual CME requirement",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Prescribing controlled substances (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Minimum Category 1 CME each year",
+        "hours_required": 20,
+        "key": "category_1_cme",
+        "mandatory": true,
+        "name": "Category 1 CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Annual CME requirement",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Prescribing controlled substances (recommended)",
+        "hours_required": 1,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Kansas renews licenses annually on the birthday. Special requirements: At least 20 hours must be Category 1 CME; Remaining hours may include up to 20 hours of Category 2; Random audits conducted; retain certificates for six years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ks-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://ks-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "KS",
+    "state_name": "Kansas",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "KY": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Kentucky Medical Association",
+      "Kentucky Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "Domestic Violence": {
+        "description": "Domestic violence and elder abuse (every renewal)",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "domestic_violence"
+      },
+      "General CME": {
+        "description": "Total CME required per triennial cycle",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "KASPER, pain management, or addiction medicine",
+        "hours_required": 4,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Domestic violence and elder abuse (every renewal)",
+        "hours_required": 3,
+        "key": "domestic_violence",
+        "mandatory": true,
+        "name": "Domestic Violence"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required per triennial cycle",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "KASPER, pain management, or addiction medicine",
+        "hours_required": 4,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Kentucky mandates pain management CME tied to HB 1. Special requirements: DEA-registered physicians must complete 4.5 hours in pain management every 3 years; At least 30 hours must be Category 1 CME; Licensees must attest to completion of HB 1 requirements",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 4,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ky-board.example.test",
+      "documentation_retention_years": 8,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://ky-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "KY",
+    "state_name": "Kentucky",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "LA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Louisiana Medical Association",
+      "Louisiana Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substance prescribing once per cycle",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "Ethics & Professional Responsibility": {
+        "description": "Professional ethics or professionalism",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "ethics_professional_responsibility"
+      },
+      "General CME": {
+        "description": "Annual CME requirement",
+        "hours_required": 30,
+        "mandatory": true,
+        "slug": "general_cme"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing once per cycle",
+        "hours_required": 3,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Retain course syllabus highlighting ethics competencies.",
+        "description": "Professional ethics or professionalism",
+        "hours_required": 1,
+        "key": "ethics_professional_responsibility",
+        "mandatory": true,
+        "name": "Ethics & Professional Responsibility"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Annual CME requirement",
+        "hours_required": 30,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Louisiana counts live conferences toward Category 1. Special requirements: Licenses renew annually; 20 hours must be Category 1; Controlled substance prescribers must document 3 hours on prescribing; Audit rate approximately 10% each year",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "medium",
+      "contact_email": "compliance@la-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "license_anniversary",
+      "reporting_portal_url": "https://la-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "LA",
+    "state_name": "Louisiana",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 30,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Massachusetts Medical Association",
+      "Massachusetts Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "End-of-Life Care": {
+        "description": "End-of-life care (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "end_of_life_care"
+      },
+      "General CME": {
+        "description": "Total CME for each biennial renewal",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "pain_management"
+      },
+      "Risk Management": {
+        "description": "Risk management or quality assurance (counts toward total)",
+        "hours_required": 10,
+        "mandatory": true,
+        "slug": "risk_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "End-of-life care (one-time requirement)",
+        "hours_required": 1,
+        "key": "end_of_life_care",
+        "mandatory": true,
+        "name": "End-of-Life Care"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME for each biennial renewal",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 3,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Risk management or quality assurance (counts toward total)",
+        "hours_required": 10,
+        "key": "risk_management",
+        "mandatory": true,
+        "name": "Risk Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Massachusetts allows CMEs on healthcare disparities to satisfy risk management. Special requirements: 10 hours must focus on risk management topics; 3 hours pain management/opioid education for prescribers; Physicians who supervise PAs must complete 3 hours in supervising PA practice",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ma-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ma-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "MA",
+    "state_name": "Massachusetts",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MD": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Maryland Medical Association",
+      "Maryland Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 16,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural competency or implicit bias (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Total CME requirement per biennium",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Controlled dangerous substance prescribing education",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competency or implicit bias (one-time requirement)",
+        "hours_required": 1,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement per biennium",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled dangerous substance prescribing education",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Maryland mandates CDS education every renewal cycle. Special requirements: 50 hours must be completed in Category 1 CME; 2 hours of CDS prescribing for those with active CDS registration; Keep certificates for 6 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@md-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://md-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "MD",
+    "state_name": "Maryland",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "ME": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Maine Medical Association",
+      "Maine Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement each biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing education for controlled substance prescribers",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Risk Management": {
+        "description": "Risk management or quality improvement",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "risk_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement each biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing education for controlled substance prescribers",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Risk management or quality improvement",
+        "hours_required": 1,
+        "key": "risk_management",
+        "mandatory": true,
+        "name": "Risk Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Maine tracks mandated opioid education online. Special requirements: Physicians must complete 3 hours of opioid CME every renewal; At least 25 hours must be Category 1 CME; Maintain records for 6 years and provide upon audit",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@me-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://me-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "ME",
+    "state_name": "Maine",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MI": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Michigan Medical Association",
+      "Michigan Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "Category 1 CME": {
+        "description": "Minimum Category 1 credit hours",
+        "hours_required": 75,
+        "mandatory": true,
+        "slug": "category_1_cme"
+      },
+      "General CME": {
+        "description": "Total CME requirement per three-year cycle",
+        "hours_required": 150,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Human Trafficking Awareness": {
+        "description": "Human trafficking identification (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "human_trafficking_awareness"
+      },
+      "Pain Management": {
+        "description": "Pain management or end-of-life care (within 3 years)",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Minimum Category 1 credit hours",
+        "hours_required": 75,
+        "key": "category_1_cme",
+        "mandatory": true,
+        "name": "Category 1 CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement per three-year cycle",
+        "hours_required": 150,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Human trafficking identification (one-time requirement)",
+        "hours_required": 1,
+        "key": "human_trafficking_awareness",
+        "mandatory": true,
+        "name": "Human Trafficking Awareness"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management or end-of-life care (within 3 years)",
+        "hours_required": 3,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 45,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Michigan also requires implicit bias training each licensure cycle. Special requirements: At least 1 hour of implicit bias training each renewal; 75 hours must be Category 1 CME; Keep documentation for 4 renewal cycles",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@mi-board.example.test",
+      "documentation_retention_years": 8,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://mi-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "MI",
+    "state_name": "Michigan",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 150,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MN": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Minnesota Medical Association",
+      "Minnesota Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural competence or implicit bias (recommended)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Total CME requirement every three years",
+        "hours_required": 75,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing education for DEA registrants",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competence or implicit bias (recommended)",
+        "hours_required": 2,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement every three years",
+        "hours_required": 75,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing education for DEA registrants",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Minnesota recognizes self-assessment CME modules. Special requirements: At least 25 hours must be Category 1 CME; Licenses renew June 30 of odd-numbered years; Board encourages early renewal submissions",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@mn-board.example.test",
+      "documentation_retention_years": 7,
+      "reporting_deadline": "staggered_batch",
+      "reporting_portal_url": "https://mn-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "MN",
+    "state_name": "Minnesota",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 75,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MO": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Missouri Medical Association",
+      "Missouri Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 12,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement per biennial cycle",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Geriatric Medicine": {
+        "description": "Geriatrics and elder abuse recognition (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "geriatric_medicine"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and substance use disorders",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement per biennial cycle",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Geriatrics and elder abuse recognition (recommended)",
+        "hours_required": 1,
+        "key": "geriatric_medicine",
+        "mandatory": true,
+        "name": "Geriatric Medicine"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and substance use disorders",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Missouri counts opioid training toward the 50-hour total. Special requirements: No more than 15 hours may be self-study without interactive component; Controlled substance prescribers must complete opioid training; Maintain CME records for 6 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@mo-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://mo-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "MO",
+    "state_name": "Missouri",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MS": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Mississippi Medical Association",
+      "Mississippi Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 10,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing or addiction medicine for controlled substance prescribers",
+        "hours_required": 5,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Telehealth & Telemedicine": {
+        "description": "Telemedicine practice standards (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "telehealth_telemedicine"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing or addiction medicine for controlled substance prescribers",
+        "hours_required": 5,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Document telehealth training focus areas for audits.",
+        "description": "Telemedicine practice standards (recommended)",
+        "hours_required": 0,
+        "key": "telehealth_telemedicine",
+        "mandatory": false,
+        "name": "Telehealth & Telemedicine"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": true
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Mississippi emphasizes opioid stewardship training. Special requirements: Prescribers must complete 5 hours opioid CME every cycle; At least 20 hours must be Category 1 credit; Random audits each renewal period",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 5,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ms-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://ms-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "MS",
+    "state_name": "Mississippi",
+    "telehealth_training_required": true,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "MT": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Montana Medical Association",
+      "Montana Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement for each triennial renewal",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management and prescribed medications",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "pain_management"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide prevention training (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement for each triennial renewal",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and prescribed medications",
+        "hours_required": 2,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide prevention training (recommended)",
+        "hours_required": 1,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Montana allows remote interactive CME to count as live. Special requirements: At least 15 hours must be live or interactive CME; DEA registrants complete opioid education every renewal; Keep CME certificates for 5 years",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@mt-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "staggered_batch",
+      "reporting_portal_url": "https://mt-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "MT",
+    "state_name": "Montana",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NC": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "North Carolina Medical Association",
+      "North Carolina Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required each triennium",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Controlled substance prescribing for physicians who prescribe opioids",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Quality Improvement": {
+        "description": "Quality improvement or patient safety (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "quality_improvement"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required each triennium",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing for physicians who prescribe opioids",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Quality improvement or patient safety (recommended)",
+        "hours_required": 1,
+        "key": "quality_improvement",
+        "mandatory": true,
+        "name": "Quality Improvement"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "North Carolina accepts NC Medical Society-approved courses. Special requirements: 60 hours must include at least 30 Category 1 credits; Physicians prescribing controlled substances must complete 3 hours opioid CME; Report compliance during annual license renewal",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nc-board.example.test",
+      "documentation_retention_years": 8,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://nc-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "NC",
+    "state_name": "North Carolina",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "ND": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "North Dakota Medical Association",
+      "North Dakota Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "CME requirement for each three-year cycle",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and drug diversion training",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide prevention education (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "CME requirement for each three-year cycle",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and drug diversion training",
+        "hours_required": 3,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide prevention education (recommended)",
+        "hours_required": 1,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "North Dakota allows carryover of up to 20 hours. Special requirements: At least 15 hours must be live CME; DEA registrants must complete 3 hours opioid education; Attest to CME when renewing digitally",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nd-board.example.test",
+      "documentation_retention_years": 8,
+      "reporting_deadline": "staggered_batch",
+      "reporting_portal_url": "https://nd-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "ND",
+    "state_name": "North Dakota",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NE": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Nebraska Medical Association",
+      "Nebraska Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural competency or health equity (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing education",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competency or health equity (recommended)",
+        "hours_required": 1,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing education",
+        "hours_required": 3,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Nebraska allows up to 24 hours Category 2 credit. Special requirements: At least 25 hours must be Category 1 CME; 3 hours pain management required for those who prescribe opioid analgesics; Report CME via attestation during renewal",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ne-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://ne-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "NE",
+    "state_name": "Nebraska",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NH": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "New Hampshire Medical Association",
+      "New Hampshire Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement each biennium",
+        "hours_required": 100,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management, opioid prescribing, or addiction medicine",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "pain_management"
+      },
+      "Palliative Care": {
+        "description": "Palliative care and end-of-life care topics",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "palliative_care"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement each biennium",
+        "hours_required": 100,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management, opioid prescribing, or addiction medicine",
+        "hours_required": 3,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Palliative care and end-of-life care topics",
+        "hours_required": 2,
+        "key": "palliative_care",
+        "mandatory": true,
+        "name": "Palliative Care"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "New Hampshire permits up to 60 hours Category 2 credit. Special requirements: 40 hours must be Category 1 CME; DEA licensees must complete 3 hours opioid CME every cycle; Document CME in e-license renewal portal",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nh-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://nh-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "NH",
+    "state_name": "New Hampshire",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 100,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NJ": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "New Jersey Medical Association",
+      "New Jersey Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 24,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Category 1 CME": {
+        "description": "Minimum Category 1 CME",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "category_1_cme"
+      },
+      "Cultural Competency": {
+        "description": "Cultural competency education (one-time requirement)",
+        "hours_required": 6,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 100,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and alternatives for pain management",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Minimum Category 1 CME",
+        "hours_required": 40,
+        "key": "category_1_cme",
+        "mandatory": true,
+        "name": "Category 1 CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competency education (one-time requirement)",
+        "hours_required": 6,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 100,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and alternatives for pain management",
+        "hours_required": 1,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "New Jersey requires cultural competency training once per career. Special requirements: Employers must verify completion during renewal; End-of-life care training required for initial renewal and every once per cycle; Maintain CME documentation for 6 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nj-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://nj-cme.example.test/online-portal",
+      "self_reporting_required": true,
+      "submission_method": "online_portal"
+    },
+    "state": "NJ",
+    "state_name": "New Jersey",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 100,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NM": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "New Mexico Medical Association",
+      "New Mexico Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 19,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural competency and health equity",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Total CME each triennial cycle",
+        "hours_required": 75,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing education",
+        "hours_required": 5,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural competency and health equity",
+        "hours_required": 1,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME each triennial cycle",
+        "hours_required": 75,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing education",
+        "hours_required": 5,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "New Mexico emphasizes prescribing education for all DEA licensees. Special requirements: Controlled substance prescribers must complete 5 hours in pain management; At least 36 hours must be Category 1 CME; CME compliance attested through online renewal",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 5,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nm-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://nm-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "NM",
+    "state_name": "New Mexico",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 75,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NV": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Nevada Medical Association",
+      "Nevada Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement per biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing, misuse, and addiction prevention",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide prevention and awareness training",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement per biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing, misuse, and addiction prevention",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide prevention and awareness training",
+        "hours_required": 2,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Nevada requires topic-specific CME for opioid prescribers. Special requirements: Physicians must complete 2 hours in opioid prescribing and 2 hours in suicide prevention; At least 20 hours must be Category 1 CME; Retain CME records for 4 years",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@nv-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://nv-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "NV",
+    "state_name": "Nevada",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "NY": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "New York Medical Association",
+      "New York Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 24,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME hours per biennial registration",
+        "hours_required": 100,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Implicit Bias": {
+        "description": "Implicit bias awareness (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "implicit_bias"
+      },
+      "Infection Control": {
+        "description": "Infection control and barrier precautions",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "infection_control"
+      },
+      "Pain Management": {
+        "description": "Pain management, palliative care, and addiction medicine",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME hours per biennial registration",
+        "hours_required": 100,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Implicit bias awareness (recommended)",
+        "hours_required": 1,
+        "key": "implicit_bias",
+        "mandatory": true,
+        "name": "Implicit Bias"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Infection control and barrier precautions",
+        "hours_required": 3,
+        "key": "infection_control",
+        "mandatory": true,
+        "name": "Infection Control"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management, palliative care, and addiction medicine",
+        "hours_required": 3,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 0,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "New York tracks mandated courses separately from total CME. Special requirements: Infection control course required every 4 years; Pain management education required for prescribers; Up to 70 hours may be self-study CME",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 3,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ny-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://ny-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "NY",
+    "state_name": "New York",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 100,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "OH": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Ohio Medical Association",
+      "Ohio Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required each two-year cycle",
+        "hours_required": 100,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Human Trafficking Awareness": {
+        "description": "Human trafficking recognition and response (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "human_trafficking_awareness"
+      },
+      "Opioid Prescribing": {
+        "description": "Controlled substance prescribing (Category 1)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required each two-year cycle",
+        "hours_required": 100,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Human trafficking recognition and response (one-time requirement)",
+        "hours_required": 1,
+        "key": "human_trafficking_awareness",
+        "mandatory": true,
+        "name": "Human Trafficking Awareness"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing (Category 1)",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Ohio mandates opioid CME for new controlled substance prescribers. Special requirements: At least 40 hours must be Category 1 CME; Renewal occurs on the physician's birthday in even/odd year cycle; Keep CME proof for one full renewal cycle",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@oh-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://oh-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "OH",
+    "state_name": "Ohio",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 100,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "OK": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Oklahoma Medical Association",
+      "Oklahoma Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Annual CME requirement",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing or substance abuse education",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Risk Management": {
+        "description": "Risk management or jurisprudence",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "risk_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Annual CME requirement",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing or substance abuse education",
+        "hours_required": 1,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Risk management or jurisprudence",
+        "hours_required": 2,
+        "key": "risk_management",
+        "mandatory": true,
+        "name": "Risk Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Oklahoma allows carryover up to 20 Category 1 hours. Special requirements: At least 20 hours must be Category 1 CME; Controlled substance registrants must complete opioid CME; Renewal due on the last day of birth month",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@ok-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "fiscal_year_end",
+      "reporting_portal_url": "https://ok-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "OK",
+    "state_name": "Oklahoma",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "OR": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Oregon Medical Association",
+      "Oregon Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required per biennium",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management for initial license renewal",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "pain_management"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide assessment, treatment, and management",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required per biennium",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management for initial license renewal",
+        "hours_required": 1,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide assessment, treatment, and management",
+        "hours_required": 1,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Oregon endorses OHA-approved suicide prevention courses. Special requirements: First-time renewal requires pain management module; Licensed physicians must complete 1 hour suicide prevention every renewal; Document CME in the board's online system",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@or-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://or-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "OR",
+    "state_name": "Oregon",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "PA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Pennsylvania Medical Association",
+      "Pennsylvania Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 24,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Child Abuse Recognition": {
+        "description": "Child abuse recognition and reporting (initial license and renewals)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "child_abuse_recognition"
+      },
+      "General CME": {
+        "description": "General CME across approved categories",
+        "hours_required": 88,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing practices for prescribers",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Patient Safety": {
+        "description": "Patient safety and risk management topics",
+        "hours_required": 12,
+        "mandatory": true,
+        "slug": "patient_safety"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Child abuse recognition and reporting (initial license and renewals)",
+        "hours_required": 2,
+        "key": "child_abuse_recognition",
+        "mandatory": true,
+        "name": "Child Abuse Recognition"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME across approved categories",
+        "hours_required": 88,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing practices for prescribers",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Patient safety and risk management topics",
+        "hours_required": 12,
+        "key": "patient_safety",
+        "mandatory": true,
+        "name": "Patient Safety"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Pennsylvania requires licensees to upload certificates during audit. Special requirements: 12 hours must be in patient safety/risk management; Prescribers complete opioid education each renewal; Child abuse training may be counted toward patient safety hours",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@pa-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://pa-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "PA",
+    "state_name": "Pennsylvania",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 100,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "RI": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Rhode Island Medical Association",
+      "Rhode Island Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 11,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Cultural Competency": {
+        "description": "Cultural awareness or health disparities",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "cultural_competency"
+      },
+      "General CME": {
+        "description": "Total CME required per biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Substance Use Disorder": {
+        "description": "Substance use and opioid prescribing education",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "substance_use_disorder"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Cultural awareness or health disparities",
+        "hours_required": 2,
+        "key": "cultural_competency",
+        "mandatory": true,
+        "name": "Cultural Competency"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required per biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Substance use and opioid prescribing education",
+        "hours_required": 2,
+        "key": "substance_use_disorder",
+        "mandatory": true,
+        "name": "Substance Use Disorder"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Rhode Island allows online CME if accredited. Special requirements: At least 4 hours must address controlled substances and ethics; No more than 4 hours may be from practice management; Maintain CME documentation for 3 renewal cycles",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "medium",
+      "contact_email": "compliance@ri-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://ri-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "RI",
+    "state_name": "Rhode Island",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "SC": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "South Carolina Medical Association",
+      "South Carolina Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 12,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substances and prescribing practices",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "General CME": {
+        "description": "General CME requirement per biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Telehealth & Telemedicine": {
+        "description": "Telemedicine and remote practice standards (recommended)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "telehealth_telemedicine"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substances and prescribing practices",
+        "hours_required": 2,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME requirement per biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Document telehealth training focus areas for audits.",
+        "description": "Telemedicine and remote practice standards (recommended)",
+        "hours_required": 0,
+        "key": "telehealth_telemedicine",
+        "mandatory": false,
+        "name": "Telehealth & Telemedicine"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": true
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "South Carolina encourages live CME but accepts online. Special requirements: Physicians must complete controlled substance education once per renewal; License renewals due by June 30 of even-numbered years; Keep documentation for at least 3 years",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "medium",
+      "contact_email": "compliance@sc-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://sc-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "SC",
+    "state_name": "South Carolina",
+    "telehealth_training_required": true,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "SD": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "South Dakota Medical Association",
+      "South Dakota Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement every two years",
+        "hours_required": 30,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing for controlled substance registrants",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide assessment and prevention (one-time requirement)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement every two years",
+        "hours_required": 30,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing for controlled substance registrants",
+        "hours_required": 1,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide assessment and prevention (one-time requirement)",
+        "hours_required": 1,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "South Dakota accepts specialty board certification exams for credit. Special requirements: At least 20 hours must be Category 1 CME; Audit sample of licensees each renewal period; CME may be carried over up to 10 hours",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@sd-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://sd-cme.example.test/online-portal",
+      "self_reporting_required": true,
+      "submission_method": "online_portal"
+    },
+    "state": "SD",
+    "state_name": "South Dakota",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 30,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "TN": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Tennessee Medical Association",
+      "Tennessee Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "1-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substance prescribing (counts within total)",
+        "hours_required": 10,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "General CME": {
+        "description": "Annual CME requirement",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Pain Management": {
+        "description": "Pain management for prescribers",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing (counts within total)",
+        "hours_required": 10,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Annual CME requirement",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management for prescribers",
+        "hours_required": 2,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Tennessee requires 2 hours prescribing focus each year. Special requirements: At least 20 hours must be Category 1; Pain management/controlled substance CME must be board-approved; Renewal occurs on the licensee's birthday",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 1,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@tn-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "birth_month",
+      "reporting_portal_url": "https://tn-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "TN",
+    "state_name": "Tennessee",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "TX": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Texas Medical Association",
+      "Texas Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Ethics & Professional Responsibility": {
+        "description": "Ethics and professional responsibility (must be included)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "ethics_professional_responsibility"
+      },
+      "General CME": {
+        "description": "General CME hours",
+        "hours_required": 48,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Human Trafficking Awareness": {
+        "description": "Human trafficking prevention (one-time course)",
+        "hours_required": 0,
+        "mandatory": false,
+        "slug": "human_trafficking_awareness"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and pain management (every renewal)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Retain course syllabus highlighting ethics competencies.",
+        "description": "Ethics and professional responsibility (must be included)",
+        "hours_required": 1,
+        "key": "ethics_professional_responsibility",
+        "mandatory": true,
+        "name": "Ethics & Professional Responsibility"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "General CME hours",
+        "hours_required": 48,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and pain management (every renewal)",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Track these hours to support specialty board attestations.",
+        "description": "Human trafficking prevention (one-time course)",
+        "hours_required": 0,
+        "key": "human_trafficking_awareness",
+        "mandatory": false,
+        "name": "Human Trafficking Awareness"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 30,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Texas requires ethics CME as part of total hours. Special requirements: Must include 1 hour of ethics; 2 hours opioid education required for prescribers; License renewal every 2 years; AMA PRA Category 1 credit accepted",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@tx-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://tx-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "TX",
+    "state_name": "Texas",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 48,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "UT": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Utah Medical Association",
+      "Utah Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 11,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Controlled Substances": {
+        "description": "Controlled substance prescribing (DOPL-approved)",
+        "hours_required": 4,
+        "mandatory": true,
+        "slug": "controlled_substances"
+      },
+      "General CME": {
+        "description": "Total CME required per biennium",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide prevention training (each cycle)",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Controlled substance prescribing (DOPL-approved)",
+        "hours_required": 4,
+        "key": "controlled_substances",
+        "mandatory": true,
+        "name": "Controlled Substances"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required per biennium",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide prevention training (each cycle)",
+        "hours_required": 2,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Utah requires DOPL-approved courses for controlled substances. Special requirements: At least 34 hours must be directly related to the physician's practice; Controlled substance education required for all prescribers; Maintain CME documentation for 6 years",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "low",
+      "contact_email": "compliance@ut-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://ut-cme.example.test/online-portal",
+      "self_reporting_required": false,
+      "submission_method": "online_portal"
+    },
+    "state": "UT",
+    "state_name": "Utah",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "VA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Virginia Medical Association",
+      "Virginia Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required per biennium",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Geriatric Medicine": {
+        "description": "Geriatric care or end-of-life care",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "geriatric_medicine"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required per biennium",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Geriatric care or end-of-life care",
+        "hours_required": 2,
+        "key": "geriatric_medicine",
+        "mandatory": true,
+        "name": "Geriatric Medicine"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 2,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Virginia allows 2 hours of volunteer service to count toward CME. Special requirements: At least 30 hours must be Category 1 CME; Opioid prescribers must complete 2 hours pain management; Renewal occurs each even-numbered year",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "online_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@va-board.example.test",
+      "documentation_retention_years": 6,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://va-cme.example.test/email-upload",
+      "self_reporting_required": true,
+      "submission_method": "email_upload"
+    },
+    "state": "VA",
+    "state_name": "Virginia",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "VT": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Vermont Medical Association",
+      "Vermont Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Hospice & Palliative Care": {
+        "description": "Hospice, palliative care, or end-of-life care",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "hospice_palliative_care"
+      },
+      "Pain Management": {
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "pain_management"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 40,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Hospice, palliative care, or end-of-life care",
+        "hours_required": 1,
+        "key": "hospice_palliative_care",
+        "mandatory": true,
+        "name": "Hospice & Palliative Care"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Pain management and opioid prescribing",
+        "hours_required": 2,
+        "key": "pain_management",
+        "mandatory": true,
+        "name": "Pain Management"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Vermont requires opioid CME for prescribing physicians. Special requirements: At least 30 hours must be AMA PRA Category 1; Opioid prescribers must complete 2 hours pain management each renewal; Keep records for 10 years for audit purposes",
+    "opioid_mandate": {
+      "category": "Pain Management",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "high",
+      "contact_email": "compliance@vt-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "biennial_end_of_month",
+      "reporting_portal_url": "https://vt-cme.example.test/email-upload",
+      "self_reporting_required": false,
+      "submission_method": "email_upload"
+    },
+    "state": "VT",
+    "state_name": "Vermont",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 40,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "WA": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Washington Medical Association",
+      "Washington Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "4-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME required every four years",
+        "hours_required": 200,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and pain management (recommended for prescribers)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide assessment, treatment, and management (Category 1)",
+        "hours_required": 6,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME required every four years",
+        "hours_required": 200,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and pain management (recommended for prescribers)",
+        "hours_required": 1,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide assessment, treatment, and management (Category 1)",
+        "hours_required": 6,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 10,
+      "notes": "First-time renewal requires 10 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Washington uses a four-year CME reporting cycle. Special requirements: Physicians must complete 200 hours in the 4-year cycle; 6 hours suicide prevention using DOH-approved program; Renew every two years but CME attested at end of 4-year cycle",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 1,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 4,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@wa-board.example.test",
+      "documentation_retention_years": 9,
+      "reporting_deadline": "staggered_batch",
+      "reporting_portal_url": "https://wa-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "WA",
+    "state_name": "Washington",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 200,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "WI": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Wisconsin Medical Association",
+      "Wisconsin Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 7,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "Ethics & Professional Responsibility": {
+        "description": "Medical ethics or professionalism (recommended)",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "ethics_professional_responsibility"
+      },
+      "General CME": {
+        "description": "Biennial CME requirement",
+        "hours_required": 30,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Opioid Prescribing": {
+        "description": "Opioid prescribing and responsible opioid stewardship",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "opioid_prescribing"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Retain course syllabus highlighting ethics competencies.",
+        "description": "Medical ethics or professionalism (recommended)",
+        "hours_required": 1,
+        "key": "ethics_professional_responsibility",
+        "mandatory": true,
+        "name": "Ethics & Professional Responsibility"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Biennial CME requirement",
+        "hours_required": 30,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Opioid prescribing and responsible opioid stewardship",
+        "hours_required": 2,
+        "key": "opioid_prescribing",
+        "mandatory": true,
+        "name": "Opioid Prescribing"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": true,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 20,
+      "notes": "First-time renewal requires 20 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Wisconsin requires AMA PRA Category 1 CME. Special requirements: At least 30 Category 1 hours required per renewal; Controlled substance prescribers must complete 2 hours opioid CME; Carryover up to 10 hours with board approval",
+    "opioid_mandate": {
+      "category": "Opioid Prescribing",
+      "hours": 2,
+      "notes": "Applies to licensees with DEA registration.",
+      "required": true
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "high",
+      "contact_email": "compliance@wi-board.example.test",
+      "documentation_retention_years": 4,
+      "reporting_deadline": "biennial_birth_month",
+      "reporting_portal_url": "https://wi-cme.example.test/online-portal",
+      "self_reporting_required": true,
+      "submission_method": "online_portal"
+    },
+    "state": "WI",
+    "state_name": "Wisconsin",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 30,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "WV": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "West Virginia Medical Association",
+      "West Virginia Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": false,
+      "max_hours": 0,
+      "restrictions": "Carry-over limited to general CME categories.",
+      "window": "2-year cycle"
+    },
+    "categories": {
+      "End-of-Life Care": {
+        "description": "End-of-life care or pain management",
+        "hours_required": 2,
+        "mandatory": true,
+        "slug": "end_of_life_care"
+      },
+      "General CME": {
+        "description": "Total CME per biennial renewal",
+        "hours_required": 50,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Substance Use Disorder": {
+        "description": "Substance use disorders and opioid prescribing",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "substance_use_disorder"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "End-of-life care or pain management",
+        "hours_required": 2,
+        "key": "end_of_life_care",
+        "mandatory": true,
+        "name": "End-of-Life Care"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME per biennial renewal",
+        "hours_required": 50,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Substance use disorders and opioid prescribing",
+        "hours_required": 3,
+        "key": "substance_use_disorder",
+        "mandatory": true,
+        "name": "Substance Use Disorder"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": false,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 15,
+      "notes": "First-time renewal requires 15 additional general CME hours. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 60,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "West Virginia mandates drug diversion training. Special requirements: At least 30 hours must be Category 1 CME; 3 hours drug diversion training each renewal for prescribers; Board may require live CME for certain audits",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 2,
+    "reporting_requirements": {
+      "attestation_method": "signed_affidavit",
+      "audit_frequency": "medium",
+      "contact_email": "compliance@wv-board.example.test",
+      "documentation_retention_years": 5,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://wv-cme.example.test/postal-mail",
+      "self_reporting_required": true,
+      "submission_method": "postal_mail"
+    },
+    "state": "WV",
+    "state_name": "West Virginia",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 50,
+    "updated_at": "2025-11-05T04:23:03Z"
+  },
+  "WY": {
+    "accepted_providers": [
+      "AMA",
+      "ACCME",
+      "Wyoming Medical Association",
+      "Wyoming Board of Medicine"
+    ],
+    "carry_over_policy": {
+      "allowed": true,
+      "max_hours": 17,
+      "restrictions": "Only AMA PRA Category 1 credits may be carried over.",
+      "window": "3-year cycle"
+    },
+    "categories": {
+      "General CME": {
+        "description": "Total CME requirement every three years",
+        "hours_required": 60,
+        "mandatory": true,
+        "slug": "general_cme"
+      },
+      "Substance Use Disorder": {
+        "description": "Substance use disorders or opioid prescribing",
+        "hours_required": 3,
+        "mandatory": true,
+        "slug": "substance_use_disorder"
+      },
+      "Suicide Prevention": {
+        "description": "Suicide prevention or mental health training",
+        "hours_required": 1,
+        "mandatory": true,
+        "slug": "suicide_prevention"
+      }
+    },
+    "category_matrix": [
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Total CME requirement every three years",
+        "hours_required": 60,
+        "key": "general_cme",
+        "mandatory": true,
+        "name": "General CME"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Substance use disorders or opioid prescribing",
+        "hours_required": 3,
+        "key": "substance_use_disorder",
+        "mandatory": true,
+        "name": "Substance Use Disorder"
+      },
+      {
+        "applies_to": [
+          "MD",
+          "DO"
+        ],
+        "compliance_tip": "Log credits within 30 days of completion.",
+        "description": "Suicide prevention or mental health training",
+        "hours_required": 1,
+        "key": "suicide_prevention",
+        "mandatory": true,
+        "name": "Suicide Prevention"
+      }
+    ],
+    "compliance_flags": {
+      "carry_over_allowed": true,
+      "opioid_required": false,
+      "telehealth_required": false
+    },
+    "first_time_renewal": {
+      "additional_hours_required": 0,
+      "notes": "First-time renewal follows standard CME totals. Include an attestation of completion with renewal submission."
+    },
+    "grace_period_days": 90,
+    "license_type": "MD/DO",
+    "license_types_supported": [
+      "MD",
+      "DO"
+    ],
+    "notes": "Wyoming tracks CME via self-reporting portal. Special requirements: At least 30 hours must be Category 1 CME; Prescribers must complete substance use CME each cycle; Renewal occurs on December 31 of even-numbered years",
+    "opioid_mandate": {
+      "category": null,
+      "hours": 0,
+      "notes": "No dedicated opioid prescribing mandate noted.",
+      "required": false
+    },
+    "renewal_cycle_years": 3,
+    "reporting_requirements": {
+      "attestation_method": "board_portal_attestation",
+      "audit_frequency": "medium",
+      "contact_email": "compliance@wy-board.example.test",
+      "documentation_retention_years": 7,
+      "reporting_deadline": "renewal_anniversary",
+      "reporting_portal_url": "https://wy-cme.example.test/postal-mail",
+      "self_reporting_required": false,
+      "submission_method": "postal_mail"
+    },
+    "state": "WY",
+    "state_name": "Wyoming",
+    "telehealth_training_required": false,
+    "total_cme_hours_required": 60,
+    "updated_at": "2025-11-05T04:23:03Z"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RDSProductionRefreshPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateDBSnapshot",
+        "rds:DeleteDBInstance",
+        "rds:CreateDBInstance",
+        "rds:ModifyDBInstance",
+        "rds:RestoreDBInstanceFromDBSnapshot",
+        "rds:AddTagsToResource"
+      ],
+      "Resource": [
+        "arn:aws:rds:us-east-1:051826703172:db:credentialmate-db",
+        "arn:aws:rds:us-east-1:051826703172:snapshot:credentialmate-*",
+        "arn:aws:rds:us-east-1:051826703172:subgrp:credentialmate-db-subnet-group",
+        "arn:aws:rds:us-east-1:051826703172:pg:*",
+        "arn:aws:rds:us-east-1:051826703172:og:*",
+        "arn:aws:rds:us-east-1:051826703172:secgrp:*"
+      ]
+    },
+    {
+      "Sid": "EC2AMIBackupPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateImage",
+        "ec2:CreateSnapshot",
+        "ec2:CreateTags"
+      ],
+      "Resource": [
+        "arn:aws:ec2:us-east-1:051826703172:instance/i-0c0ab2d5900615cd6",
+        "arn:aws:ec2:us-east-1:051826703172:image/*",
+        "arn:aws:ec2:us-east-1:051826703172:snapshot/*"
+      ]
+    },
+    {
+      "Sid": "RDSSubnetGroupAccess",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBSubnetGroups"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

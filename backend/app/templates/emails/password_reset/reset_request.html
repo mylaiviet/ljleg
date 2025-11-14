@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Password Reset Request{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <p>We received a request to reset your password for your CredentialMate account.</p>
+
+    <p>Click the button below to reset your password. This link will expire in <strong>{{ reset_token_expires }}</strong>.</p>
+</div>
+
+<div class="button-container">
+    <a href="{{ reset_link }}" class="button">
+        Reset Password
+    </a>
+</div>
+
+<div class="content-block">
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">🔒 Security Notice</p>
+        <p style="margin: 8px 0 0 0;">
+            <strong>Do not share this link</strong> with anyone. This is a secure, one-time link for your account only.
+        </p>
+    </div>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        <strong>Didn't request a password reset?</strong><br>
+        If you didn't request this, you can safely ignore this email. Your password will not be changed.
+    </p>
+
+    <p style="font-size: 14px; color: #6b7280;">
+        For security reasons, we recommend changing your password if you suspect unauthorized access to your account.
+    </p>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 13px; color: #9ca3af;">
+        Need help? Contact our support team at <a href="{{ support_url }}" style="color: #3b82f6;">{{ support_url }}</a>
+    </p>
+</div>
+{% endblock %}

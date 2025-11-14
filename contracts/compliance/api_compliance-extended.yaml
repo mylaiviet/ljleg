@@ -1,0 +1,164 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Compliance Service (Extended)
+  description: Comprehensive compliance monitoring and reporting API
+  version: 1.0.0
+  x-owner: Agent 2 (Backend)
+  x-compliance:
+    - HIPAA 45 CFR 164.312(b) - Audit Controls
+    - SOC 2 CC7.2 - Monitoring
+
+paths:
+  /compliance/status:
+    get:
+      summary: Get Compliance Status
+      operationId: getComplianceStatus
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User compliance status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id: {type: string, format: uuid}
+                  total_licenses: {type: integer}
+                  compliant_count: {type: integer}
+                  at_risk_count: {type: integer}
+                  non_compliant_count: {type: integer}
+                  overall_status: {type: string}
+                  states: {type: array, items: {type: object}}
+
+  /compliance/gap-analysis:
+    get:
+      summary: Get Gap Analysis
+      operationId: getGapAnalysis
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CME gap analysis
+
+  /compliance/reports/summary:
+    get:
+      summary: Get Summary Report
+      operationId: getSummaryReport
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Summary report
+
+  /compliance/reports/activities:
+    get:
+      summary: Export Activities CSV
+      operationId: exportActivitiesCSV
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+          content:
+            text/csv: {}
+
+  /compliance/state-requirements:
+    get:
+      summary: Get All State Requirements
+      operationId: getAllStateRequirements
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: State requirements
+
+  /compliance/check:
+    get:
+      summary: Check Compliance
+      operationId: checkCompliance
+      tags: [Compliance]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state_code
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+        - name: license_type
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: renewal_date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Compliance check result
+        '404':
+          description: License not found
+
+  /provider/dashboard/licenses:
+    get:
+      summary: Get Provider Licenses
+      operationId: getProviderLicenses
+      tags: [Provider Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Provider licenses
+
+  /provider/dashboard/cme:
+    get:
+      summary: Get Provider CME
+      operationId: getProviderCME
+      tags: [Provider Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Provider CME data
+
+  /provider/dashboard/documents:
+    get:
+      summary: Get Provider Documents
+      operationId: getProviderDocuments
+      tags: [Provider Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Provider documents
+
+  /provider/dashboard/deadlines:
+    get:
+      summary: Get Provider Deadlines
+      operationId: getProviderDeadlines
+      tags: [Provider Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Upcoming deadlines
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  stability: stable

@@ -1,0 +1,44 @@
+# CredentialMate Orchestration System Requirements
+# Root-level dependencies for CLI, automation, and orchestration scripts
+
+# CLI Framework
+typer[all]==0.12.3          # Modern CLI framework with rich formatting
+rich==13.7.1                # Rich text and beautiful formatting in terminal
+click==8.1.7                # Required by Typer
+
+# Data Processing & Validation
+pyyaml==6.0.1              # YAML parsing for schema definitions
+pydantic==2.5.3            # Data validation and settings management
+jsonschema==4.21.1         # JSON schema validation
+
+# Terminal & Output
+termcolor==2.4.0           # Terminal color output
+colorama==0.4.6            # Cross-platform colored terminal text
+
+# Utilities
+python-dateutil==2.8.2     # Date/time utilities
+tabulate==0.9.0            # Pretty-print tabular data
+
+# Testing (for orchestration scripts)
+pytest==7.4.4              # Testing framework
+pytest-cov==4.1.0          # Coverage plugin
+
+# Code Quality (for audit scripts)
+black==24.2.0              # Code formatter
+flake8==7.0.0              # Style guide enforcement
+mypy==1.8.0                # Static type checker
+isort==5.13.2              # Import sorting
+
+# Security (for audit scripts)
+bandit==1.7.7              # Security issue scanner
+safety==3.0.1              # Dependency vulnerability checker
+
+# Git Operations
+GitPython==3.1.41          # Git repository interaction
+
+# CSV Processing
+pandas==2.2.0              # Advanced CSV operations (optional)
+csv23==0.3.4               # Enhanced CSV handling
+
+# Note: Backend-specific dependencies (FastAPI, SQLAlchemy, etc.)
+# are in backend/requirements.txt

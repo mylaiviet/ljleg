@@ -1,0 +1,21 @@
+{
+  "scripts": {
+    "dashboard": "tsx scripts/generate-dashboard.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:verbose": "jest --verbose"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.2.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.10.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "tsx": "^4.20.6"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "fuse.js": "^7.1.0"
+  }
+}

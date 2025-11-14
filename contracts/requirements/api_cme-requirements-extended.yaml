@@ -1,0 +1,204 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate CME Requirements Service (Extended)
+  description: Complete CME requirements reference API with state-specific data
+  version: 1.0.0
+  x-owner: Agent 2 (Backend)
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(5)(ii)(D)
+    - SOC 2 CC6.6
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+
+paths:
+  /cme-requirements/states:
+    get:
+      summary: List States
+      operationId: listStates
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: board_type
+          in: query
+          schema:
+            type: string
+            enum: [MEDICAL, OSTEOPATHIC, COMBINED]
+        - name: provider_type
+          in: query
+          schema:
+            type: string
+            enum: [MD, DO, BOTH]
+      responses:
+        '200':
+          description: States list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  states: {type: array, items: {type: object}}
+
+  /cme-requirements/states/{state_code}:
+    get:
+      summary: Get State Requirements
+      operationId: getStateRequirements
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state_code
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+      responses:
+        '200':
+          description: State requirements
+        '404':
+          description: State not found
+
+  /cme-requirements/content:
+    get:
+      summary: List Content Requirements
+      operationId: listContentRequirements
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Content requirements list
+
+  /cme-requirements/exemptions:
+    get:
+      summary: List Exemptions
+      operationId: listExemptions
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Exemptions list
+
+  /cme-requirements/special:
+    get:
+      summary: List Special Requirements
+      operationId: listSpecialRequirements
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Special requirements list
+
+  /cme-requirements/boards:
+    get:
+      summary: List Board Contacts
+      operationId: listBoardContacts
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Board contacts list
+
+  /cme-requirements/statistics:
+    get:
+      summary: Get Statistics
+      operationId: getStatistics
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CME statistics
+
+  /cme-requirements/export/csv/base-requirements:
+    get:
+      summary: Export Base Requirements CSV
+      operationId: exportBaseRequirementsCSV
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+          content:
+            text/csv:
+              schema:
+                type: string
+
+  /cme-requirements/export/csv/content-requirements:
+    get:
+      summary: Export Content Requirements CSV
+      operationId: exportContentRequirementsCSV
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+
+  /cme-requirements/export/csv/exemptions:
+    get:
+      summary: Export Exemptions CSV
+      operationId: exportExemptionsCSV
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+
+  /cme-requirements/export/csv/special-requirements:
+    get:
+      summary: Export Special Requirements CSV
+      operationId: exportSpecialRequirementsCSV
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+
+  /cme-requirements/export/csv/board-contacts:
+    get:
+      summary: Export Board Contacts CSV
+      operationId: exportBoardContactsCSV
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV file
+
+  /cme-requirements/export/csv/complete:
+    get:
+      summary: Export Complete Dataset
+      operationId: exportCompleteDataset
+      tags: [CME Requirements]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: ZIP file with all CSVs
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  stability: stable

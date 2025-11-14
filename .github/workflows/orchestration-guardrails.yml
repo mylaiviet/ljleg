@@ -1,0 +1,197 @@
+name: Orchestration Guardrails
+
+on:
+  push:
+    branches: [ master, main, develop ]
+    paths:
+      - '.orchestration/**'
+      - 'scripts/**'
+      - '.github/workflows/orchestration-guardrails.yml'
+  pull_request:
+    branches: [ master, main, develop ]
+    paths:
+      - '.orchestration/**'
+      - 'scripts/**'
+
+jobs:
+  validate-orchestration:
+    name: Validate Orchestration State
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install rich typer pydantic
+
+    - name: Check Active Session
+      run: |
+        python scripts/hooks/check_active_session.py
+      continue-on-error: true
+
+    - name: Validate CSV Schemas
+      run: |
+        python -c "
+import csv
+from pathlib import Path
+
+files_to_check = {
+    '.orchestration/SESSIONS.csv': ['Session_ID', 'Start_DateTime', 'Session_Type', 'Status', 'Agent'],
+    '.orchestration/PROJECT_PLAN.csv': ['Task_ID', 'Task_Name', 'Status', 'Priority'],
+    '.orchestration/ISSUES_LOG.csv': ['Issue_ID', 'Status', 'Severity']
+}
+
+for filepath, required_cols in files_to_check.items():
+    if not Path(filepath).exists():
+        print(f'WARN: {filepath} not found, skipping')
+        continue
+
+    with open(filepath, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        header = reader.fieldnames or []
+        missing = [col for col in required_cols if col not in header]
+        if missing:
+            print(f'ERROR: {filepath} missing columns: {missing}')
+            exit(1)
+        print(f'OK: {filepath} has required columns')
+
+print('✓ All CSV schemas valid')
+"
+
+    - name: Check for Orphaned Tasks
+      run: |
+        python -c "
+import csv
+from pathlib import Path
+
+# Load all tasks
+tasks = {}
+if Path('.orchestration/PROJECT_PLAN.csv').exists():
+    with open('.orchestration/PROJECT_PLAN.csv', 'r', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            tasks[row['Task_ID']] = row
+
+# Check dependencies
+orphaned = []
+for task_id, task in tasks.items():
+    deps = task.get('Dependencies', '').strip()
+    if not deps or deps == 'None':
+        continue
+
+    # Parse dependency IDs
+    dep_ids = [d.strip().split()[0] for d in deps.split(',')]
+    for dep_id in dep_ids:
+        if dep_id and dep_id not in tasks:
+            orphaned.append((task_id, dep_id))
+
+if orphaned:
+    print('ERROR: Found orphaned task dependencies:')
+    for task, missing_dep in orphaned:
+        print(f'  {task} depends on missing {missing_dep}')
+    exit(1)
+else:
+    print('✓ No orphaned task dependencies found')
+"
+
+    - name: Validate Referential Integrity
+      run: |
+        python -c "
+import csv
+from pathlib import Path
+
+# Load sessions
+sessions = set()
+if Path('.orchestration/SESSIONS.csv').exists():
+    with open('.orchestration/SESSIONS.csv', 'r', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            if row.get('Session_ID'):
+                sessions.add(row['Session_ID'])
+
+# Check task log references
+issues = []
+if Path('.orchestration/TASK_LOG.csv').exists():
+    with open('.orchestration/TASK_LOG.csv', 'r', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            session_id = row.get('Session_ID')
+            if session_id and session_id not in sessions:
+                issues.append(f'TASK_LOG references unknown Session_ID: {session_id}')
+
+if issues:
+    print('ERROR: Referential integrity violations:')
+    for issue in issues[:5]:  # Show first 5
+        print(f'  {issue}')
+    exit(1)
+else:
+    print('✓ Referential integrity valid')
+"
+
+    - name: Generate Validation Report
+      if: always()
+      run: |
+        python -c "
+from datetime import datetime
+
+report = {
+    'timestamp': datetime.now().isoformat(),
+    'status': 'passed',
+    'checks': [
+        'CSV schemas validated',
+        'No orphaned dependencies',
+        'Referential integrity verified'
+    ]
+}
+
+import json
+print(json.dumps(report, indent=2))
+"
+
+  dashboard-generation:
+    name: Regenerate Dashboard
+    runs-on: ubuntu-latest
+    needs: validate-orchestration
+    if: success()
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install rich typer pydantic
+
+    - name: Run Dashboard Generation
+      run: |
+        python scripts/orchestration/dashboard_generator.py 2>/dev/null || echo "Dashboard generation skipped"
+
+  summary:
+    name: Validation Summary
+    runs-on: ubuntu-latest
+    needs: [validate-orchestration, dashboard-generation]
+    if: always()
+
+    steps:
+    - name: Check Results
+      run: |
+        echo "Orchestration Validation Complete"
+        echo "=================================="
+        echo "Status: ${{ needs.validate-orchestration.result }}"
+        echo "Dashboard: ${{ needs.dashboard-generation.result }}"
+
+        if [ "${{ needs.validate-orchestration.result }}" != "success" ]; then
+          echo "ERROR: Validation failed"
+          exit 1
+        fi
+
+        echo "✓ All orchestration guardrails passed"

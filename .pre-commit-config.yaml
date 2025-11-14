@@ -1,0 +1,151 @@
+# Pre-commit Hooks Configuration
+# Phase 1 - GovernanceBuilder: API Contract Enforcement & Validation
+# Compliance: HIPAA 45 CFR 164.312(b), SOC 2 CC6.6
+
+repos:
+  # Python code quality and formatting
+  - repo: https://github.com/psf/black
+    rev: 23.12.0
+    hooks:
+      - id: black
+        language_version: python3.11
+        args: [--line-length=100]
+        stages: [commit]
+
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: [--profile=black]
+        stages: [commit]
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 6.1.0
+    hooks:
+      - id: flake8
+        args: [--max-line-length=100, --extend-ignore=E203]
+        stages: [commit]
+
+  # YAML validation
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.32.0
+    hooks:
+      - id: yamllint
+        args: [--config-data='{extends: default, rules: {line-length: {max: 120}, indentation: {spaces: 2}}}']
+        stages: [commit]
+
+  # JSON validation
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-json
+        stages: [commit]
+      - id: check-yaml
+        stages: [commit]
+      - id: check-merge-conflict
+        stages: [commit]
+      - id: end-of-file-fixer
+        stages: [commit]
+      - id: trailing-whitespace
+        stages: [commit]
+
+  # Local governance validation hooks
+  - repo: local
+    hooks:
+      # API Contract Validation
+      - id: validate-api-contracts
+        name: Validate API Contracts (OpenAPI 3.0)
+        entry: python scripts/validate_api_contracts.py
+        language: python
+        files: ^contracts/.*\.ya?ml$
+        stages: [commit]
+        pass_filenames: true
+        description: Validate API contract YAML files against OpenAPI 3.0 spec
+
+      # Contract Registry Update
+      - id: update-api-registry
+        name: Update API Registry
+        entry: python scripts/update_api_registry.py
+        language: python
+        files: ^(contracts/|backend/app/routers/).*\.(ya?ml|py)$
+        stages: [commit]
+        always_run: true
+        pass_filenames: true
+        description: Update API_REGISTRY.csv with contract changes
+
+      # Python API Contract Compliance Check
+      - id: check-api-contracts-compliance
+        name: Check API Contract Compliance
+        entry: python scripts/check_contracts_compliance.py
+        language: python
+        files: ^(backend/app/routers/|contracts/).*\.(py|ya?ml)$
+        stages: [commit]
+        pass_filenames: true
+        description: Verify backend routes match contract specifications
+
+      # Phase 4 Week 2: AI Enforcement with Pre-Commit Hooks
+
+      # Contract Drift Detection
+      - id: detect-contract-drift
+        name: Detect Contract Drift
+        entry: python scripts/check_contract_drift.py
+        language: python
+        files: ^(backend/app/routers/|contracts/).*\.(py|ya?ml)$
+        stages: [commit]
+        pass_filenames: false
+        always_run: false
+        description: Detect drift between backend routes and OpenAPI contracts
+
+      # Service Dependency Validation
+      - id: validate-service-dependencies
+        name: Validate Service Dependencies
+        entry: python scripts/check_service_dependencies.py
+        language: python
+        files: ^backend/app/.*\.py$
+        stages: [commit]
+        pass_filenames: false
+        always_run: false
+        description: Validate new service dependencies against governance
+
+      # Auth Compliance Validation
+      - id: validate-auth-changes
+        name: Validate Auth Changes
+        entry: python scripts/check_auth_changes.py
+        language: python
+        files: ^backend/app/(core/security|routers/auth|middleware/auth).*\.py$
+        stages: [commit]
+        pass_filenames: false
+        always_run: false
+        description: Validate auth changes against HIPAA requirements
+
+      # API Governance Checklist (Phase 1: GovernanceBuilder)
+      - id: api-governance-checklist
+        name: API Governance Checklist
+        entry: bash scripts/run_api_governance_checklist.sh
+        language: bash
+        files: ^(backend/app/|contracts/|governance/).*\.(py|ya?ml|csv)$
+        stages: [commit, push]
+        always_run: true
+        pass_filenames: false
+        description: Validate API contracts, census data, and governance compliance
+
+      # TDD Phase Enforcement (Prevent commits without TDD workflow)
+      - id: enforce-tdd-workflow
+        name: Enforce TDD Workflow
+        entry: python scripts/enforce_tdd_workflow.py
+        language: python
+        files: ^(backend/app/|backend/tests/).*\.py$
+        stages: [commit]
+        always_run: false
+        pass_filenames: true
+        description: Block commits to production code without corresponding TDD phase logs
+
+# Global configuration
+default_stages: [commit]
+fail_fast: false
+ci:
+  autofix_commit_msg: 'refactor: apply pre-commit hooks'
+  autoupdate_branch: ''
+  autoupdate_commit_msg: 'chore: update pre-commit hooks'
+  skip: []
+  submodules: false

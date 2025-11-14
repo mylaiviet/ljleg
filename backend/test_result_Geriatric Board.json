@@ -1,0 +1,31 @@
+{
+  "document_type": "cme",
+  "extracted_data": {
+    "issuing_authority": "American College of Physicians",
+    "credential_number": "ACP-2024-12345",
+    "status": "active"
+  },
+  "confidence_score": 0.89,
+  "field_confidence": {
+    "document_type": 0.93,
+    "provider_name": 0.0,
+    "credential_number": 0.88,
+    "dates": 0.92,
+    "jurisdiction": 0.0,
+    "overall": 0.89
+  },
+  "warnings": [
+    "Provider name not visible in this view",
+    "Uncertainties detected: Provider name not shown on certificate",
+    "Low confidence in 'provider_name' field (0%). Please verify.",
+    "Low confidence in 'jurisdiction' field (0%). Please verify.",
+    "Document type 'board_certification' not fully implemented. Used conversational parsing."
+  ],
+  "parsing_method": "conversational_fallback",
+  "parsing_metadata": {
+    "routing_reason": "Type 'board_certification' not implemented in rigid schema",
+    "classification_confidence": 0.92,
+    "classification_type": "board_certification"
+  },
+  "processing_time_seconds": 0.0006031990051269531
+}

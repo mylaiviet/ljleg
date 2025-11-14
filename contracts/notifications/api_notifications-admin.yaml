@@ -1,0 +1,349 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Notification Admin API
+  description: Administrative endpoints for notification queue management and monitoring
+  version: 1.0.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: notification_service
+  x-compliance:
+    - HIPAA 45 CFR 164.312(b) - Audit Controls
+    - SOC 2 CC6.6 - Change Management
+    - SOC 2 CC7.2 - System Monitoring
+
+servers:
+  - url: http://localhost:8000
+    description: Local development
+  - url: https://credentialmate.com
+    description: Production
+
+paths:
+  /api/notifications/queue:
+    get:
+      summary: List queued notifications
+      operationId: listNotificationQueue
+      description: Retrieve notification queue with filtering by status and pagination
+      tags:
+        - Notifications Admin
+      x-auth-required: true
+      x-role-required: admin
+      x-rate-limit: 60/min
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [PENDING, PROCESSING, SENT, FAILED, CANCELLED]
+          description: Filter by notification status
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            minimum: 1
+            maximum: 100
+          description: Number of results per page
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+          description: Pagination offset
+      responses:
+        '200':
+          description: Notification queue retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: Total number of matching notifications
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+                  notifications:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/QueuedNotification'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/notifications/history:
+    get:
+      summary: List notification history
+      operationId: listNotificationHistory
+      description: Retrieve notification history with date range filtering and pagination
+      tags:
+        - Notifications Admin
+      x-auth-required: true
+      x-role-required: admin
+      x-rate-limit: 60/min
+      parameters:
+        - name: start_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: Start date for history range (ISO 8601)
+        - name: end_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: End date for history range (ISO 8601)
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            minimum: 1
+            maximum: 100
+          description: Number of results per page
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+          description: Pagination offset
+      responses:
+        '200':
+          description: Notification history retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: Total number of matching notifications
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+                  notifications:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/QueuedNotification'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/notifications/retry/{notification_id}:
+    post:
+      summary: Retry failed notification
+      operationId: retryNotification
+      description: Manually retry a failed notification by resetting status to PENDING
+      tags:
+        - Notifications Admin
+      x-auth-required: true
+      x-role-required: admin
+      x-rate-limit: 60/min
+      parameters:
+        - name: notification_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Notification queue ID
+      responses:
+        '200':
+          description: Notification retry initiated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Notification queued for retry"
+                  notification:
+                    $ref: '#/components/schemas/QueuedNotification'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/notifications/stats:
+    get:
+      summary: Get notification queue statistics
+      operationId: getNotificationStats
+      description: Retrieve real-time statistics about notification queue (counts by status, recent activity)
+      tags:
+        - Notifications Admin
+      x-auth-required: true
+      x-role-required: admin
+      x-rate-limit: 60/min
+      responses:
+        '200':
+          description: Notification statistics retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  queue_depth:
+                    type: object
+                    properties:
+                      pending:
+                        type: integer
+                      processing:
+                        type: integer
+                      failed:
+                        type: integer
+                    description: Current queue depth by status
+                  recent_activity:
+                    type: object
+                    properties:
+                      last_hour:
+                        type: integer
+                        description: Notifications sent in last hour
+                      last_24h:
+                        type: integer
+                        description: Notifications sent in last 24 hours
+                  error_rate:
+                    type: object
+                    properties:
+                      last_hour:
+                        type: number
+                        format: float
+                        description: Error rate (0.0-1.0) in last hour
+                      last_24h:
+                        type: number
+                        format: float
+                        description: Error rate (0.0-1.0) in last 24 hours
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    QueuedNotification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Notification queue record ID
+        notification_type:
+          type: string
+          enum: [LICENSE_EXPIRATION, CME_DEADLINE, COMPLIANCE_ALERT, PASSWORD_RESET, ACCOUNT_SECURITY, SYSTEM_ALERT, WEEKLY_SUMMARY]
+          description: Type of notification
+        recipient_email:
+          type: string
+          format: email
+          description: Recipient email address
+        status:
+          type: string
+          enum: [PENDING, PROCESSING, SENT, FAILED, CANCELLED]
+          description: Current notification status
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Delivery priority (1=lowest, 10=highest)
+        scheduled_for:
+          type: string
+          format: date-time
+          description: When notification should be sent
+        sent_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: When notification was successfully sent
+        retry_count:
+          type: integer
+          description: Number of retry attempts
+        last_error:
+          type: string
+          nullable: true
+          description: Last error message (if failed)
+        payload:
+          type: object
+          description: Notification template variables
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+  responses:
+    BadRequest:
+      description: Invalid request parameters
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+                example: "Not authenticated"
+    Forbidden:
+      description: Insufficient permissions (admin role required)
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+                example: "Admin role required"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string

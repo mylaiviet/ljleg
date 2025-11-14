@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-7.4.3, pluggy-1.6.0 -- C:\Program Files\Python310\python.exe
+cachedir: .pytest_cache
+rootdir: c:\credentialmate
+plugins: anyio-3.7.1, Faker-20.1.0, asyncio-0.21.1, cov-4.1.0
+asyncio: mode=strict
+collecting ... collected 24 items
+
+tests/test_phase4_week3_governance.py::TestServiceDependenciesDocumentation::test_all_six_dependencies_documented PASSED [  4%]
+tests/test_phase4_week3_governance.py::TestServiceDependenciesDocumentation::test_service_dependencies_have_hipaa_compliance_status PASSED [  8%]
+tests/test_phase4_week3_governance.py::TestServiceDependenciesDocumentation::test_service_dependencies_have_error_handling_notes PASSED [ 12%]
+tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_contracts_for_all_services_exist FAILED [ 16%]
+tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_all_contract_files_valid_yaml FAILED [ 20%]
+tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_contracts_have_compliance_requirements FAILED [ 25%]
+tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_contract_paths_have_operation_ids PASSED [ 29%]
+tests/test_phase4_week3_governance.py::TestGrafanaDashboardPanels::test_grafana_dashboard_file_exists PASSED [ 33%]
+tests/test_phase4_week3_governance.py::TestGrafanaDashboardPanels::test_dashboard_is_valid_json PASSED [ 37%]
+tests/test_phase4_week3_governance.py::TestGrafanaDashboardPanels::test_dashboard_has_six_new_panels PASSED [ 41%]
+tests/test_phase4_week3_governance.py::TestGrafanaDashboardPanels::test_dashboard_panels_have_prometheus_targets PASSED [ 45%]
+tests/test_phase4_week3_governance.py::TestGrafanaDashboardPanels::test_dashboard_coverage_panel_has_gauge_visualization PASSED [ 50%]
+tests/test_phase4_week3_governance.py::TestPrometheusAlertingRules::test_prometheus_rules_file_exists PASSED [ 54%]
+tests/test_phase4_week3_governance.py::TestPrometheusAlertingRules::test_prometheus_rules_valid_yaml PASSED [ 58%]
+tests/test_phase4_week3_governance.py::TestPrometheusAlertingRules::test_five_new_alert_rules_defined PASSED [ 62%]
+tests/test_phase4_week3_governance.py::TestPrometheusAlertingRules::test_alert_rules_have_runbook_annotations PASSED [ 66%]
+tests/test_phase4_week3_governance.py::TestGovernanceFailureRunbook::test_runbook_file_exists PASSED [ 70%]
+tests/test_phase4_week3_governance.py::TestGovernanceFailureRunbook::test_runbook_has_all_alert_scenarios PASSED [ 75%]
+tests/test_phase4_week3_governance.py::TestGovernanceFailureRunbook::test_runbook_has_diagnosis_steps PASSED [ 79%]
+tests/test_phase4_week3_governance.py::TestGovernanceFailureRunbook::test_runbook_has_remediation_commands PASSED [ 83%]
+tests/test_phase4_week3_governance.py::TestEndToEndScenarios::test_contract_drift_detection SKIPPED [ 87%]
+tests/test_phase4_week3_governance.py::TestEndToEndScenarios::test_dependency_validation_blocking SKIPPED [ 91%]
+tests/test_phase4_week3_governance.py::TestEndToEndScenarios::test_auth_violation_detection SKIPPED [ 95%]
+tests/test_phase4_week3_governance.py::TestEndToEndScenarios::test_alert_notification_delivery SKIPPED [100%]
+
+================================== FAILURES ===================================
+c:\credentialmate\tests\test_phase4_week3_governance.py:122: AssertionError: Contract file missing: governance/api_governance-service.yaml
+c:\credentialmate\tests\test_phase4_week3_governance.py:135: AssertionError: Missing openapi version in contracts\governance\activities\get_api_activities.yaml
+c:\credentialmate\tests\test_phase4_week3_governance.py:146: AssertionError: Missing info in contracts\governance\activities\get_api_activities.yaml
+=========================== short test summary info ===========================
+FAILED tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_contracts_for_all_services_exist
+FAILED tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_all_contract_files_valid_yaml
+FAILED tests/test_phase4_week3_governance.py::TestOpenAPIContractCoverage::test_contracts_have_compliance_requirements
+=================== 3 failed, 17 passed, 4 skipped in 0.90s ===================

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Important: License Expiring in 30 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">⚠️ Your license expires in 30 days</p>
+        <p style="margin: 8px 0 0 0;"><strong>{{ license_type }}</strong> in <strong>{{ state }}</strong></p>
+        <p style="margin: 8px 0 0 0;"><strong>Expiration Date:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+    </div>
+
+    <p>If you haven't started your renewal process yet, please do so immediately. Working with an expired license can result in serious professional and legal consequences.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Urgent Steps:</h3>
+    <ul>
+        <li><strong>Submit your renewal application today</strong></li>
+        <li>Pay all required fees</li>
+        <li>Upload any missing documentation</li>
+        <li>Follow up with your licensing board if needed</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ renewal_url|default('https://credentialmate.com/dashboard') }}" class="button">
+        Renew License Now
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        <strong>Important:</strong> Processing times vary by state. Don't wait until the last minute!
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+endpoint: compliance
+method: GET
+path: /api/compliance/status
+description: Compliance status tracking and reporting API
+auth_required: true
+auth_dependency: bearerAuth
+request_schema: None
+response_schema: application/json
+owner: Compliance
+version: 1.2.0
+last_updated: '2025-11-12T19:14:43.143605'
+security: JWT
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

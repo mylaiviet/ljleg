@@ -1,0 +1,478 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Compliance Service
+  description: Compliance status tracking and reporting API
+  version: 1.2.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: compliance_service
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(1)(ii)(D)
+    - SOC 2 CC7.2
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /compliance/status:
+    get:
+      summary: Get user compliance status
+      operationId: getComplianceStatus
+      description: Retrieve current compliance status for authenticated user
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Compliance status retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/gap-analysis:
+    get:
+      summary: Get CME gap analysis
+      operationId: getGapAnalysis
+      description: Identify missing CME credits by state and category
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state
+          in: query
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+          description: Filter by state code
+      responses:
+        '200':
+          description: Gap analysis completed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  state:
+                    type: string
+                  total_required:
+                    type: integer
+                  total_completed:
+                    type: integer
+                  remaining_credits:
+                    type: number
+                  gap_by_category:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        category:
+                          type: string
+                        required:
+                          type: integer
+                        completed:
+                          type: integer
+                        gap:
+                          type: number
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/report:
+    get:
+      summary: Get compliance report
+      operationId: getComplianceReport
+      description: Generate comprehensive compliance report for user
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum:
+              - json
+              - pdf
+            default: json
+          description: Output format for report
+      responses:
+        '200':
+          description: Report generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceReport'
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/export:
+    get:
+      summary: Export compliance data
+      operationId: exportComplianceData
+      description: Export compliance data as CSV
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: include
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - licenses
+                - cme_activities
+                - gap_analysis
+            default:
+              - licenses
+              - cme_activities
+          description: Data sections to include in export
+      responses:
+        '200':
+          description: Data exported successfully
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/state-requirements:
+    get:
+      summary: Get state CME requirements
+      operationId: getStateRequirements
+      description: Retrieve CME requirements for specific state
+      tags:
+        - Compliance
+      x-auth-required: false
+      parameters:
+        - name: state
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+          description: US state code
+      responses:
+        '200':
+          description: State requirements retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  state:
+                    type: string
+                  license_types:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        annual_hours:
+                          type: number
+                        biennial_hours:
+                          type: number
+                        categories:
+                          type: array
+                          items:
+                            type: object
+                  renewal_cycle_months:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/check:
+    get:
+      summary: Perform compliance check
+      operationId: performComplianceCheck
+      description: Run comprehensive compliance check for current user
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Compliance check results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  check_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                  checks_passed:
+                    type: integer
+                  checks_failed:
+                    type: integer
+                  timestamp:
+                    type: string
+                    format: date-time
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/reports/summary:
+    get:
+      summary: Get compliance summary report
+      operationId: getComplianceSummary
+      description: Get summary of compliance status across all states
+      tags:
+        - Reports
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Compliance summary
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /compliance/reports/activities:
+    get:
+      summary: Get activities report
+      operationId: getActivitiesReport
+      description: Get detailed CME activities report
+      tags:
+        - Reports
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state
+          in: query
+          schema:
+            type: string
+        - name: from_date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: to_date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Activities report
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /compliance/health:
+    get:
+      summary: Compliance service health check
+      operationId: complianceHealthCheck
+      description: Check if compliance service is operational
+      tags:
+        - System
+      x-auth-required: false
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /compliance/status:
+    get:
+      summary: Get current compliance status
+      operationId: getCurrentStatus
+      description: Get current compliance status
+      tags:
+        - Compliance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current status
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  schemas:
+    ComplianceStatus:
+      type: object
+      description: User compliance status across all states
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        overall_status:
+          type: string
+          enum:
+            - COMPLIANT
+            - NON_COMPLIANT
+            - PENDING_REVIEW
+        states:
+          type: array
+          items:
+            type: object
+            properties:
+              state:
+                type: string
+              status:
+                type: string
+              licenses:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    license_id:
+                      type: string
+                      format: uuid
+                    type:
+                      type: string
+                    status:
+                      type: string
+                    expires_in_days:
+                      type: integer
+              cme_status:
+                type: object
+                properties:
+                  required_credits:
+                    type: number
+                  completed_credits:
+                    type: number
+                  gap:
+                    type: number
+        last_updated:
+          type: string
+          format: date-time
+
+    ComplianceReport:
+      type: object
+      description: Comprehensive compliance report
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        report_date:
+          type: string
+          format: date-time
+        summary:
+          type: object
+        state_summaries:
+          type: array
+        licenses:
+          type: array
+        cme_activities:
+          type: array
+        gaps:
+          type: array
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+        - timestamp
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-compliance-controls:
+  HIPAA-001:
+    description: All compliance queries logged for audit
+    implementation: AuditLoggingMiddleware logs access to /compliance/* endpoints
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable

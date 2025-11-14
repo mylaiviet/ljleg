@@ -1,0 +1,476 @@
+# Prometheus alerting rules for CredentialMate
+#
+# Phase 3: TelemetryOps - Observability and Telemetry
+# Compliance: HIPAA 45 CFR 164.308(a)(1)(ii)(D), SOC 2 CC7.2
+#
+# This file defines alert rules for:
+# 1. API Governance Compliance
+# 2. Performance and Availability
+# 3. HIPAA Audit Logging
+# 4. System Health
+#
+# Author: Claude Code (Orchestration)
+# Session: 20251112-121523
+
+groups:
+  - name: credentialmate_governance
+    interval: 15s
+    rules:
+      # Governance Compliance Alerts
+      - alert: GovernanceCheckFailing
+        expr: |
+          rate(credentialmate_governance_status_total{status="failed"}[5m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+          component: governance
+        annotations:
+          summary: "Governance validation check failing"
+          description: "API governance check is failing. This blocks deployment."
+          runbook: "https://docs.credentialmate.dev/governance/troubleshooting"
+
+      - alert: HighGovernanceCheckLatency
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_governance_validation_duration_seconds_bucket[5m])) > 10
+        for: 5m
+        labels:
+          severity: warning
+          component: governance
+        annotations:
+          summary: "Governance validation checks are slow"
+          description: "P95 governance check latency is above 10 seconds. This may indicate performance issues."
+
+      - alert: ComplianceCheckNotPassing
+        expr: |
+          credentialmate_compliance_checklist_status == 0
+        for: 5m
+        labels:
+          severity: critical
+          component: compliance
+        annotations:
+          summary: "Compliance check {{ $labels.check_name }} is not passing"
+          description: "The {{ $labels.check_name }} compliance check is failing and must be resolved immediately."
+
+  - name: credentialmate_audit_and_hipaa
+    interval: 15s
+    rules:
+      # HIPAA Audit Logging
+      - alert: HighPHIAccessRate
+        expr: |
+          rate(credentialmate_phi_access_events_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: warning
+          component: audit
+          compliance: hipaa
+        annotations:
+          summary: "High rate of PHI access events"
+          description: "PHI access rate is above 100 events/sec. Verify this is expected or investigate potential data exfiltration."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b) - Audit controls"
+
+      - alert: AuditEventFailureRate
+        expr: |
+          (
+            rate(credentialmate_audit_events_total{status="failure"}[5m])
+            /
+            rate(credentialmate_audit_events_total[5m])
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: audit
+        annotations:
+          summary: "Audit event failure rate is high (>5%)"
+          description: "More than 5% of audit events are failing. This may indicate database issues or permission problems."
+
+      - alert: AuditDatabaseDown
+        expr: |
+          up{job="credentialmate-backend"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          component: audit
+          compliance: hipaa
+        annotations:
+          summary: "Audit database connectivity lost"
+          description: "Cannot connect to backend service. Audit logging may not be functioning."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b) - Continuous audit logging required"
+
+  - name: credentialmate_performance
+    interval: 15s
+    rules:
+      # API Performance Alerts
+      - alert: HighHttpErrorRate
+        expr: |
+          (
+            rate(credentialmate_http_requests_total{status=~"5.."}[5m])
+            /
+            rate(credentialmate_http_requests_total[5m])
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "HTTP error rate is high (>5%)"
+          description: "Backend is returning server errors at a rate above 5%. Check logs for error details."
+
+      - alert: HighRequestLatency
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_http_request_duration_seconds_bucket[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "API request latency is high"
+          description: "P95 API latency is above 5 seconds. This may impact user experience."
+          slo_target: "P95 < 500ms"
+
+      - alert: ConcurrentRequestsHigh
+        expr: |
+          credentialmate_http_requests_in_progress > 100
+        for: 5m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "High number of concurrent requests"
+          description: "{{ $value }} concurrent requests in progress. Consider scaling if sustained."
+
+  - name: credentialmate_document_processing
+    interval: 15s
+    rules:
+      # Document Processing Alerts
+      - alert: DocumentParsingFailureRate
+        expr: |
+          (
+            rate(credentialmate_documents_parsed_total{status="failure"}[5m])
+            /
+            rate(credentialmate_documents_parsed_total[5m])
+          ) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: document_processing
+        annotations:
+          summary: "Document parsing failure rate is high (>10%)"
+          description: "More than 10% of documents are failing to parse. Check Bedrock integration."
+
+      - alert: HighDocumentParsingLatency
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_document_parse_duration_seconds_bucket[5m])) > 60
+        for: 5m
+        labels:
+          severity: warning
+          component: document_processing
+        annotations:
+          summary: "Document parsing is slow"
+          description: "P95 document parsing latency exceeds 60 seconds. This may indicate Bedrock API issues."
+
+      - alert: LowDocumentConfidenceScore
+        expr: |
+          histogram_quantile(0.50, rate(credentialmate_document_confidence_score_bucket[5m])) < 0.7
+        for: 10m
+        labels:
+          severity: warning
+          component: document_processing
+        annotations:
+          summary: "Document parsing confidence scores are low"
+          description: "Median confidence score is below 0.7. Consider reviewing parsing configuration."
+
+  - name: credentialmate_aws_integration
+    interval: 15s
+    rules:
+      # AWS Bedrock Integration Alerts
+      - alert: BedrockApiFailureRate
+        expr: |
+          (
+            rate(credentialmate_bedrock_api_calls_total{status="failure"}[5m])
+            /
+            rate(credentialmate_bedrock_api_calls_total[5m])
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: bedrock
+        annotations:
+          summary: "Bedrock API failure rate is high (>5%)"
+          description: "AWS Bedrock is failing on >5% of calls. Check service status and credentials."
+
+      - alert: HighBedrockApiLatency
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_bedrock_api_duration_seconds_bucket[5m])) > 30
+        for: 5m
+        labels:
+          severity: warning
+          component: bedrock
+        annotations:
+          summary: "Bedrock API latency is high"
+          description: "P95 Bedrock latency exceeds 30 seconds. Check AWS service status."
+
+  - name: credentialmate_database
+    interval: 15s
+    rules:
+      # Database Alerts
+      - alert: HighDatabaseConnections
+        expr: |
+          credentialmate_db_connections_active > 80
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "High number of database connections"
+          description: "{{ $value }} active connections (max: 100). Consider connection pooling."
+
+      - alert: SlowDatabaseQueries
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_db_query_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "Database query latency is high"
+          description: "P95 query latency exceeds 1 second. Review slow query logs for problematic queries."
+
+  - name: credentialmate_queue
+    interval: 15s
+    rules:
+      # Queue Health Alerts
+      - alert: QueueDepthHigh
+        expr: |
+          credentialmate_queue_depth > 1000
+        for: 10m
+        labels:
+          severity: warning
+          component: queue
+        annotations:
+          summary: "Background job queue is backing up"
+          description: "Queue depth is {{ $value }} messages. Worker may be slow or overloaded."
+
+      - alert: LongRunningJobs
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_job_processing_duration_seconds_bucket[5m])) > 300
+        for: 5m
+        labels:
+          severity: warning
+          component: queue
+        annotations:
+          summary: "Background jobs are taking too long"
+          description: "P95 job duration exceeds 5 minutes. Check for stuck or inefficient jobs."
+
+  - name: credentialmate_slos
+    interval: 15s
+    rules:
+      # SLO Violations
+      - alert: ApiAvailabilitySLOViolation
+        expr: |
+          (
+            rate(credentialmate_http_requests_total{status=~"2..|3.."}[5m])
+            /
+            rate(credentialmate_http_requests_total[5m])
+          ) < 0.99
+        for: 10m
+        labels:
+          severity: critical
+          slo: availability
+        annotations:
+          summary: "API availability SLO violated"
+          description: "API availability below 99%. Current: {{ $value | humanizePercentage }}"
+          slo_target: "99.9%"
+
+      - alert: ApiLatencySLOViolation
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_http_request_duration_seconds_bucket[5m])) > 0.5
+        for: 15m
+        labels:
+          severity: warning
+          slo: latency
+        annotations:
+          summary: "API latency SLO violated"
+          description: "P95 latency exceeded 500ms for 15 minutes. Current: {{ $value }}s"
+          slo_target: "P95 < 500ms"
+
+  # Phase 4: GovernanceGuardian - Daily Audit Alerts
+  - name: credentialmate_governance_daily
+    interval: 1h
+    rules:
+      - alert: DailyGovernanceAuditFailed
+        expr: credentialmate_governance_daily_audit_status{status="failed"} == 1
+        for: 15m
+        labels:
+          severity: critical
+          compliance: HIPAA SOC2
+          component: governance
+        annotations:
+          summary: "Daily governance audit failed"
+          description: "{{ $value }} governance checks failed. Review CloudWatch logs."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b), SOC 2 CC6.6"
+          runbook: "https://docs.credentialmate.dev/governance/daily-audit"
+
+      - alert: GovernanceCheckFailed
+        expr: credentialmate_governance_check{status="failed"} == 1
+        for: 15m
+        labels:
+          severity: high
+          compliance: HIPAA SOC2
+          component: governance
+        annotations:
+          summary: "Governance check {{ $labels.check_name }} failed"
+          description: "Check {{ $labels.check_name }} is failing. Review audit logs."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b), SOC 2 CC6.6"
+
+      - alert: AuditCoverageBelowThreshold
+        expr: credentialmate_governance_audit_coverage_percent < 95
+        for: 30m
+        labels:
+          severity: high
+          compliance: HIPAA
+          component: governance
+        annotations:
+          summary: "Audit coverage below 95%"
+          description: "Current coverage: {{ $value }}%. HIPAA requires comprehensive audit logging."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b)"
+
+      - alert: CriticalGovernanceViolations
+        expr: rate(credentialmate_governance_violations_total{severity="critical"}[1h]) > 0
+        for: 5m
+        labels:
+          severity: critical
+          compliance: HIPAA SOC2
+          component: governance
+        annotations:
+          summary: "Critical governance violations detected"
+          description: "{{ $value }} critical violations detected in the last hour."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b), SOC 2 CC6.6"
+
+  # Phase 0: RepoAuditor - Service & Auth Alerts
+  - name: credentialmate_phase0_services
+    interval: 5m
+    rules:
+      - alert: ServiceDependencyDown
+        expr: credentialmate_service_dependency_status{hipaa_compliant="Yes"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          compliance: HIPAA
+          component: service_dependencies
+        annotations:
+          summary: "Critical HIPAA service {{ $labels.service_name }} is down"
+          description: "Service {{ $labels.service_name }} (HIPAA-compliant) is unavailable. This blocks PHI processing."
+          compliance_requirement: "HIPAA 45 CFR 164.312(b)"
+          remediation: "Check AWS service status and credentials"
+
+      - alert: HIPAAServiceNonCompliant
+        expr: credentialmate_service_dependency_status{hipaa_compliant="No",current_status="Active"} == 1
+        for: 10m
+        labels:
+          severity: critical
+          compliance: HIPAA
+          component: service_dependencies
+        annotations:
+          summary: "Service {{ $labels.service_name }} lost HIPAA compliance"
+          description: "Service {{ $labels.service_name }} is active but not HIPAA-compliant. BAA may have lapsed."
+          compliance_requirement: "HIPAA 45 CFR 164.308(b)(1) - Business Associate Agreements"
+          remediation: "Verify BAA status and disable service if non-compliant"
+
+      - alert: ServiceDependencyHighFailureRate
+        expr: |
+          (
+            rate(credentialmate_service_dependency_calls_total{status="failure"}[5m])
+            /
+            rate(credentialmate_service_dependency_calls_total[5m])
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: service_dependencies
+        annotations:
+          summary: "Service {{ $labels.service_name }} failure rate is high (>5%)"
+          description: "Service {{ $labels.service_name }} is failing on >5% of calls. Check service health."
+
+  - name: credentialmate_phase0_auth
+    interval: 5m
+    rules:
+      - alert: AuthMechanismFailure
+        expr: credentialmate_auth_mechanism_status{hipaa_standard=~"HIPAA.*"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          compliance: HIPAA
+          component: authentication
+        annotations:
+          summary: "Auth mechanism {{ $labels.mechanism }} is failing"
+          description: "Authentication mechanism {{ $labels.mechanism }} ({{ $labels.hipaa_standard }}) is not functional."
+          compliance_requirement: "HIPAA 45 CFR 164.312(a)(2)(i) - Unique User Identification"
+          remediation: "Check JWT secret, database connectivity, or rate limiter"
+
+      - alert: HighAuthEventFailureRate
+        expr: |
+          (
+            rate(credentialmate_auth_events_total{status="failure"}[5m])
+            /
+            rate(credentialmate_auth_events_total[5m])
+          ) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: authentication
+        annotations:
+          summary: "Auth mechanism {{ $labels.mechanism }} has high failure rate (>10%)"
+          description: "More than 10% of {{ $labels.mechanism }} authentication events are failing."
+          remediation: "Check logs for authentication errors"
+
+      - alert: AuthTokenBlacklistSlow
+        expr: |
+          histogram_quantile(0.95, rate(credentialmate_auth_token_blacklist_lookup_duration_seconds_bucket[5m])) > 0.005
+        for: 10m
+        labels:
+          severity: warning
+          component: authentication
+        annotations:
+          summary: "Token blacklist lookup is slow (P95 >5ms)"
+          description: "P95 token blacklist lookup exceeds 5ms. This impacts authentication latency."
+          remediation: "Check database indexes on token_blacklist.token_jti"
+
+  - name: credentialmate_phase0_api_census
+    interval: 5m
+    rules:
+      - alert: ContractCoverageBelowThreshold
+        expr: credentialmate_api_contract_coverage_percent < 100
+        for: 15m
+        labels:
+          severity: high
+          compliance: SOC2
+          component: api_governance
+        annotations:
+          summary: "API contract coverage below 100% (current: {{ $value }}%)"
+          description: "Not all APIs have OpenAPI contracts. This violates SOC 2 CC6.6 change management controls."
+          compliance_requirement: "SOC 2 CC6.6 - Change Management"
+          remediation: "Add OpenAPI contracts for untracked endpoints"
+
+      - alert: APIRegistryDrift
+        expr: credentialmate_api_registry_drift_count > 0
+        for: 10m
+        labels:
+          severity: high
+          compliance: SOC2
+          component: api_governance
+        annotations:
+          summary: "API registry drift detected ({{ $value }} endpoints)"
+          description: "Backend routes don't match API_CENSUS_MASTER.csv. This indicates untracked API changes."
+          compliance_requirement: "SOC 2 CC6.6 - Change Management"
+          remediation: "Update API_CENSUS_MASTER.csv or remove untracked endpoints"
+
+      - alert: APIEndpointDown
+        expr: credentialmate_api_endpoints_total{service=~".*",status="down"} > 0
+        for: 5m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "API endpoint in service {{ $labels.service }} is down"
+          description: "{{ $value }} endpoints in {{ $labels.service }} are not responding."
+          remediation: "Check backend service health and logs"

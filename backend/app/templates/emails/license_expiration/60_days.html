@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}License Renewal Reminder - 60 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <p>Your <strong>{{ license_type }}</strong> in <strong>{{ state }}</strong> expires in <strong>60 days</strong>. Now is a great time to begin your renewal process.</p>
+
+    <div class="info-box">
+        <p style="margin: 0;"><strong>License Expiration Date:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Days Remaining:</strong> {{ days_remaining }} days</p>
+    </div>
+
+    <p>Many licensing boards require several weeks for processing, so starting now will ensure your license remains active without interruption.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Action Items:</h3>
+    <ul>
+        <li>Complete any outstanding CME requirements</li>
+        <li>Prepare required documents (certifications, proof of training)</li>
+        <li>Submit your renewal application</li>
+        <li>Pay renewal fees promptly</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ renewal_url|default('https://credentialmate.com/dashboard') }}" class="button">
+        Start Renewal Process
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        Need help? Our support team is here to assist you with any questions about your license renewal.
+    </p>
+</div>
+{% endblock %}

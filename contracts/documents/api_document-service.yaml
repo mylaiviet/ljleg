@@ -1,0 +1,458 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Document Service
+  description: Document upload, parsing, and management API
+  version: 1.0.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: document_service
+  x-compliance:
+    - HIPAA 45 CFR 164.312(e)(1)
+    - SOC 2 CC7.2
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /upload/parse-document-auto:
+    post:
+      summary: Upload and auto-parse document
+      operationId: uploadAndParseDocument
+      description: Upload document (PDF/JPG/PNG) and automatically extract data via AWS Bedrock
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      x-rate-limit: Unlimited (with queue)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Document file (PDF, JPG, PNG, max 10MB)
+                document_type:
+                  type: string
+                  enum:
+                    - STATE_LICENSE
+                    - BOARD_CERTIFICATION
+                    - CME
+                    - DEA
+                    - OTHER
+                  description: Document type hint for parsing
+      responses:
+        '202':
+          description: Document accepted for processing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  document_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    enum:
+                      - UPLOADING
+                      - QUEUED
+                      - PARSING
+                  created_at:
+                    type: string
+                    format: date-time
+                  estimated_completion:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: File too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /documents:
+    get:
+      summary: List documents
+      operationId: listDocuments
+      description: Retrieve all documents for authenticated user with filtering and pagination
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: document_type
+          in: query
+          schema:
+            type: string
+            enum:
+              - STATE_LICENSE
+              - BOARD_CERTIFICATION
+              - CME
+              - DEA
+              - OTHER
+          description: Filter by document type
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - UPLOADED
+              - PARSING
+              - PARSED
+              - REVIEW
+              - APPROVED
+              - REJECTED
+              - ERROR
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: Documents retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  documents:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Document'
+                  total_count:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /documents/{document_id}:
+    get:
+      summary: Get document details
+      operationId: getDocument
+      description: Retrieve specific document with extracted data
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Document retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      summary: Update document
+      operationId: updateDocument
+      description: Update document metadata or status
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - REVIEW
+                    - APPROVED
+                    - REJECTED
+                document_type:
+                  type: string
+                metadata:
+                  type: object
+      responses:
+        '200':
+          description: Document updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      summary: Delete document
+      operationId: deleteDocument
+      description: Remove document from system and S3
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Document deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /documents/{document_id}/download:
+    get:
+      summary: Download document
+      operationId: downloadDocument
+      description: Download original document file with pre-signed URL
+      tags:
+        - Documents
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Document file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '301':
+          description: Redirect to pre-signed S3 URL
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    Document:
+      type: object
+      description: Document record with metadata
+      required:
+        - id
+        - user_id
+        - document_type
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        document_type:
+          type: string
+          enum:
+            - STATE_LICENSE
+            - BOARD_CERTIFICATION
+            - CME
+            - DEA
+            - OTHER
+        status:
+          type: string
+          enum:
+            - UPLOADED
+            - PARSING
+            - PARSED
+            - REVIEW
+            - APPROVED
+            - REJECTED
+            - ERROR
+        original_filename:
+          type: string
+        file_size_bytes:
+          type: integer
+        mime_type:
+          type: string
+        confidence_score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: AI parsing confidence (0-1)
+        uploaded_at:
+          type: string
+          format: date-time
+        parsed_at:
+          type: string
+          format: date-time
+          nullable: true
+        metadata:
+          type: object
+
+    DocumentDetail:
+      allOf:
+        - $ref: '#/components/schemas/Document'
+        - type: object
+          properties:
+            extracted_data:
+              type: object
+              description: Data extracted from document by Bedrock AI
+              properties:
+                license_number:
+                  type: string
+                issue_date:
+                  type: string
+                  format: date
+                expiration_date:
+                  type: string
+                  format: date
+                license_type:
+                  type: string
+                state:
+                  type: string
+                additional_fields:
+                  type: object
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+        - timestamp
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-compliance-controls:
+  HIPAA-007:
+    description: File encryption at rest in S3
+    implementation: S3 bucket encryption with KMS
+  HIPAA-001:
+    description: Document access auditing
+    implementation: AuditLoggingMiddleware logs all document CRUD operations
+  HIPAA-013:
+    description: File integrity verification
+    implementation: SHA-256 hash stored with document
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable

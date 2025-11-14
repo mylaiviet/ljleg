@@ -1,0 +1,16 @@
+endpoint: delegation
+method: POST
+path: /api/delegation/assign
+description: Credential access delegation API for providers to manage delegate permissions
+auth_required: true
+auth_dependency: bearerAuth
+request_schema: application/json
+response_schema: application/json
+owner: Delegation
+version: 1.0.0
+last_updated: '2025-11-12T19:14:43.157983'
+security: JWT
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

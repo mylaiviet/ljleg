@@ -1,0 +1,224 @@
+# Agent Session State Tracking
+# Purpose: Track agent session state to optimize config reading
+# Last Updated: 2025-11-04
+
+version: 1.0
+last_updated: 2025-11-04T16:00:00-06:00
+
+# Session state for each AI agent
+agent_sessions:
+
+  # Claude Code - Lead Backend Developer
+  claude_code:
+    last_active: 2025-11-04T19:15:00-06:00
+    current_ide: "Claude Code IDE"
+    session_start: 2025-11-04T18:30:00-06:00
+
+    last_config_read:
+      CLAUDE.md: 2025-11-04T18:30:00-06:00
+      TASKS.md: 2025-11-04T19:15:00-06:00
+      claude-code-config.md: 2025-11-04T18:30:00-06:00
+      code-safety-rules.md: 2025-11-04T18:30:00-06:00
+      TASK-COORDINATION.md: 2025-11-04T18:30:00-06:00
+      DATABASE-SCHEMA.md: null
+
+    onboarding_complete: true
+    current_task: null
+    current_module: null
+
+    workflow_knowledge:
+      tdd_workflow: true           # Knows TDD red-green-refactor cycle
+      task_locking: true           # Knows to lock tasks in TASKS.md
+      file_ownership: true         # Knows ownership boundaries
+      handoff_protocol: true       # Knows how to hand off to other agents
+      three_strike_rule: true      # Knows error escalation protocol
+      hipaa_compliance: true       # Knows HIPAA requirements
+      protected_resources: true    # Knows which files need approval
+
+    session_notes: "AUTH-001 complete (57/57 tests passing). Fixed metadata bug. Handed off to Cursor AI for AUTH-002. Ready for LICENSE-001 or CME-001."
+
+  # Cursor AI - Frontend Developer
+  cursor_ai:
+    last_active: null
+    current_ide: null  # "Cursor AI", "VS Code", etc.
+    session_start: null
+
+    last_config_read:
+      cursor-ai-config.md: null
+      TASKS.md: null
+      code-safety-rules.md: null
+      TASK-COORDINATION.md: null
+
+    onboarding_complete: false
+    current_task: null
+    current_module: null
+
+    workflow_knowledge:
+      tdd_workflow: false
+      task_locking: false
+      file_ownership: false
+      handoff_protocol: false
+      three_strike_rule: false
+      api_integration: false        # Knows how to integrate with backend APIs
+      mock_first_development: false  # Knows to use mocks before API ready
+
+    session_notes: null
+
+  # ChatGPT Codex - Test Orchestrator & Data Engineer
+  chatgpt_codex:
+    last_active: 2025-11-04T22:20:00-06:00
+    current_ide: "ChatGPT Codex CLI"
+    session_start: 2025-11-04T22:15:00-06:00
+
+    last_config_read:
+      codex-config.md: 2025-11-04T20:25:00-06:00
+      TASKS.md: 2025-11-04T22:10:00-06:00
+      TASK-COORDINATION.md: 2025-11-04T20:29:00-06:00
+
+    onboarding_complete: true
+    current_task: STATE-002
+    current_module: seed_data
+
+    workflow_knowledge:
+      task_coordination: true      # Knows how to coordinate with other agents
+      test_orchestration: true     # Knows how to run test suites
+      data_seeding: true           # Knows seed data protocols
+      tdd_support: true            # Knows how to support TDD workflow
+
+    session_notes: "Starting STATE-002 detail enrichment and SEED-002 compliance snapshot work in this session."
+
+# Rules for when to require config re-reading
+refresh_triggers:
+
+  # FULL ONBOARDING required if ANY of these conditions:
+  full_onboarding_required:
+    - condition: "first_session_ever"
+      description: "Agent has never worked on this project (onboarding_complete = false)"
+
+    - condition: "new_day"
+      description: "Last active timestamp >24 hours ago"
+      threshold_hours: 24
+
+    - condition: "config_modified"
+      description: "Any config file modified since last_config_read timestamp"
+
+    - condition: "ide_switched"
+      description: "Different IDE than current_ide (context lost)"
+
+    - condition: "onboarding_incomplete"
+      description: "onboarding_complete = false OR any workflow_knowledge = false"
+
+    - condition: "agent_shows_confusion"
+      description: "Agent violates protocols (doesn't lock task, touches wrong files, skips TDD)"
+
+  # QUICK REFRESH only (read TASKS.md) if ALL of these:
+  quick_refresh_sufficient:
+    - condition: "same_session"
+      description: "Same IDE, last_active <4 hours ago"
+      threshold_hours: 4
+
+    - condition: "onboarding_complete"
+      description: "onboarding_complete = true AND all workflow_knowledge = true"
+
+    - condition: "no_config_changes"
+      description: "No config files modified since last_config_read"
+
+    - condition: "no_protocol_violations"
+      description: "Agent successfully following all protocols"
+
+# Session management protocol
+session_protocol:
+
+  session_start:
+    description: "What agent should do at session start"
+    steps:
+      - "Check this file (.orchestration/AGENT-SESSION-STATE.yaml)"
+      - "Calculate hours since last_active"
+      - "Check if config files modified (git status)"
+      - "Decide: Full onboarding vs Quick refresh"
+      - "Update session_start timestamp"
+      - "Update current_ide"
+
+  after_config_read:
+    description: "What agent should update after reading configs"
+    steps:
+      - "Update last_config_read timestamps for files read"
+      - "Update workflow_knowledge flags (set to true if learned)"
+      - "Set onboarding_complete = true (if all knowledge acquired)"
+
+  during_work:
+    description: "What agent should update during active work"
+    steps:
+      - "Update last_active every ~30 minutes"
+      - "Update current_task when switching tasks"
+      - "Update current_module when switching modules"
+      - "Add session_notes for important context"
+
+  session_end:
+    description: "What agent should do at session end (optional)"
+    steps:
+      - "Update last_active to now"
+      - "Save session_notes with handoff context"
+      - "Clear current_task if work complete"
+
+# Helper: How to check if full onboarding needed
+decision_tree:
+  question_1:
+    ask: "Is onboarding_complete = false?"
+    if_yes: "FULL ONBOARDING required"
+    if_no: "Go to question 2"
+
+  question_2:
+    ask: "Has it been >24 hours since last_active?"
+    if_yes: "FULL ONBOARDING required"
+    if_no: "Go to question 3"
+
+  question_3:
+    ask: "Same IDE and <4 hours since last_active?"
+    if_yes: "QUICK REFRESH sufficient (read TASKS.md only)"
+    if_no: "FULL ONBOARDING required"
+
+# Quick reference for agents
+quick_reference:
+  full_onboarding_time: "10 minutes"
+  quick_refresh_time: "2 minutes"
+  targeted_reread_time: "30 seconds - 2 minutes"
+
+  full_onboarding_files:
+    claude_code:
+      - "CLAUDE.md (5 min)"
+      - "TASKS.md (3 min)"
+      - ".ai/agents/claude-code-config.md (2 min)"
+    cursor_ai:
+      - "CLAUDE.md (5 min)"
+      - "TASKS.md (3 min)"
+      - ".ai/agents/cursor-ai-config.md (2 min)"
+    chatgpt_codex:
+      - "TASKS.md (3 min)"
+      - ".ai/agents/codex-config.md (5 min)"
+      - "MULTI-AGENT-WORKFLOW.md (2 min)"
+
+  quick_refresh_files:
+    - "TASKS.md (2 min)"
+    - "Recent CHANGES_LOG.md entries (30 sec)"
+
+# Validation rules (for SYNC-CHECK.py)
+validation:
+  warn_if:
+    - "last_active >24h but onboarding_complete = true"
+    - "current_task not in TASKS.md"
+    - "workflow_knowledge flags inconsistent with onboarding_complete"
+
+  error_if:
+    - "last_active >7 days (session state stale)"
+    - "current_task locked by different agent in TASKS.md"
+
+# Metadata
+metadata:
+  created: 2025-11-04T16:00:00-06:00
+  version: 1.0
+  maintained_by: "Claude Code"
+  related_files:
+    - "TASKS.md"
+    - ".ai/agents/*.md"
+    - "MULTI-AGENT-WORKFLOW.md"

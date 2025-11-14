@@ -1,0 +1,106 @@
+# Example: Node.js + Express Backend Application
+# Full-stack app with React frontend and Express backend
+
+project:
+  name: "myapp"
+  production_url: "https://myapp.com"
+  staging_url: "https://staging.myapp.com"
+
+  ports:
+    backend: 8000
+    frontend: 3000
+
+images:
+  backend:
+    enabled: true
+    name: "myapp-backend"
+    dockerfile: "server/Dockerfile"
+    context: "server/"
+    base_image: "node:18-alpine"
+    port: 8000
+
+    build_args:
+      - name: "NODE_ENV"
+        value: "production"
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"
+      - name: "GIT_COMMIT"
+        value: "{{ git_commit }}"
+
+    health_check:
+      enabled: true
+      endpoint: "/api/health"
+      interval: 30
+      timeout: 10
+      retries: 3
+
+    required_env_vars:
+      - DATABASE_URL
+      - JWT_SECRET
+      - SESSION_SECRET
+
+    optional_env_vars:
+      - REDIS_URL
+      - SMTP_HOST
+      - SMTP_PORT
+
+  frontend:
+    enabled: true
+    name: "myapp-frontend"
+    dockerfile: "client/Dockerfile"
+    context: "client/"
+    base_image: "node:18-alpine"
+    port: 3000
+
+    build_args:
+      - name: "REACT_APP_API_URL"
+        value: "{{ production_url }}/api"
+      - name: "REACT_APP_ENV"
+        value: "production"
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"
+
+    health_check:
+      enabled: false
+
+validation:
+  required_files:
+    - "server/Dockerfile"
+    - "client/Dockerfile"
+    - "docker-compose.prod.yml"
+    - "server/package.json"
+    - "client/package.json"
+
+  dockerignore_must_exclude:
+    - ".env"
+    - ".env.local"
+    - "node_modules"
+
+  production_forbidden_patterns:
+    - "localhost:8000"
+    - "localhost:3000"
+    - "127.0.0.1"
+
+  min_disk_space_gb: 5
+  min_docker_version: "20.10.0"
+
+build:
+  tags:
+    - "latest"
+    - "{{ timestamp }}"
+    - "{{ git_commit }}"
+
+  post_build:
+    verify_image: true
+    generate_report: true
+
+deployment:
+  backup:
+    enabled: true
+    tag_prefix: "backup-"
+    keep_last_n: 5
+
+  environments:
+    production:
+      api_url: "{{ production_url }}/api"
+      require_approval: true

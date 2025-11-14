@@ -1,0 +1,95 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "Task",
+      "TodoWrite",
+      "NotebookEdit",
+      "BashOutput",
+      "KillShell",
+      "WebFetch(domain:*.postgresql.org)",
+      "WebFetch(domain:*.python.org)",
+      "WebFetch(domain:*.npmjs.com)",
+      "WebFetch(domain:docs.docker.com)",
+      "WebFetch(domain:stackoverflow.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:*.fastapi.tiangolo.com)",
+      "WebFetch(domain:*.aws.amazon.com)",
+      "SlashCommand",
+      "Bash(alembic upgrade:*)",
+      "Bash(cd backend && alembic upgrade:*)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/session_lifecycle_check.py"
+          },
+          {
+            "type": "prompt",
+            "prompt": "🚨 CRITICAL GOVERNANCE REQUIREMENT:\n\nBefore doing ANY work, you MUST run: /start\n\nThis starts a tracked session with:\n- Unique Session_ID for audit trail\n- Agent specialization declaration\n- Project context loading\n\nIf the user hasn't run /start yet, IMMEDIATELY remind them:\n\n\"Please run /start to begin a tracked session. This is required by governance policy.\"\n\nDo NOT proceed with any work until /start has been executed."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/session_lifecycle_check.py"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "🚨 CRITICAL GOVERNANCE REQUIREMENT:\n\nYou MUST run: /end\n\nThis properly closes your session with:\n- Knowledge logging\n- Task status updates  \n- Session completion in SESSIONS.csv\n- Complete audit trail\n\nIMMEDIATELY remind the user:\n\n\"Please run /end to properly close your session. This is required by governance policy.\"\n\nDo NOT simply say goodbye - the /end command must be executed."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/check_active_session.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/check_active_session.py"
+          }
+        ]
+      },
+      {
+        "matcher": "NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/check_active_session.py"
+          }
+        ]
+      }
+    ]
+  }
+}

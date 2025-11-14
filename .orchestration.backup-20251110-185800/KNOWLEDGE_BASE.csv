@@ -1,0 +1,42 @@
+KB_ID,Title,Category,Tags,Agent,Date,Lesson,Details,Hash
+KB-001,LESSON-016: Type Hints with Optional Dependencies Need TYPE_CHECKING Guard,"Python, Type Safety, CI/CD","`type-hints`, `optional-dependencies`, `testing`, `ci-cd`",Claude Code,2025-11-08 22:36:55 CST,,,cb2ce43e
+KB-002,LESSON-017: Local Tests Passing ≠ CI Tests Passing (Platform Differences),"CI/CD, Cross-Platform Development","`testing`, `ci-cd`, `windows-linux`, `path-resolution`",Claude Code,2025-11-08 22:36:55 CST,,,39aab87d
+KB-003,LESSON-018: Vitest Bundles Its Own Vite - Check Plugin Compatibility,"JavaScript, Dependencies, Testing","`vitest`, `vite`, `plugin-compatibility`, `esm-cjs`",Claude Code,2025-11-08 22:36:55 CST,,,b58aa440
+KB-004,LESSON-015: Always Map Conversational Parser Output to Frontend Format,"Full-Stack Integration, Document Processing","`backend-frontend-integration`, `data-mapping`, `type-safety`, `conversational-parsing`",Claude Code,2025-11-08 22:36:55 CST,,,1e8c734f
+KB-005,LESSON-014: Hybrid Parsing > Pure Rigid or Pure Conversational,"AI/LLM Integration, Document Processing","`aws-bedrock`, `document-parsing`, `hybrid-approach`, `accuracy`, `cost-optimization`",Claude Code,2025-11-08 22:36:55 CST,,,31bb3151
+KB-006,LESSON-013: Document Classification - Visual Features + Keywords > Text-Only,"AI/LLM Integration, Document Processing","`aws-bedrock`, `document-classification`, `visual-features`, `accuracy`",Claude Code,2025-11-08 22:36:55 CST,,,9d2a21db
+KB-007,LESSON-012: AI Prompt Engineering - Avoid Concrete Examples,AI/LLM Integration,"`aws-bedrock`, `prompt-engineering`, `data-extraction`, `llm`",Claude Code,2025-11-08 22:36:55 CST,,,85577bea
+KB-008,LESSON-013: AI Response Data Normalization Layer,AI/LLM Integration,"`data-cleaning`, `normalization`, `pydantic`, `validation`",Claude Code,2025-11-08 22:36:55 CST,,,f13ca1f8
+KB-009,LESSON-011: React Query Component Testing Pattern,Frontend Testing Infrastructure,"`react-query`, `testing`, `vitest`, `QueryClientProvider`",Claude Code,2025-11-08 22:36:55 CST,,,bf026695
+KB-010,LESSON-012: userEvent.setup + waitFor Pattern for Async Interactions,Frontend Testing,"`testing-library`, `userEvent`, `waitFor`, `async`, `ci/stability`",ChatGPT Codex,2025-11-08 22:36:55 CST,,,1a44b93a
+KB-011,LESSON-010: AI Agent Workflow Enforcement Limitations,AI/LLM Governance,,Claude Code,2025-11-08 22:36:55 CST,,,31b542ab
+KB-012,PostgreSQL-Only Approach,General,,Claude Code,2025-11-08 22:36:55 CST,,,80be8e12
+KB-013,NPI-Centric Database Design,General,,Claude Code,2025-11-08 22:36:55 CST,,,51eae8e2
+KB-014,LESSON-012: AWS Bedrock Configuration Pattern,"AWS Integration, AI/ML Services","`aws`, `bedrock`, `claude`, `document-parsing`, `configuration`, `pydantic`",Claude Code,2025-11-08 22:36:55 CST,,,962b29f6
+KB-015,SQLAlchemy Model Pattern with Audit Fields,General,,Claude Code,2025-11-08 22:36:55 CST,,,b0cef732
+KB-016,JWT Token Creation Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,f7f12aec
+KB-017,Pydantic Schema Validation Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,e270e3f1
+KB-018,LESSON-013: Edge Browser Runtime Polyfills Pattern,Frontend Browser Compatibility,"`polyfills`, `edge-browser`, `resize-observer`, `intersection-observer`, `radix-ui`, `browser-compatibility`",Cursor AI,2025-11-08 22:36:55 CST,,,2929fa12
+KB-019,API Integration with Error Handling,General,,Cursor AI,2025-11-08 22:36:55 CST,,,2093c575
+KB-020,Protected Resources,General,,Claude Code,2025-11-08 22:36:55 CST,,,e56b21ac
+KB-021,Audit Logging Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,9d17fcb3
+KB-022,Alembic Migration Best Practices,General,,Claude Code,2025-11-08 22:36:55 CST,,,296406c1
+KB-023,JSONB Extensibility Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,d9d04fab
+KB-024,API Contract Versioning,General,,Claude Code,2025-11-08 22:36:55 CST,,,e15dd6b3
+KB-025,Integration Test Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,aa09e9e6
+KB-026,TDD GREEN Phase - Maintain Test Contracts,General,"`TDD`, `Test Contracts`, `Mock Data`, `Feature Flags`, `React Query`, `Vitest`",Claude Code (from investigation of ISSUE-001),2025-11-08 22:36:55 CST,,,9f4cc6ad
+KB-027,Investigating AI Agent Reports - False Positive Detection,General,"`AI Agents`, `False Positives`, `IDE Cache`, `Investigation`, `Verification`, `TypeScript`, `Build System`",Claude Code (from investigation of ISSUE-005),2025-11-08 22:36:55 CST,,,a9cf2255
+KB-028,GitHub Branch Protection & CI/CD Security Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,e27011e5
+KB-029,Cache Management Tools - Multi-Level Approach,General,"`Cache Management`, `Development Tools`, `IDE Issues`, `TypeScript`, `Automation`, `PowerShell`, `npm Scripts`, `Documentation`, `Lessons Learned`",Cursor AI,2025-11-08 22:36:55 CST,,,ae1277b1
+KB-030,[Topic Name],General,,[Agent Name],2025-11-08 22:36:55 CST,,,b069a744
+KB-031,Dashboard Page Authentication Pattern,General,,Claude Code,2025-11-08 22:36:55 CST,,,3faa1f7d
+KB-032,LESSON-013: ClientOnly Component Pattern for Next.js Hydration,Frontend Patterns - Next.js SSR,,Cursor AI,2025-11-08 22:36:55 CST,,,8a282574
+KB-033,LESSON-014: Next.js Dynamic Import Pattern for Client-Only Pages,Frontend Patterns - Next.js SSR,,Cursor AI,2025-11-08 22:36:55 CST,,,045a106b
+KB-034,API Response Handling - 204 No Content,General,,Claude Code,2025-11-08 22:36:55 CST,,,1cd5ea5b
+KB-035,Next.js 13+ App Router - 'use client' Directive,General,,Claude Code,2025-11-08 22:36:55 CST,,,0315ca2a
+KB-036,Static Analysis Tools - ChatGPT Codex Integration,General,,Claude Code,2025-11-08 22:36:55 CST,,,4c1af994
+KB-037,Pattern: Hydration-Safe Client-Only Dashboard,#frontend #nextjs #ssr #hydration #authentication,,Unknown,2025-11-08 22:36:55 CST,,,f3d189b7
+doc-classification-baseline-20251108,20251108-document-classification,2025-11-08 23:06:44,Lesson Learned,Need to establish baseline accuracy for document type classification and determine if Haiku or Sonnet is better for the task,"Baseline test shows Haiku achieves 80% accuracy with main issues: DEA vs control_substance confusion (0% accuracy), 26.7% JSON error rate, missing image preprocessing. Fix: Update prompt for federal vs state distinction, add retry logic, add preprocessing. Cost: Sonnet 12x more expensive. Recommendation: Fix Haiku first (expected 90-95% at /usr/bin/bash cost), only use Sonnet/hybrid if needed.","document-classification,baseline-testing,haiku,sonnet,cost-analysis,accuracy,prompt-engineering"
+KB-PHASE1-001,20251108-225537,2025-11-08 23:47:54,Pattern,"Need to add modern UI features, async processing, and monitoring to CredentialMate","Implemented 5 essential features: Deep-blue theme, Recharts (3 charts), Storybook, SQS async queue, Prometheus+Grafana. All production-ready, HIPAA-compliant, adds /usr/bin/bash.60/month. 17 files created, 7 modified.","ui,monitoring,async,phase1"
+KB-TESSERACT-001,20251109-093607,2025-11-09 09:36:07,Testing,Tesseract OCR pattern matching works in isolated tests but fails in batch tests run via exec() wrapper,Move Tesseract path configuration into each pattern matching method instead of module-level only. Test wrapper using exec() causes module caching issues.,"tesseract,ocr,testing,module-loading"
+KB-020,20251109-105829,2025-11-09 22:31:45,Testing,FastAPI router integration tests fail when using @patch for auth mocking - middleware executes before mocks apply,Use app.dependency_overrides instead of @patch. Set dependency_overrides BEFORE creating TestClient: app.dependency_overrides[get_current_user_id] = lambda: test_user,"FastAPI,TDD,Testing,Authentication"

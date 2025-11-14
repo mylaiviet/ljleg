@@ -1,0 +1,236 @@
+# Document Review Log
+# Purpose: Track mandatory document reviews by AI agents
+# Last Updated: 2025-11-05
+
+# Review Requirements:
+# 1. Session Start Review (2D): Before ANY work, review all docs (every session)
+# 2. Feature Completion Review (1B): After completing feature module
+# 3. All 5 core documents must be reviewed
+# 4. Timestamp signature required
+# 5. Hard block if requirements not met
+
+---
+
+# Agent Review Status
+
+claude_code:
+  # Session Start Reviews (Required: Every work session)
+  last_session_review:
+    timestamp: "2025-11-06T00:00:00Z"
+    documents_reviewed: ["TASKS.md", "CHANGES_LOG.md", "ISSUES_LOG.md", "KNOWLEDGE_BASE.md", "API-CONTRACT.md"]
+    signature: "claude-code-session-2025-11-06T00:00:00Z-ebbee9"
+    session_id: "session-2025-11-06-p0-document-classification"
+
+  # Feature Completion Reviews (Required: After each feature module)
+  last_feature_review:
+    timestamp: null
+    feature_module: null
+    documents_reviewed: []
+    signature: null
+    completion_verified: false
+
+  # Review History (Last 10 reviews)
+  review_history: []
+
+  # Compliance Status
+  compliance_status:
+    session_review_required: false
+    feature_review_required: false
+    blocked: false  # Review completed - unblocked
+    last_check: "2025-11-06T00:00:00Z"
+
+cursor_ai:
+  # Session Start Reviews (Required: Every work session)
+  last_session_review:
+    timestamp: null
+    documents_reviewed: []
+    signature: null
+    session_id: null
+
+  # Feature Completion Reviews (Required: After each feature module)
+  last_feature_review:
+    timestamp: null
+    feature_module: null
+    documents_reviewed: []
+    signature: null
+    completion_verified: false
+
+  # Review History (Last 10 reviews)
+  review_history: []
+
+  # Compliance Status
+  compliance_status:
+    session_review_required: true
+    feature_review_required: false
+    blocked: true  # Blocked until first session review
+    last_check: null
+
+chatgpt_codex:
+  # Session Start Reviews (Required: Every work session)
+  last_session_review:
+    timestamp: null
+    documents_reviewed: []
+    signature: null
+    session_id: null
+
+  # Feature Completion Reviews (Required: After each feature module)
+  last_feature_review:
+    timestamp: null
+    feature_module: null
+    documents_reviewed: []
+    signature: null
+    completion_verified: false
+
+  # Review History (Last 10 reviews)
+  review_history: []
+
+  # Compliance Status
+  compliance_status:
+    session_review_required: true
+    feature_review_required: false
+    blocked: true  # Blocked until first session review
+    last_check: null
+
+# Review Requirements
+
+required_documents:
+  - name: "TASKS.md"
+    path: ".orchestration/TASKS.md"
+    review_items:
+      - "Check for stale locks (>4 hours)"
+      - "Verify task dependencies"
+      - "Check for conflicts with other agents"
+      - "Identify available tasks in your queue"
+
+  - name: "CHANGES_LOG.md"
+    path: ".orchestration/CHANGES_LOG.md"
+    review_items:
+      - "Review changes from last 24 hours"
+      - "Check for breaking changes"
+      - "Identify integration points"
+      - "Note any pending handoffs"
+
+  - name: "ISSUES_LOG.md"
+    path: ".orchestration/ISSUES_LOG.md"
+    review_items:
+      - "Check for known issues in your domain"
+      - "Review recent issue patterns"
+      - "Identify blockers"
+      - "Note prevention strategies"
+
+  - name: "KNOWLEDGE_BASE.md"
+    path: ".orchestration/KNOWLEDGE_BASE.md"
+    review_items:
+      - "Review recent lessons learned"
+      - "Check for relevant patterns"
+      - "Apply best practices"
+      - "Avoid past mistakes"
+
+  - name: "API-CONTRACT.md"
+    path: "modules/*/API-CONTRACT.md"
+    review_items:
+      - "Review API contracts for modules you'll work on"
+      - "Check contract versions"
+      - "Verify integration points"
+      - "Note any breaking changes"
+
+# Review Signatures
+
+# Format: [AGENT_NAME]-[REVIEW_TYPE]-[TIMESTAMP]-[SIGNATURE_HASH]
+# Example: claude-code-session-2025-11-05T17:30:00Z-a1b2c3d4
+
+signature_format:
+  session_start: "{agent}-session-{timestamp}-{hash}"
+  feature_completion: "{agent}-feature-{module}-{timestamp}-{hash}"
+
+# Signature Generation:
+# hash = sha256(agent + review_type + timestamp + documents_reviewed)
+
+# Feature Module Definitions
+
+# Feature modules are groups of related tasks that must be completed together
+# After completing ALL tasks in a module, Feature Completion Review is required
+
+feature_modules:
+  auth:
+    tasks: ["AUTH-001", "AUTH-002"]
+    status: "completed"
+    last_review: "2025-11-04T19:15:00Z"
+
+  licenses:
+    tasks: ["LICENSE-001", "LICENSE-002"]
+    status: "completed"
+    last_review: null  # MISSING - needs feature completion review!
+
+  cme:
+    tasks: ["CME-001", "CME-002"]
+    status: "completed"
+    last_review: null  # MISSING - needs feature completion review!
+
+  seed_data:
+    tasks: ["SEED-001", "SEED-002", "STATE-001", "STATE-002"]
+    status: "partial"  # SEED-002 not complete
+    last_review: null
+
+  admin_dashboard:
+    tasks: ["ADMIN-001", "ADMIN-002"]
+    status: "not_started"
+    last_review: null
+
+  compliance:
+    tasks: ["COMPLIANCE-001", "COMPLIANCE-002"]
+    status: "not_started"
+    last_review: null
+
+# Enforcement Rules
+
+enforcement:
+  session_start_review:
+    required_frequency: "every_session"  # Every time agent starts work
+    max_age_hours: 24  # Must review if >24 hours since last
+    hard_block: true  # Block all work until complete
+    timeout_minutes: 10  # Max time allowed for review
+
+  feature_completion_review:
+    required_trigger: "all_module_tasks_complete"
+    hard_block: true  # Block next feature until complete
+    timeout_minutes: 15  # Max time allowed for review
+    requires_handoff: true  # Must post handoff notice
+
+  validation:
+    check_frequency: "before_task_lock"  # Check compliance before locking task
+    auto_block: true  # Automatically block non-compliant agents
+    alert_user: true  # Notify user of compliance violations
+
+# Audit Trail
+
+audit_trail:
+  # This section is auto-populated by validation script
+  last_validation: null
+  violations: []
+  warnings: []
+  compliance_rate: null
+
+# Instructions for Agents
+
+instructions:
+  session_start:
+    - "1. Open .orchestration/REVIEW_LOG.yaml"
+    - "2. Check your compliance_status.blocked field"
+    - "3. If blocked=true, you MUST complete SESSION_START_CHECKLIST.md"
+    - "4. Review all 5 required documents (10 minutes max)"
+    - "5. Update this file with timestamp and signature"
+    - "6. Only then can you proceed to work"
+
+  feature_completion:
+    - "1. After completing last task in feature module"
+    - "2. Complete FEATURE_COMPLETION_CHECKLIST.md"
+    - "3. Update all documentation (TASKS.md, CHANGES_LOG.md, etc.)"
+    - "4. Post handoff notice in TASKS.md"
+    - "5. Update this file with feature review signature"
+    - "6. Only then can you start next feature"
+
+  validation:
+    - "Run: python scripts/validate_review_status.py --agent [your_name]"
+    - "Status = ALLOW: You may proceed"
+    - "Status = BLOCKED: Complete required review first"

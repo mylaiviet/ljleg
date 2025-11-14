@@ -1,0 +1,6 @@
+Auth_Type,Location,Expiration_Time,Refresh_Mechanism,Revocation_Mechanism,Security_Flags,Compliance_Status,Implementation_Status,Related_Endpoints,Notes
+JWT Access Token,httpOnly cookie,30 minutes,Auto via /refresh,Blacklist on logout,"httpOnly, secure, samesite=strict",HIPAA-005 - COMPLIANT,Implemented - Active,/api/auth/login|/api/auth/refresh,HS256 signing; unique JTI; claims: sub email iat exp
+JWT Refresh Token,httpOnly cookie,7 days,Manual via /refresh,Blacklisted on logout,"httpOnly, secure, samesite=strict",HIPAA-005 - COMPLIANT,Implemented - Active,/api/auth/login|/api/auth/refresh,Extended session; blacklisted on logout
+Bearer Token,Authorization header,30 minutes,Via /refresh endpoint,Blacklist,No session cookies,HIPAA-005 - PARTIAL,Implemented - Legacy,/api/auth/*,Less secure than httpOnly
+Rate Limiting (Login),Redis/in-memory,5 attempts/15 min/IP,Auto reset,429 response,Redis protected,HIPAA-002 - COMPLIANT,Implemented - Active,/api/auth/login,Prevents brute-force
+MFA,PLANNED,PLANNED,PLANNED,PLANNED,PLANNED,HIPAA-009 - NOT IMPLEMENTED,Planned - Missing,/api/auth/mfa/*,CRITICAL GAP: Recommended for admins

@@ -1,0 +1,31 @@
+POST-TASK CHECKLIST (MANDATORY - DO NOT SKIP)
+================================================
+
+Task ID: _____________
+Completed: ___________
+
+[ ] TASKS.md updated (status = ✅ COMPLETED, all boxes checked)
+[ ] CHANGES_LOG.md updated (entry added with timestamp)
+[ ] ISSUES_LOG.md updated (if any issue encountered >5 minutes)
+[ ] KNOWLEDGE_BASE.md updated (if any lesson learned)
+
+⛔ IF ANY CHECKBOX IS UNCHECKED, TASK IS NOT COMPLETE.
+
+================================================
+
+WHY THIS MATTERS:
+
+- TASKS.md = Single source of truth for project status
+- CHANGES_LOG.md = Historical record for other agents
+- ISSUES_LOG.md = Prevents repeating same errors
+- KNOWLEDGE_BASE.md = Captures institutional knowledge
+
+100% documentation drift = 100% wasted effort
+
+"If it's not documented, it's not done."
+
+================================================
+
+TIME REQUIRED: 2 minutes maximum
+
+No excuses. No exceptions. No skipping.

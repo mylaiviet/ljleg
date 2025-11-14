@@ -1,0 +1,137 @@
+# CredentialMate Governance v2 — Live Stack Alignment
+
+## 🔧 Targeted Revisions
+
+This version aligns the API Governance & Observability System directly with the **CredentialMate live stack**:
+
+- **Frontend:** Next.js 14.2 + React 18 + TypeScript + Radix UI + TailwindCSS + Recharts + React Query.
+- **Backend:** FastAPI 0.104 (Python 3.11) + SQLAlchemy 2.0 + PostgreSQL 15 + AWS Bedrock + S3 + SES + Prometheus + Audit Logging.
+- **Infrastructure:** Docker Compose (local), GitHub Actions (CI/CD), Prometheus + Grafana (Monitoring).
+
+---
+
+### **Phase 0 – RepoAuditor: Retroactive Repository Analysis**
+**Goal:** Establish a complete baseline inventory of all APIs, services, and models.
+
+**Enhancements:**
+- Reads existing **Alembic migration history** and **Audit Logs** to discover historical schema–endpoint links.
+- Emits Prometheus metric `credentialmate_api_census_total` with labels {service, endpoint, method}.
+- Links each discovered endpoint to the corresponding SQLAlchemy model (User, License, CME, Document).
+
+**Outputs:**
+- `/GOVERNANCE/API_CENSUS_BACKEND.csv`
+- `/GOVERNANCE/API_CENSUS_FRONTEND.csv`
+- `/GOVERNANCE/SERVICE_DEPENDENCIES.csv`
+- `/GOVERNANCE/API_CENSUS_MASTER.csv`
+- `/observability/api_census.json`
+
+---
+
+### **Phase 1 – GovernanceBuilder: Foundation**
+**Goal:** Establish contracts, local enforcement, and observability for traceability.
+
+**Enhancements:**
+- Generates OpenAPI YAMLs dynamically from FastAPI’s live `/openapi.json`.
+- Embeds **HIPAA Audit Logging** and **Prometheus instrumentation** into every new endpoint scaffold.
+- Validates frontend configuration using Next.js 14 env vars (`NEXT_PUBLIC_API_URL`).
+- Creates `contracts/{service}/{endpoint}.yaml` files automatically with schema snapshots.
+
+**Files Added/Modified:**
+- `scripts/run_api_governance_checklist.sh`
+- `scripts/validate_api_contracts.py`
+- `scripts/update_api_registry.py`
+- `.pre-commit-config.yaml`
+
+**Metrics Emitted:**
+- `credentialmate_contracts_valid_total`
+- `credentialmate_contracts_invalid_total`
+
+---
+
+### **Phase 2 – CodeOps: CI/CD Automation via GitHub Actions**
+**Goal:** Automate API validation, security scans, and observability checks in CI/CD.
+
+**Enhancements:**
+- Integrates with existing **GitHub Actions** workflows (`ci.yml`, `security‑audit.yml`).
+- Replaces AWS CodeBuild usage.
+- Adds **Trivy security scan** step before governance validation.
+- Pushes governance metrics to **Prometheus Pushgateway** instead of SNS.
+- Ensures each PR run logs results to HIPAA Audit Log.
+
+**Workflow File:** `.github/workflows/api-governance.yml`
+
+**Metrics Emitted:**
+- `credentialmate_ci_governance_runs_total`
+- `credentialmate_ci_failures_total`
+
+**Logs:** stored in `AuditLoggingMiddleware` (`governance_event` category).
+
+---
+
+### **Phase 3 – TelemetryOps: Observability & Telemetry Maturity**
+**Goal:** Integrate metrics, audit, and dashboards for real‑time traceability.
+
+**Enhancements:**
+- Connects **Prometheus metrics** to existing **Grafana dashboards** (`credentialmate-grafana`).
+- Exports structured logs via existing **AuditLoggingMiddleware** (45 CFR 164.312(b)).
+- Adds middleware metric `credentialmate_governance_status_total` (labels: {endpoint, status}).
+- Extends Prometheus configuration to scrape `/metrics` from FastAPI.
+
+**Grafana Panels:**
+1. Governance Status by Endpoint
+2. API Latency vs Contract Violations
+3. CI/CD Governance Runs History
+4. HIPAA Audit Trail Summary
+
+**Metrics Collected:**
+- `credentialmate_api_request_duration_seconds`
+- `credentialmate_api_requests_total`
+- `credentialmate_governance_status_total`
+
+---
+
+### **Phase 4 – GovernanceGuardian: Continuous Governance & AI Enforcement**
+**Goal:** Continuous validation and AI‑aware compliance enforcement.
+
+**Enhancements:**
+- Lambda‑ready daily audit script using `boto3` + `prometheus_client`.
+- Posts results to existing **Grafana dashboard** and **HIPAA Audit Trail**.
+- AI Agents (Cursor/Claude) must execute `scripts/run_api_governance_checklist.sh` before committing API‑related code.
+- Integrates governance results into Bedrock/SES workflow for compliance alerts.
+
+**Script:** `scripts/lambda_daily_governance_audit.py`
+
+**Metrics Emitted:**
+- `credentialmate_governance_audit_total`
+- `credentialmate_governance_alerts_total`
+
+**Audit Log Fields:** timestamp, user, endpoint, violations, remediations, status.
+
+---
+
+### **File Updates Summary**
+| File | Update |
+|------|---------|
+| `scripts/update_api_registry.py` | Now records Prometheus metrics (`credentialmate_registry_updates_total`). |
+| `backend/app/middleware/logging.py` | Wraps and extends `AuditLoggingMiddleware` for governance events. |
+| `.github/workflows/api-governance.yml` | Replaces CodeBuild; adds Trivy and metrics push. |
+| `prometheus/prometheus.yml` | Adds scrape config for governance metrics. |
+| `grafana/provisioning/dashboards/governance.json` | Defines governance panels and metrics. |
+
+---
+
+### **Compliance Alignment (HIPAA + SOC 2)**
+| Control | Implemented Mechanism |
+|----------|----------------------|
+| 45 CFR 164.312(b) – Audit Controls | AuditLoggingMiddleware + API Registry tracking |
+| 45 CFR 164.308(a)(1)(ii)(D) – Information System Activity Review | Prometheus metrics + Grafana dashboards tracking API use |
+| SOC 2 CC6.6 – Change Management | CI/CD enforcement via GitHub Actions + governance pre‑commit hooks |
+| SOC 2 CC7.2 – Monitoring of System Components | Prometheus + Grafana governance metrics + alerting |
+
+---
+
+### **Final Outcome**
+✅ Complete alignment of the governance system with the live CredentialMate stack.  
+✅ Each endpoint, model, and service is observable, traceable, and auditable.  
+✅ Continuous validation through GitHub Actions, Prometheus metrics, and HIPAA‑compliant audit logs.  
+✅ AI agents and human developers both operate under identical, enforced governance standards.

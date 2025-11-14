@@ -1,0 +1,25 @@
+Task_ID,Task_Name,Domain,Phase,Priority,Effort_Hours,Owner,Deliverable,Success_Criteria,Dependencies,HIPAA_Requirement,SOC2_Criteria
+1,Implement MFA,Access Control,30-Day,Critical,16,Backend,TOTP-based 2FA for admin/provider roles,MFA enforced for admin and delegate roles,None,164.312(d),CC6.1
+2,Create Incident Response Plan,Incident Response,30-Day,Critical,8,Security,Formal IR plan with HIPAA breach procedures,IR plan signed and distributed,None,164.308(a)(6),"CC7.3, CC7.4"
+3,Extend Audit Log Retention,Audit Logging,30-Day,Critical,4,DevOps,S3 Glacier export for 10-year retention,Audit logs retained for 10+ years (automated export),None,164.312(b),CC7.2
+4,Test Backup/Restore Procedures,Backup & DR,30-Day,Critical,6,DevOps,Validated restore procedure documentation,Backup restore tested with screenshots,None,164.308(a)(7)(i),A1.2
+5,Verify PHI Encryption,PHI Protection,30-Day,Critical,4,Backend,"Tests for npi_encrypted, ssn_encrypted usage",PHI encryption verified with pytest tests (>80% coverage),None,"164.312(a)(2)(iv)",C1.1
+6,Session Revocation Mechanism,Access Control,30-Day,Critical,12,Backend,JWT blacklist or short-lived tokens + refresh rotation,JWT revocation functional (logout invalidates tokens),None,164.312(a)(1),CC6.1
+7,BAA Tracking System,Vendor Management,30-Day,Critical,4,Orchestration,VENDOR_MANAGEMENT.csv with BAA status,All AWS services have BAA on file,None,164.308(b)(1),CC9.2
+8,Formal Policies,Policy Enforcement,60-Day,High,12,Legal/Security,"5 signed policies (InfoSec, AUP, IR, Data Retention, HIPAA)",5 policies signed by all team members,Task 2,164.308(a)(5)(i),CC1.2
+9,Training Program,Policy Enforcement,60-Day,High,8,HR/Security,HIPAA training module + completion tracking,100% team completion of HIPAA security training,Task 8,164.308(a)(5)(i),CC1.2
+10,PHI Data Segregation,PHI Protection,60-Day,High,10,Backend,Row-level security implementation + tests,Multi-tenant data isolation verified with tests,None,164.308(a)(3)(i),CC6.6
+11,Vendor Security Reviews,Vendor Management,60-Day,High,6,Procurement,Vendor inventory with security assessments,"All critical vendors reviewed (AWS, GitHub, Stripe)",Task 7,164.308(b)(1),CC9.2
+12,Compliance Dashboard,Continuous Compliance,60-Day,High,16,Frontend,Real-time compliance metrics visualization,Compliance dashboard live at /admin/compliance,None,164.308(a)(8),CC4.1
+13,Alert Manager Deployment,Monitoring,60-Day,High,4,DevOps,PagerDuty/Slack integration for critical alerts,Alert manager sends Slack notifications for critical events,None,164.308(a)(1)(ii)(D),CC7.2
+14,RTO/RPO Definition,Backup & DR,60-Day,High,4,DevOps,Disaster recovery plan with time objectives,DR plan documents RTO<4h RPO<1h with procedures,Task 4,164.308(a)(7)(i),A1.2
+15,Account Lockout,Access Control,60-Day,High,4,Backend,Failed login throttling (5 attempts = 30-min lock),Brute-force protection active,None,164.312(a)(1),CC6.1
+16,OWASP ZAP Integration,Vulnerability Management,90-Day,Medium,8,DevOps,Dynamic security testing in CI/CD,OWASP ZAP scan passing (0 high/critical vulnerabilities),None,164.308(a)(5)(ii)(B),CC7.1
+17,CodeQL Activation,Vulnerability Management,90-Day,Medium,4,DevOps,GitHub code scanning enabled,CodeQL enabled with 0 security alerts,None,164.308(a)(5)(ii)(B),CC7.1
+18,PHI Inventory,PHI Protection,90-Day,Medium,6,Data,Complete catalog of PHI storage locations,PHI inventory complete with data flow diagrams,Task 10,164.308(a)(3)(i),CC6.6
+19,Control Testing Automation,Continuous Compliance,90-Day,Medium,12,QA,Automated SOC2 control validation scripts,100% SOC2 controls tested with evidence collected,Task 12,164.308(a)(8),CC4.1
+20,Quarterly Audit Schedule,Continuous Compliance,90-Day,Medium,4,Security,Compliance review calendar + templates,Quarterly compliance review scheduled,Task 19,164.308(a)(8),CC4.1
+21,Penetration Testing,Vulnerability Management,90-Day,Medium,40,External,Third-party pentest with remediation report,Penetration test complete with all findings remediated,None,164.308(a)(5)(ii)(B),CC7.1
+22,Tabletop Exercises,Incident Response,90-Day,Medium,8,Security,Quarterly IR drills with documented outcomes,2 incident response exercises conducted,Task 2,164.308(a)(6),"CC7.3, CC7.4"
+23,Multi-AZ RDS,Backup & DR,90-Day,Medium,2,DevOps,High availability database configuration,RDS configured for multi-AZ (99.95% SLA),None,164.308(a)(7)(i),A1.2
+24,Cross-Region Backups,Backup & DR,90-Day,Medium,6,DevOps,S3 cross-region replication for DR,Backups replicated to secondary AWS region,Task 23,164.308(a)(7)(i),A1.2

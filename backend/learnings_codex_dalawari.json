@@ -1,0 +1,1729 @@
+{
+  "metadata": {
+    "agent_name": "codex",
+    "timestamp": "2025-11-06T05:23:34.912313",
+    "total_documents": 32,
+    "successful_parses": 32,
+    "failed_parses": 0
+  },
+  "learnings": [
+    {
+      "filename": "CMECoronavirus.pdf",
+      "timestamp": "2025-11-06T05:17:20.118186",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 128254,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'Enduring Material' activity type from the title suggesting an online course. Extracted provider from logo and accreditation bodies from supporting text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "The Coronavirus Disease (COVID-19) Pandemic",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEDSCertificate.pdf",
+      "timestamp": "2025-11-06T05:17:29.652762",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 130357,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The completion date is explicitly stated. The provider is CDC. The activity is categorized as 'AMA PRA Category 1' and 1 credit is awarded. It is an online/web-based educational activity, so mapped to 'Enduring Material' type.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Applying CDC's Guidelines for Prescribing Opioids: Module 1: Addressing the Opioid Epidemic: Recommendations from CDC (Web Based)",
+          "provider": "The Centers for Disease Control and Prevention (CDC)",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEDiabetes.pdf",
+      "timestamp": "2025-11-06T05:17:39.202882",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 127588,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified provider as NetCE from logo. Determined category and activity type from explicit mentions. Inferred state from provider code.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 0.9
+        },
+        "parsed_data_summary": {
+          "title": "Type 2 Diabetes: Treatment Strategies for Optimal Care",
+          "provider": "NetCE",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEExercise.pdf",
+      "timestamp": "2025-11-06T05:17:47.301274",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 128647,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified 'Enduring Material' as activity type based on document context.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "What Healthcare Professionals Should Know About Exercise",
+          "provider": "NetCE",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEFloridaTrafficking.pdf",
+      "timestamp": "2025-11-06T05:17:55.355306",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 128990,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document states this was an 'enduring material' titled 'Recognizing and Reporting Human Trafficking in Florida', issued by NetCE, and awarded 2 AMA PRA Category 1 Credits.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Recognizing and Reporting Human Trafficking in Florida",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEIllinoisSexHarrassment.pdf",
+      "timestamp": "2025-11-06T05:18:03.949100",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 130661,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'Enduring Material' activity type from description. Recognized 'AMA PRA Category 1' as credit category.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Sexual Harassment Prevention: The Illinois Requirement",
+          "provider": "NetCE",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEPainEOL.pdf",
+      "timestamp": "2025-11-06T05:18:12.769178",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 130469,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document states the participant completed the enduring material titled '#97142 Assessment and Management of Pain at the End of Life' on December 19, 2020 and was awarded 2 AMA PRA Category 1 Credits by NetCE, a Florida CE Broker Provider.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "#97142 Assessment and Management of Pain at the End of Life",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMERiskManagement.pdf",
+      "timestamp": "2025-11-06T05:18:21.462726",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 126325,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'Enduring Material' activity type from the stated title. Identified NetCE as the provider, AMA PRA Category 1 as the credit category, and completion date from the certificate details.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "#41472 Risk Management",
+          "provider": "NetCE",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMESleep.pdf",
+      "timestamp": "2025-11-06T05:18:32.381888",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 125706,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Activity is referred to as 'enduring material' indicating an online/recorded activity type. The certificate states 10 AMA PRA Category 1 Credits awarded.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Sleep Disorders",
+          "provider": "NetCE",
+          "credits": 10.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_47173.pdf",
+      "timestamp": "2025-11-06T05:18:40.919640",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 126612,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'Enduring Material' from context since it mentions participation in an enduring material titled '#47173 Medical Ethics for Physicians'. Accreditation body ACCME mentioned.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Medical Ethics for Physicians",
+          "provider": "NetCE",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_91333.pdf",
+      "timestamp": "2025-11-06T05:18:48.941211",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 130274,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as 'Enduring Material' based on the certificate mentioning participation in 'enduring material titled ...'. Used 'January 26, 2021' as completion date.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Medical Error Prevention and Root Cause Analysis",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_91763.pdf",
+      "timestamp": "2025-11-06T05:18:57.504828",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 129378,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as 'Enduring Material' based on context. Extracted credits, category, and completion date from text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "#91763 Bioterrorism: An Update for Healthcare Professionals",
+          "provider": "NetCE",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_95120-1.pdf",
+      "timestamp": "2025-11-06T05:19:06.038169",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 133829,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as 'Enduring Material' based on the title mentioning a requirement. Recognized 'AMA PRA Category 1 Credits' for category.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "#95120 Strategies for Appropriate Opioid Prescribing: The Florida Requirement",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_95150.pdf",
+      "timestamp": "2025-11-06T05:19:15.777718",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 129474,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified 'enduring material' from document text. Parsed category and provider from certificate information.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Responsible and Effective Opioid Prescribing",
+          "provider": "NetCE",
+          "credits": 3.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_96441.pdf",
+      "timestamp": "2025-11-06T05:19:23.816747",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 131452,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type 'Enduring Material' based on the course being offered online for continuing education credit. Completion date taken from 'on November 4, 2020' line.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "#96441 Suicide Assessment and Prevention",
+          "provider": "NetCE",
+          "credits": 6.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_97922.pdf",
+      "timestamp": "2025-11-06T05:19:32.299422",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 131979,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified the activity as an 'enduring material' based on the context. Extracted the state from the provider number.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Domestic Violence: The Florida Requirement",
+          "provider": "NetCE",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "OPIOD CME 2020.pdf",
+      "timestamp": "2025-11-06T05:19:41.869901",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 353677,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The title and category are explicitly stated. The completion date is specified as 'Sunday, October 11, 2020'. The credits of 1 AMA PRA Category 1 Credit are awarded for this enduring material activity on opioid overdose education provided by VHA.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioid Overdose Education and Naloxone Distribution (OEND) Training",
+          "provider": "Veterans Health Administration Employee Education System",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "FluoroSafety.pdf",
+      "timestamp": "2025-11-06T05:19:55.411948",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 78768,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Certificate explicitly states 'Advanced Training Program on the Safe Use of Fluoroscopy', awarded '8.0 AMA PRA Category 1 Credits', completed on '02/03/21'. Accredited by Accreditation Council for CME.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Advanced Training Program on the Safe Use of Fluoroscopy",
+          "provider": "FluoroSafety",
+          "credits": 8.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CME_certificate.pdf",
+      "timestamp": "2025-11-06T05:20:06.918531",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 196207,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Interpreted 'Internet Enduring Material' as the activity type from context. Extracted category from 'AMA PRA Category 1 Credits' text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "ACC2022",
+          "provider": "American College of Cardiology Foundation",
+          "credits": 44.25,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 7
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEDSCertificate.pdf",
+      "timestamp": "2025-11-06T05:20:18.700211",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 133100,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Extracted from the certificate details, activity title indicates an online module/enduring material activity",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Applying CDC's Guidelines for Prescribing Opioids: Module 1: Addressing the Opioid Epidemic: Recommendations from CDC (Web Based)",
+          "provider": "The Centers for Disease Control and Prevention (CDC)",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CME report from Medspoke 040420.pdf",
+      "timestamp": "2025-11-06T05:20:30.256685",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 48533,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred title from course name. Extracted credits and completion date directly.",
+        "field_confidence": {
+          "title": 0.9,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.6,
+          "category": 1.0,
+          "provider": 0.6
+        },
+        "parsed_data_summary": {
+          "title": "Recognizing & Rporting Child Abuse in Pennsylvania & Best Practices for Opioid Prescribing in Chronic Pain",
+          "provider": null,
+          "credits": 16.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "category",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: activity_type, provider",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "FloridaOpiodCME 112918.pdf",
+      "timestamp": "2025-11-06T05:20:55.156624",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 68090,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "dea"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Live Activity' based on enduring material titled 'Guidelines for Prescribing Controlled Substances & Addressing Opioid Abuse'. Determined category from 'AMA PRA Category 1 Credits' text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Florida Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'dea' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Guidlines for Prescribing Controlled Substances & Addressing Opioid Abuse -Medical Error Reduction & Prevention CME.pdf",
+      "timestamp": "2025-11-06T05:21:03.609617",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 27858,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as 'Enduring Material' based on the title suggesting an online course or educational material.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.8,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Florida Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 4.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Guidlines for Prescribing Controlled Substances & Addressing Opioid Abuse CME.pdf",
+      "timestamp": "2025-11-06T05:21:13.775425",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 68090,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Enduring Material' based on credit category and lack of live event details. Extracted state from provider address.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Florida Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Mayo Clinic Cardiovascular Review Course for Boards & Recertification MOC CME.pdf",
+      "timestamp": "2025-11-06T05:21:22.163539",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 48464,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "board_certification"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred completion_date from date range '2017-09-15 - 2019-10-31'. Inferred activity_type as 'Online Course' from title.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 0.9,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2017 Online Mayo Clinic Cardiovascular Review Course for Boards and Recertification MOC + ONLINE VIDEO",
+          "provider": "Mayo Clinic College of Medicine and Science",
+          "credits": 46.25,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'board_certification' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Recognizing & Rporting Child Abuse in Pennsylvania & Best Practices for Opioid Prescribing in Chronic Pain CME.pdf",
+      "timestamp": "2025-11-06T05:21:30.290504",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 35640,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified activity type as 'Live Activity' based on the title mentioning a state-specific program. Credits categorized as 'AMA PRA Category 1' based on the explicit statement.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Pennsylvania Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 16.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CMEs-Dalawari.pdf",
+      "timestamp": "2025-11-06T05:21:44.184719",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 48464,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred completion date from date range '2017-09-15 - 2019-10-31', credits from 'maximum of 46.25 AMA PRA Category 1 Credit(s)', activity type from 'Online' in title, and accreditation body from mention of ACCME.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 0.9,
+          "activity_type": 0.95,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2017 Online Mayo Clinic Cardiovascular Review Course for Boards and Recertification MOC + ONLINE VIDEO",
+          "provider": "Mayo Clinic College of Medicine and Science",
+          "credits": 46.25,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Child_Abuse_ A Pennsylvania Requirement-PA-Certificate.pdf",
+      "timestamp": "2025-11-06T05:21:56.279902",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 436492,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Enduring Material' based on the CME provider InforMed offering online courses. The category is explicitly stated as 'AMA PRA Category 1 Credits'.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Child Abuse: A Pennsylvania Requirement",
+          "provider": "InforMed",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Guidlines for Prescribing Controlled Substances & Addressing Opioid Abuse -Medical Error Reduction & Prevention CME.pdf",
+      "timestamp": "2025-11-06T05:22:06.612559",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 27858,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity as 'Enduring Material' based on context, and provider as 'InforMed' from the certificate header.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 0.9
+        },
+        "parsed_data_summary": {
+          "title": "2018 Florida Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 4.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Guidlines for Prescribing Controlled Substances & Addressing Opioid Abuse CME.pdf",
+      "timestamp": "2025-11-06T05:22:33.667376",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 68090,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as Enduring Material based on participation in 'enduring material titled 2018 Florida Medical Licensure Program'",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Florida Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "OPIOD CME 2020.pdf",
+      "timestamp": "2025-11-06T05:22:55.982652",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 357167,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Activity falls under the 'Enduring Material' category based on the title. AMA PRA Category 1 credits awarded.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioid Overdose Education and Naloxone Distribution (OEND) Training",
+          "provider": "Veterans Health Administration",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Recognizing & Rporting Child Abuse in Pennsylvania & Best Practices for Opioid Prescribing in Chronic Pain CME.pdf",
+      "timestamp": "2025-11-06T05:23:11.599197",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 35640,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as Live Activity based on the course title suggesting an in-person program. Extracted category from 'AMA PRA Category 1 Credits' text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "2018 Pennsylvania Medical Licensure Program",
+          "provider": "InforMed",
+          "credits": 16.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    }
+  ]
+}

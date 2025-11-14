@@ -1,0 +1,29 @@
+# CredentialMate Dashboard Configuration
+# IMMUTABLE SETTINGS - DO NOT MODIFY
+
+[server]
+# Permanent port for CredentialMate Dashboard
+port = 9501
+headless = true
+runOnSave = true
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+# Automatically open browser on start
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 9501
+
+[theme]
+# Dashboard theme - Professional light mode with good contrast
+primaryColor = "#0066cc"  # Primary blue for buttons and highlights
+backgroundColor = "#ffffff"  # Clean white background
+secondaryBackgroundColor = "#f7f9fc"  # Light blue-gray for cards and containers
+textColor = "#1a1a1a"  # Dark text for better readability
+font = "sans serif"
+
+[client]
+# Show error details
+showErrorDetails = true
+toolbarMode = "minimal"

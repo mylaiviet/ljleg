@@ -1,0 +1,19 @@
+Timestamp,Session_ID,File_Path,Change_Type,Lines_Changed,Commit_Hash
+2025-11-11 22:43:01,20251111-CSV-PARSER,backend/app/config/document_type_labels.py,created,152,d331ab4
+2025-11-11 22:43:01,20251111-CSV-PARSER,backend/app/config/compliance_rules.py,created,256,d331ab4
+2025-11-11 22:43:01,20251111-CSV-PARSER,backend/app/config/validation_rules.py,created,334,d331ab4
+2025-11-11 22:43:01,20251111-CSV-PARSER,backend/app/utils/field_mapper.py,created,288,d331ab4
+2025-11-11 22:43:01,20251111-CSV-PARSER,scripts/core/logger.py,modified,156,d331ab4
+2025-11-11 22:45:46,20251111-CSV-PARSER,backend/app/services/data_validator.py,created,312,d331ab4
+2025-11-11 22:45:46,20251111-CSV-PARSER,backend/tests/test_field_validation.py,created,250,d331ab4
+2025-11-11 22:47:24,20251111-CSV-PARSER,backend/tests/test_compliance_tracker.py,created,260,d331ab4
+2025-11-11 23:14:24,20251111-CSV-PARSER,backend/app/services/compliance_tracker.py,created,425,6f2cb5f
+2025-11-11 23:15:40,20251111-CSV-PARSER,backend/app/services/document_type_detector.py,modified,15,6f2cb5f
+2025-11-11 23:16:45,20251111-CSV-PARSER,backend/app/routers/upload.py,modified,48,1738dd9
+2025-11-11 23:38:00,20251111-232626,backend/tests/test_compliance_api_integration.py,created,337,3a31afd
+2025-11-11 23:38:00,20251111-232626,backend/tests/test_document_classification_required.py,created,351,3a31afd
+2025-11-11 23:47:09,20251111-232731,backend/app/services/email_service.py,created,637,69ee6b9
+2025-11-11 23:47:09,20251111-232731,backend/tests/test_email_service.py,created,467,69ee6b9
+2025-11-11 23:47:09,20251111-232731,backend/app/core/config.py,modified,17,69ee6b9
+2025-11-11 23:47:09,20251111-232731,AWS_SES_SETUP.md,created,815,69ee6b9
+2025-11-11 23:47:09,20251111-232731,backend/.env.example,modified,14,69ee6b9

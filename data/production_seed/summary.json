@@ -1,0 +1,14 @@
+{
+  "generated_at": "2025-11-11T17:50:49.939065",
+  "total_users": 510,
+  "total_licenses": 510,
+  "total_cme_activities": 6042,
+  "states_covered": 51,
+  "users_per_state": 10,
+  "compliance_distribution": {
+    "fully_compliant": 0.3,
+    "mostly_compliant": 0.4,
+    "partially_compliant": 0.2,
+    "non_compliant": 0.1
+  }
+}

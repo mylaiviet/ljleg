@@ -1,0 +1,1545 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-05T00:56:24Z",
+    "note": "FAKE DATA - FOR TESTING ONLY"
+  },
+  "states": [
+    {
+      "state_code": "AL",
+      "state_name": "Alabama",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 25,
+      "categories": {
+        "general": {
+          "hours_required": 25,
+          "description": "Total CME hours required each year"
+        },
+        "controlled_substances": {
+          "hours_required": 2,
+          "description": "Controlled substance prescribing for DEA registrants"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing best practices (counts toward total)"
+        }
+      },
+      "special_requirements": [
+        "At least 12 hours must be AMA PRA Category 1 credit",
+        "2 hours of controlled substance prescribing for ACSC applicants",
+        "License renewed annually on the licensee's birth month"
+      ],
+      "sources": [
+        "https://www.albme.gov/resources/continuing-education/physicians"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Alabama board guidance varies by authorization status."
+    },
+    {
+      "state_code": "AK",
+      "state_name": "Alaska",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Total CME required in each two-year cycle"
+        },
+        "pain_management": {
+          "hours_required": 2,
+          "description": "Pain management and opioid abuse education (strongly encouraged)"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing and addiction medicine for DEA licensees"
+        }
+      },
+      "special_requirements": [
+        "20 hours must be AMA PRA Category 1 or equivalent",
+        "Licensees with DEA registration must complete opioid education",
+        "Keep CME records for at least four years"
+      ],
+      "sources": [
+        "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/MedicalBoard/CME.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Alaska accepts practice improvement activities as Category 2."
+    },
+    {
+      "state_code": "AZ",
+      "state_name": "Arizona",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "General CME hours for each biennial renewal"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Opioid, substance use, or addiction-focused CME for DEA registrants"
+        },
+        "end_of_life_care": {
+          "hours_required": 0,
+          "description": "End-of-life care topics (recommended)"
+        }
+      },
+      "special_requirements": [
+        "No more than 20 hours may be self-instructed CME",
+        "3 hours in controlled substance prescribing for those with a DEA number",
+        "Report compliance during license renewal attestation"
+      ],
+      "sources": [
+        "https://www.azmd.gov/Licensure/ContinuingMedicalEducation"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Arizona allows up to 20 hours of Category 2 credit."
+    },
+    {
+      "state_code": "AR",
+      "state_name": "Arkansas",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 20,
+      "categories": {
+        "general": {
+          "hours_required": 20,
+          "description": "Annual CME requirement across approved categories"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Drug safety or prescribing practices required for prescribers"
+        },
+        "palliative_care": {
+          "hours_required": 0,
+          "description": "Palliative and end-of-life care (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least half of CME must be AMA PRA Category 1 or AOA Category 1A",
+        "Prescribers must complete 3 hours in prescribing practice every 5 years",
+        "Maintain documentation for minimum four years"
+      ],
+      "sources": [
+        "https://www.armedicalboard.org/licensure/continuing-medical-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Arkansas audits at least 5% of licensees annually."
+    },
+    {
+      "state_code": "CA",
+      "state_name": "California",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "General CME hours"
+        },
+        "pain_management": {
+          "hours_required": 12,
+          "description": "Pain management and opioid prescribing (must be included in the 50 hours)"
+        },
+        "cultural_competency": {
+          "hours_required": 0,
+          "description": "Cultural and linguistic competency (optional)"
+        }
+      },
+      "special_requirements": [
+        "Must include 12 hours of pain management and opioid prescribing",
+        "Must be AMA PRA Category 1 or AAFP Prescribed credit",
+        "License renewal every 2 years"
+      ],
+      "sources": [
+        "https://www.mbc.ca.gov/Licensees/Continuing-Education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. California requires pain management CME as part of total hours."
+    },
+    {
+      "state_code": "CO",
+      "state_name": "Colorado",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total continuing professional development hours each triennium"
+        },
+        "self_assessment": {
+          "hours_required": 21,
+          "description": "Practice improvement or self-assessment activities"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Safe opioid prescribing for physicians treating chronic pain"
+        }
+      },
+      "special_requirements": [
+        "Colorado uses a CPD credit system with documentation of learning plans",
+        "At least 25 hours must be Category 1 CME or equivalent",
+        "Retain CPD documentation for at least six years"
+      ],
+      "sources": [
+        "https://dpo.colorado.gov/Medical/CME"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Colorado emphasizes practice improvement modules."
+    },
+    {
+      "state_code": "CT",
+      "state_name": "Connecticut",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Overall CME requirement per biennium"
+        },
+        "risk_management": {
+          "hours_required": 1,
+          "description": "Risk management, professional liability, or legal issues"
+        },
+        "cultural_competency": {
+          "hours_required": 1,
+          "description": "Cultural competency or implicit bias education"
+        },
+        "infection_control": {
+          "hours_required": 1,
+          "description": "Infection control training"
+        }
+      },
+      "special_requirements": [
+        "Licensees must complete mandatory topics once per renewal cycle",
+        "No more than 10 hours may be on-line self-assessment without interactive component",
+        "First-time renewal requires 3 hours in cultural competency"
+      ],
+      "sources": [
+        "https://portal.ct.gov/DPH/Practitioner-Licensing--Investigations/Physician/CME-Requirements"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Connecticut mandates several topic-specific CME hours."
+    },
+    {
+      "state_code": "DE",
+      "state_name": "Delaware",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Biennial CME requirement"
+        },
+        "controlled_substances": {
+          "hours_required": 3,
+          "description": "Controlled substance prescribing and diversion awareness"
+        },
+        "patient_safety": {
+          "hours_required": 2,
+          "description": "Patient safety, medical ethics, or professional responsibility"
+        }
+      },
+      "special_requirements": [
+        "All controlled substance registrants must complete 2 hours on opioid prescribing",
+        "Medical ethics/quality improvement strongly encouraged",
+        "Report CME hours at renewal via online portal"
+      ],
+      "sources": [
+        "https://dpr.delaware.gov/boards/medicalpractice/cme/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Delaware audits CME submissions for 10% of licensees."
+    },
+    {
+      "state_code": "FL",
+      "state_name": "Florida",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 34,
+          "description": "General medical education (Category 1 or 2)"
+        },
+        "medical_errors": {
+          "hours_required": 2,
+          "description": "Prevention of medical errors (mandatory each biennium)"
+        },
+        "domestic_violence": {
+          "hours_required": 2,
+          "description": "Domestic violence education (every third biennium)"
+        },
+        "controlled_substances": {
+          "hours_required": 2,
+          "description": "Safe and effective prescribing of controlled substances"
+        }
+      },
+      "special_requirements": [
+        "DEA-registered physicians must complete controlled substance course",
+        "Domestic violence course required every third renewal (counts toward total)",
+        "First-time renewal requires 1 hour HIV/AIDS training"
+      ],
+      "sources": [
+        "https://flboardofmedicine.gov/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Florida breaks out mandatory topics within the 40-hour total."
+    },
+    {
+      "state_code": "GA",
+      "state_name": "Georgia",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "General CME activities acceptable to the Composite Medical Board"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Prescribing controlled substances and opioid stewardship"
+        },
+        "telemedicine": {
+          "hours_required": 0,
+          "description": "Telemedicine competency education (recommended)"
+        }
+      },
+      "special_requirements": [
+        "Controlled substance prescribers must complete opioid training once",
+        "No more than 10 hours may be self-reported Category 2",
+        "Random CME audits conducted annually"
+      ],
+      "sources": [
+        "https://medicalboard.georgia.gov/licensure-resources/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Georgia counts opioid training toward the 40-hour total."
+    },
+    {
+      "state_code": "HI",
+      "state_name": "Hawaii",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "CME related to physician's practice"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid and controlled substance prescribing education"
+        },
+        "cultural_competency": {
+          "hours_required": 0,
+          "description": "Native Hawaiian health and cultural awareness (recommended)"
+        }
+      },
+      "special_requirements": [
+        "Controlled substance registrants must complete 2 hours of opioid CME",
+        "Physicians must attest to completion at renewal",
+        "Keep CME documentation for 4 years"
+      ],
+      "sources": [
+        "https://cca.hawaii.gov/pvl/boards/medical/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Hawaii encourages CME on local health disparities."
+    },
+    {
+      "state_code": "ID",
+      "state_name": "Idaho",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Biennial CME requirement"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Opioid, addiction, or pain management for prescribers"
+        },
+        "ethics": {
+          "hours_required": 1,
+          "description": "Professional ethics or jurisprudence"
+        }
+      },
+      "special_requirements": [
+        "Must include at least 20 hours of Category 1 credit",
+        "DEA-registered physicians must complete opioid CME every renewal",
+        "Maintain documentation for 7 years"
+      ],
+      "sources": [
+        "https://elitepublic.bom.idaho.gov/IBOMPortal/CMERequirement.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Idaho allows up to 20 hours of Category 2 activities."
+    },
+    {
+      "state_code": "IL",
+      "state_name": "Illinois",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 150,
+      "categories": {
+        "general": {
+          "hours_required": 150,
+          "description": "Total CME required (minimum 60 hours formal Category 1)"
+        },
+        "sexual_harassment": {
+          "hours_required": 1,
+          "description": "State-mandated sexual harassment prevention training"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Safe opioid prescribing for controlled substance licensees"
+        },
+        "implicit_bias": {
+          "hours_required": 1,
+          "description": "Implicit bias awareness training"
+        }
+      },
+      "special_requirements": [
+        "At least 60 hours must be Category 1 CME",
+        "3 hours opioid education required for controlled substance licensees",
+        "One-time 3-hour safe opioid course for initial controlled substance license"
+      ],
+      "sources": [
+        "https://idfpr.illinois.gov/profs/Physicians.html"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Illinois requires multiple mandated topics within the 150-hour total."
+    },
+    {
+      "state_code": "IN",
+      "state_name": "Indiana",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "CME required by the Medical Licensing Board"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing and abuse awareness for prescribers"
+        },
+        "human_trafficking": {
+          "hours_required": 1,
+          "description": "Human trafficking recognition and referral (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete 2 hours opioid CME by the biennial renewal",
+        "No more than 2 hours of CME may relate to non-clinical practice management",
+        "Up to 10 hours may be Category 2 self-study"
+      ],
+      "sources": [
+        "https://www.in.gov/pla/professions/medical-licensing-board/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Indiana requires attestation of opioid education at renewal."
+    },
+    {
+      "state_code": "IA",
+      "state_name": "Iowa",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "General CME requirement per biennium"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Chronic pain management or opioid prescribing (every 5 years)"
+        },
+        "end_of_life_care": {
+          "hours_required": 2,
+          "description": "End-of-life care, hospice, or palliative care"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete 2 hours in chronic pain or end-of-life care every 5 years",
+        "At least 20 hours must be Category 1 CME",
+        "Maintain CME records for six years"
+      ],
+      "sources": [
+        "https://medicalboard.iowa.gov/licensees/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Iowa tracks mandated content on a five-year rolling basis."
+    },
+    {
+      "state_code": "KS",
+      "state_name": "Kansas",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Annual CME requirement"
+        },
+        "category1": {
+          "hours_required": 20,
+          "description": "Minimum Category 1 CME each year"
+        },
+        "opioid_prescribing": {
+          "hours_required": 1,
+          "description": "Prescribing controlled substances (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 20 hours must be Category 1 CME",
+        "Remaining hours may include up to 20 hours of Category 2",
+        "Random audits conducted; retain certificates for six years"
+      ],
+      "sources": [
+        "https://www.ksbha.org/continuing-ed/physicians.shtml"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Kansas renews licenses annually on the birthday."
+    },
+    {
+      "state_code": "KY",
+      "state_name": "Kentucky",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME required per triennial cycle"
+        },
+        "opioid_prescribing": {
+          "hours_required": 4,
+          "description": "KASPER, pain management, or addiction medicine"
+        },
+        "domestic_violence": {
+          "hours_required": 3,
+          "description": "Domestic violence and elder abuse (every renewal)"
+        }
+      },
+      "special_requirements": [
+        "DEA-registered physicians must complete 4.5 hours in pain management every 3 years",
+        "At least 30 hours must be Category 1 CME",
+        "Licensees must attest to completion of HB 1 requirements"
+      ],
+      "sources": [
+        "https://kbml.ky.gov/hb1/Pages/Continuing-Medical-Education.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Kentucky mandates pain management CME tied to HB 1."
+    },
+    {
+      "state_code": "LA",
+      "state_name": "Louisiana",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 30,
+      "categories": {
+        "general": {
+          "hours_required": 30,
+          "description": "Annual CME requirement"
+        },
+        "controlled_substances": {
+          "hours_required": 3,
+          "description": "Controlled substance prescribing once per cycle"
+        },
+        "ethics": {
+          "hours_required": 1,
+          "description": "Professional ethics or professionalism"
+        }
+      },
+      "special_requirements": [
+        "Licenses renew annually; 20 hours must be Category 1",
+        "Controlled substance prescribers must document 3 hours on prescribing",
+        "Audit rate approximately 10% each year"
+      ],
+      "sources": [
+        "https://www.lsbme.la.gov/content/continuing-medical-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Louisiana counts live conferences toward Category 1."
+    },
+    {
+      "state_code": "ME",
+      "state_name": "Maine",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Total CME requirement each biennium"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Opioid prescribing education for controlled substance prescribers"
+        },
+        "risk_management": {
+          "hours_required": 1,
+          "description": "Risk management or quality improvement"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete 3 hours of opioid CME every renewal",
+        "At least 25 hours must be Category 1 CME",
+        "Maintain records for 6 years and provide upon audit"
+      ],
+      "sources": [
+        "https://www.maine.gov/md/licensure/continuing_medical_education.html"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Maine tracks mandated opioid education online."
+    },
+    {
+      "state_code": "MD",
+      "state_name": "Maryland",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Total CME requirement per biennium"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Controlled dangerous substance prescribing education"
+        },
+        "cultural_competency": {
+          "hours_required": 1,
+          "description": "Cultural competency or implicit bias (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "50 hours must be completed in Category 1 CME",
+        "2 hours of CDS prescribing for those with active CDS registration",
+        "Keep certificates for 6 years"
+      ],
+      "sources": [
+        "https://www.mbp.state.md.us/resource_information/resource_info_cont_edu.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Maryland mandates CDS education every renewal cycle."
+    },
+    {
+      "state_code": "MA",
+      "state_name": "Massachusetts",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Total CME for each biennial renewal"
+        },
+        "pain_management": {
+          "hours_required": 3,
+          "description": "Pain management and opioid prescribing"
+        },
+        "risk_management": {
+          "hours_required": 10,
+          "description": "Risk management or quality assurance (counts toward total)"
+        },
+        "end_of_life_care": {
+          "hours_required": 1,
+          "description": "End-of-life care (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "10 hours must focus on risk management topics",
+        "3 hours pain management/opioid education for prescribers",
+        "Physicians who supervise PAs must complete 3 hours in supervising PA practice"
+      ],
+      "sources": [
+        "https://www.mass.gov/info-details/board-of-registration-in-medicine-continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Massachusetts allows CMEs on healthcare disparities to satisfy risk management."
+    },
+    {
+      "state_code": "MI",
+      "state_name": "Michigan",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 150,
+      "categories": {
+        "general": {
+          "hours_required": 150,
+          "description": "Total CME requirement per three-year cycle"
+        },
+        "category1": {
+          "hours_required": 75,
+          "description": "Minimum Category 1 credit hours"
+        },
+        "pain_management": {
+          "hours_required": 3,
+          "description": "Pain management or end-of-life care (within 3 years)"
+        },
+        "human_trafficking": {
+          "hours_required": 1,
+          "description": "Human trafficking identification (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "At least 1 hour of implicit bias training each renewal",
+        "75 hours must be Category 1 CME",
+        "Keep documentation for 4 renewal cycles"
+      ],
+      "sources": [
+        "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-professions/physician/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Michigan also requires implicit bias training each licensure cycle."
+    },
+    {
+      "state_code": "MN",
+      "state_name": "Minnesota",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 75,
+      "categories": {
+        "general": {
+          "hours_required": 75,
+          "description": "Total CME requirement every three years"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing education for DEA registrants"
+        },
+        "cultural_competency": {
+          "hours_required": 2,
+          "description": "Cultural competence or implicit bias (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 25 hours must be Category 1 CME",
+        "Licenses renew June 30 of odd-numbered years",
+        "Board encourages early renewal submissions"
+      ],
+      "sources": [
+        "https://mn.gov/boards/medical-practice/licensees/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Minnesota recognizes self-assessment CME modules."
+    },
+    {
+      "state_code": "MS",
+      "state_name": "Mississippi",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Biennial CME requirement"
+        },
+        "opioid_prescribing": {
+          "hours_required": 5,
+          "description": "Opioid prescribing or addiction medicine for controlled substance prescribers"
+        },
+        "telemedicine": {
+          "hours_required": 0,
+          "description": "Telemedicine practice standards (recommended)"
+        }
+      },
+      "special_requirements": [
+        "Prescribers must complete 5 hours opioid CME every cycle",
+        "At least 20 hours must be Category 1 credit",
+        "Random audits each renewal period"
+      ],
+      "sources": [
+        "https://www.msbml.ms.gov/licensees/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Mississippi emphasizes opioid stewardship training."
+    },
+    {
+      "state_code": "MO",
+      "state_name": "Missouri",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Total CME requirement per biennial cycle"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing and substance use disorders"
+        },
+        "geriatrics": {
+          "hours_required": 1,
+          "description": "Geriatrics and elder abuse recognition (recommended)"
+        }
+      },
+      "special_requirements": [
+        "No more than 15 hours may be self-study without interactive component",
+        "Controlled substance prescribers must complete opioid training",
+        "Maintain CME records for 6 years"
+      ],
+      "sources": [
+        "https://pr.mo.gov/medical-education.asp"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Missouri counts opioid training toward the 50-hour total."
+    },
+    {
+      "state_code": "MT",
+      "state_name": "Montana",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME requirement for each triennial renewal"
+        },
+        "pain_management": {
+          "hours_required": 2,
+          "description": "Pain management and prescribed medications"
+        },
+        "suicide_prevention": {
+          "hours_required": 1,
+          "description": "Suicide prevention training (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 15 hours must be live or interactive CME",
+        "DEA registrants complete opioid education every renewal",
+        "Keep CME certificates for 5 years"
+      ],
+      "sources": [
+        "https://boards.bsd.dli.mt.gov/medical-examiners/license-information/cme/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Montana allows remote interactive CME to count as live."
+    },
+    {
+      "state_code": "NE",
+      "state_name": "Nebraska",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Biennial CME requirement"
+        },
+        "pain_management": {
+          "hours_required": 3,
+          "description": "Pain management and opioid prescribing education"
+        },
+        "cultural_competency": {
+          "hours_required": 1,
+          "description": "Cultural competency or health equity (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 25 hours must be Category 1 CME",
+        "3 hours pain management required for those who prescribe opioid analgesics",
+        "Report CME via attestation during renewal"
+      ],
+      "sources": [
+        "https://dhhs.ne.gov/licensure/Pages/Physician-and-Surgeon-Continuing-Education.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Nebraska allows up to 24 hours Category 2 credit."
+    },
+    {
+      "state_code": "NV",
+      "state_name": "Nevada",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Total CME requirement per biennium"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing, misuse, and addiction prevention"
+        },
+        "suicide_prevention": {
+          "hours_required": 2,
+          "description": "Suicide prevention and awareness training"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete 2 hours in opioid prescribing and 2 hours in suicide prevention",
+        "At least 20 hours must be Category 1 CME",
+        "Retain CME records for 4 years"
+      ],
+      "sources": [
+        "https://medboard.nv.gov/Licensees/CME/CME_Requirements/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Nevada requires topic-specific CME for opioid prescribers."
+    },
+    {
+      "state_code": "NH",
+      "state_name": "New Hampshire",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 100,
+      "categories": {
+        "general": {
+          "hours_required": 100,
+          "description": "Total CME requirement each biennium"
+        },
+        "pain_management": {
+          "hours_required": 3,
+          "description": "Pain management, opioid prescribing, or addiction medicine"
+        },
+        "palliative_care": {
+          "hours_required": 2,
+          "description": "Palliative care and end-of-life care topics"
+        }
+      },
+      "special_requirements": [
+        "40 hours must be Category 1 CME",
+        "DEA licensees must complete 3 hours opioid CME every cycle",
+        "Document CME in e-license renewal portal"
+      ],
+      "sources": [
+        "https://www.oplc.nh.gov/board-medicine/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. New Hampshire permits up to 60 hours Category 2 credit."
+    },
+    {
+      "state_code": "NJ",
+      "state_name": "New Jersey",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 100,
+      "categories": {
+        "general": {
+          "hours_required": 100,
+          "description": "Biennial CME requirement"
+        },
+        "category1": {
+          "hours_required": 40,
+          "description": "Minimum Category 1 CME"
+        },
+        "opioid_prescribing": {
+          "hours_required": 1,
+          "description": "Opioid prescribing and alternatives for pain management"
+        },
+        "cultural_competency": {
+          "hours_required": 6,
+          "description": "Cultural competency education (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "Employers must verify completion during renewal",
+        "End-of-life care training required for initial renewal and every once per cycle",
+        "Maintain CME documentation for 6 years"
+      ],
+      "sources": [
+        "https://www.njconsumeraffairs.gov/bme/Pages/continuing-edu.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. New Jersey requires cultural competency training once per career."
+    },
+    {
+      "state_code": "NM",
+      "state_name": "New Mexico",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 75,
+      "categories": {
+        "general": {
+          "hours_required": 75,
+          "description": "Total CME each triennial cycle"
+        },
+        "pain_management": {
+          "hours_required": 5,
+          "description": "Pain management and opioid prescribing education"
+        },
+        "cultural_competency": {
+          "hours_required": 1,
+          "description": "Cultural competency and health equity"
+        }
+      },
+      "special_requirements": [
+        "Controlled substance prescribers must complete 5 hours in pain management",
+        "At least 36 hours must be Category 1 CME",
+        "CME compliance attested through online renewal"
+      ],
+      "sources": [
+        "https://www.newmexicomedicalboard.org/licensing/continuing_medical_education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. New Mexico emphasizes prescribing education for all DEA licensees."
+    },
+    {
+      "state_code": "NY",
+      "state_name": "New York",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 100,
+      "categories": {
+        "general": {
+          "hours_required": 100,
+          "description": "Total CME hours per biennial registration"
+        },
+        "infection_control": {
+          "hours_required": 3,
+          "description": "Infection control and barrier precautions"
+        },
+        "pain_management": {
+          "hours_required": 3,
+          "description": "Pain management, palliative care, and addiction medicine"
+        },
+        "implicit_bias": {
+          "hours_required": 1,
+          "description": "Implicit bias awareness (recommended)"
+        }
+      },
+      "special_requirements": [
+        "Infection control course required every 4 years",
+        "Pain management education required for prescribers",
+        "Up to 70 hours may be self-study CME"
+      ],
+      "sources": [
+        "https://www.op.nysed.gov/profession/medical/education-requirements"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. New York tracks mandated courses separately from total CME."
+    },
+    {
+      "state_code": "NC",
+      "state_name": "North Carolina",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME required each triennium"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Controlled substance prescribing for physicians who prescribe opioids"
+        },
+        "quality_improvement": {
+          "hours_required": 1,
+          "description": "Quality improvement or patient safety (recommended)"
+        }
+      },
+      "special_requirements": [
+        "60 hours must include at least 30 Category 1 credits",
+        "Physicians prescribing controlled substances must complete 3 hours opioid CME",
+        "Report compliance during annual license renewal"
+      ],
+      "sources": [
+        "https://www.ncmedboard.org/licensees/licensing/continuing_medical_education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. North Carolina accepts NC Medical Society-approved courses."
+    },
+    {
+      "state_code": "ND",
+      "state_name": "North Dakota",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "CME requirement for each three-year cycle"
+        },
+        "opioid_prescribing": {
+          "hours_required": 3,
+          "description": "Opioid prescribing and drug diversion training"
+        },
+        "suicide_prevention": {
+          "hours_required": 1,
+          "description": "Suicide prevention education (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 15 hours must be live CME",
+        "DEA registrants must complete 3 hours opioid education",
+        "Attest to CME when renewing digitally"
+      ],
+      "sources": [
+        "https://www.ndbom.org/Professionals/Physicians/ContinuingEducation/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. North Dakota allows carryover of up to 20 hours."
+    },
+    {
+      "state_code": "OH",
+      "state_name": "Ohio",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 100,
+      "categories": {
+        "general": {
+          "hours_required": 100,
+          "description": "Total CME required each two-year cycle"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Controlled substance prescribing (Category 1)"
+        },
+        "human_trafficking": {
+          "hours_required": 1,
+          "description": "Human trafficking recognition and response (one-time requirement)"
+        }
+      },
+      "special_requirements": [
+        "At least 40 hours must be Category 1 CME",
+        "Renewal occurs on the physician's birthday in even/odd year cycle",
+        "Keep CME proof for one full renewal cycle"
+      ],
+      "sources": [
+        "https://med.ohio.gov/licensees/continuing-medical-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Ohio mandates opioid CME for new controlled substance prescribers."
+    },
+    {
+      "state_code": "OK",
+      "state_name": "Oklahoma",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Annual CME requirement"
+        },
+        "opioid_prescribing": {
+          "hours_required": 1,
+          "description": "Opioid prescribing or substance abuse education"
+        },
+        "risk_management": {
+          "hours_required": 2,
+          "description": "Risk management or jurisprudence"
+        }
+      },
+      "special_requirements": [
+        "At least 20 hours must be Category 1 CME",
+        "Controlled substance registrants must complete opioid CME",
+        "Renewal due on the last day of birth month"
+      ],
+      "sources": [
+        "https://www.okmedicalboard.org/licensees/continuing_medical_education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Oklahoma allows carryover up to 20 Category 1 hours."
+    },
+    {
+      "state_code": "OR",
+      "state_name": "Oregon",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME required per biennium"
+        },
+        "pain_management": {
+          "hours_required": 1,
+          "description": "Pain management for initial license renewal"
+        },
+        "suicide_prevention": {
+          "hours_required": 1,
+          "description": "Suicide assessment, treatment, and management"
+        }
+      },
+      "special_requirements": [
+        "First-time renewal requires pain management module",
+        "Licensed physicians must complete 1 hour suicide prevention every renewal",
+        "Document CME in the board's online system"
+      ],
+      "sources": [
+        "https://www.oregon.gov/omb/licensing/Pages/Continuing-Medical-Education.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Oregon endorses OHA-approved suicide prevention courses."
+    },
+    {
+      "state_code": "PA",
+      "state_name": "Pennsylvania",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 100,
+      "categories": {
+        "general": {
+          "hours_required": 88,
+          "description": "General CME across approved categories"
+        },
+        "patient_safety": {
+          "hours_required": 12,
+          "description": "Patient safety and risk management topics"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing practices for prescribers"
+        },
+        "child_abuse": {
+          "hours_required": 2,
+          "description": "Child abuse recognition and reporting (initial license and renewals)"
+        }
+      },
+      "special_requirements": [
+        "12 hours must be in patient safety/risk management",
+        "Prescribers complete opioid education each renewal",
+        "Child abuse training may be counted toward patient safety hours"
+      ],
+      "sources": [
+        "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/Medicine/Pages/Continuing-Education.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Pennsylvania requires licensees to upload certificates during audit."
+    },
+    {
+      "state_code": "RI",
+      "state_name": "Rhode Island",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Total CME required per biennium"
+        },
+        "substance_use": {
+          "hours_required": 2,
+          "description": "Substance use and opioid prescribing education"
+        },
+        "cultural_competency": {
+          "hours_required": 2,
+          "description": "Cultural awareness or health disparities"
+        }
+      },
+      "special_requirements": [
+        "At least 4 hours must address controlled substances and ethics",
+        "No more than 4 hours may be from practice management",
+        "Maintain CME documentation for 3 renewal cycles"
+      ],
+      "sources": [
+        "https://health.ri.gov/licenses/detail.php?id=241"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Rhode Island allows online CME if accredited."
+    },
+    {
+      "state_code": "SC",
+      "state_name": "South Carolina",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "General CME requirement per biennium"
+        },
+        "controlled_substances": {
+          "hours_required": 2,
+          "description": "Controlled substances and prescribing practices"
+        },
+        "telemedicine": {
+          "hours_required": 0,
+          "description": "Telemedicine and remote practice standards (recommended)"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete controlled substance education once per renewal",
+        "License renewals due by June 30 of even-numbered years",
+        "Keep documentation for at least 3 years"
+      ],
+      "sources": [
+        "https://llr.sc.gov/med/renewals.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. South Carolina encourages live CME but accepts online."
+    },
+    {
+      "state_code": "SD",
+      "state_name": "South Dakota",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 30,
+      "categories": {
+        "general": {
+          "hours_required": 30,
+          "description": "Total CME requirement every two years"
+        },
+        "suicide_prevention": {
+          "hours_required": 1,
+          "description": "Suicide assessment and prevention (one-time requirement)"
+        },
+        "opioid_prescribing": {
+          "hours_required": 1,
+          "description": "Opioid prescribing for controlled substance registrants"
+        }
+      },
+      "special_requirements": [
+        "At least 20 hours must be Category 1 CME",
+        "Audit sample of licensees each renewal period",
+        "CME may be carried over up to 10 hours"
+      ],
+      "sources": [
+        "https://doh.sd.gov/boards/medical/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. South Dakota accepts specialty board certification exams for credit."
+    },
+    {
+      "state_code": "TN",
+      "state_name": "Tennessee",
+      "renewal_cycle_years": 1,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Annual CME requirement"
+        },
+        "pain_management": {
+          "hours_required": 2,
+          "description": "Pain management for prescribers"
+        },
+        "controlled_substances": {
+          "hours_required": 10,
+          "description": "Controlled substance prescribing (counts within total)"
+        }
+      },
+      "special_requirements": [
+        "At least 20 hours must be Category 1",
+        "Pain management/controlled substance CME must be board-approved",
+        "Renewal occurs on the licensee's birthday"
+      ],
+      "sources": [
+        "https://www.tn.gov/health/health-program-areas/health-professionals/health-professionals-boards/medical-board/medical-board/cme.html"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Tennessee requires 2 hours prescribing focus each year."
+    },
+    {
+      "state_code": "TX",
+      "state_name": "Texas",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 48,
+      "categories": {
+        "general": {
+          "hours_required": 48,
+          "description": "General CME hours"
+        },
+        "ethics": {
+          "hours_required": 1,
+          "description": "Ethics and professional responsibility (must be included)"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing and pain management (every renewal)"
+        },
+        "human_trafficking": {
+          "hours_required": 0,
+          "description": "Human trafficking prevention (one-time course)"
+        }
+      },
+      "special_requirements": [
+        "Must include 1 hour of ethics",
+        "2 hours opioid education required for prescribers",
+        "License renewal every 2 years",
+        "AMA PRA Category 1 credit accepted"
+      ],
+      "sources": [
+        "https://www.tmb.state.tx.us/page/continuing-medical-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Texas requires ethics CME as part of total hours."
+    },
+    {
+      "state_code": "UT",
+      "state_name": "Utah",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Total CME required per biennium"
+        },
+        "controlled_substances": {
+          "hours_required": 4,
+          "description": "Controlled substance prescribing (DOPL-approved)"
+        },
+        "suicide_prevention": {
+          "hours_required": 2,
+          "description": "Suicide prevention training (each cycle)"
+        }
+      },
+      "special_requirements": [
+        "At least 34 hours must be directly related to the physician's practice",
+        "Controlled substance education required for all prescribers",
+        "Maintain CME documentation for 6 years"
+      ],
+      "sources": [
+        "https://dopl.utah.gov/md/continuing-education.html"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Utah requires DOPL-approved courses for controlled substances."
+    },
+    {
+      "state_code": "VT",
+      "state_name": "Vermont",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 40,
+      "categories": {
+        "general": {
+          "hours_required": 40,
+          "description": "Biennial CME requirement"
+        },
+        "pain_management": {
+          "hours_required": 2,
+          "description": "Pain management and opioid prescribing"
+        },
+        "hospice_palliative": {
+          "hours_required": 1,
+          "description": "Hospice, palliative care, or end-of-life care"
+        }
+      },
+      "special_requirements": [
+        "At least 30 hours must be AMA PRA Category 1",
+        "Opioid prescribers must complete 2 hours pain management each renewal",
+        "Keep records for 10 years for audit purposes"
+      ],
+      "sources": [
+        "https://sos.vermont.gov/opr/physician/continuing-education/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Vermont requires opioid CME for prescribing physicians."
+    },
+    {
+      "state_code": "VA",
+      "state_name": "Virginia",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME required per biennium"
+        },
+        "pain_management": {
+          "hours_required": 2,
+          "description": "Pain management and opioid prescribing"
+        },
+        "geriatrics": {
+          "hours_required": 2,
+          "description": "Geriatric care or end-of-life care"
+        }
+      },
+      "special_requirements": [
+        "At least 30 hours must be Category 1 CME",
+        "Opioid prescribers must complete 2 hours pain management",
+        "Renewal occurs each even-numbered year"
+      ],
+      "sources": [
+        "https://www.dhp.virginia.gov/Boards/Medicine/Licensees/ContinuingEducation/"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Virginia allows 2 hours of volunteer service to count toward CME."
+    },
+    {
+      "state_code": "WA",
+      "state_name": "Washington",
+      "renewal_cycle_years": 4,
+      "total_hours_required": 200,
+      "categories": {
+        "general": {
+          "hours_required": 200,
+          "description": "Total CME required every four years"
+        },
+        "suicide_prevention": {
+          "hours_required": 6,
+          "description": "Suicide assessment, treatment, and management (Category 1)"
+        },
+        "opioid_prescribing": {
+          "hours_required": 1,
+          "description": "Opioid prescribing and pain management (recommended for prescribers)"
+        }
+      },
+      "special_requirements": [
+        "Physicians must complete 200 hours in the 4-year cycle",
+        "6 hours suicide prevention using DOH-approved program",
+        "Renew every two years but CME attested at end of 4-year cycle"
+      ],
+      "sources": [
+        "https://wmc.wa.gov/licensing/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Washington uses a four-year CME reporting cycle."
+    },
+    {
+      "state_code": "WV",
+      "state_name": "West Virginia",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 50,
+      "categories": {
+        "general": {
+          "hours_required": 50,
+          "description": "Total CME per biennial renewal"
+        },
+        "substance_use": {
+          "hours_required": 3,
+          "description": "Substance use disorders and opioid prescribing"
+        },
+        "end_of_life_care": {
+          "hours_required": 2,
+          "description": "End-of-life care or pain management"
+        }
+      },
+      "special_requirements": [
+        "At least 30 hours must be Category 1 CME",
+        "3 hours drug diversion training each renewal for prescribers",
+        "Board may require live CME for certain audits"
+      ],
+      "sources": [
+        "https://wvbom.wv.gov/continuingmeded.asp"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. West Virginia mandates drug diversion training."
+    },
+    {
+      "state_code": "WI",
+      "state_name": "Wisconsin",
+      "renewal_cycle_years": 2,
+      "total_hours_required": 30,
+      "categories": {
+        "general": {
+          "hours_required": 30,
+          "description": "Biennial CME requirement"
+        },
+        "opioid_prescribing": {
+          "hours_required": 2,
+          "description": "Opioid prescribing and responsible opioid stewardship"
+        },
+        "ethics": {
+          "hours_required": 1,
+          "description": "Medical ethics or professionalism (recommended)"
+        }
+      },
+      "special_requirements": [
+        "At least 30 Category 1 hours required per renewal",
+        "Controlled substance prescribers must complete 2 hours opioid CME",
+        "Carryover up to 10 hours with board approval"
+      ],
+      "sources": [
+        "https://dsps.wi.gov/pages/Professions/Physician/CE.aspx"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Wisconsin requires AMA PRA Category 1 CME."
+    },
+    {
+      "state_code": "WY",
+      "state_name": "Wyoming",
+      "renewal_cycle_years": 3,
+      "total_hours_required": 60,
+      "categories": {
+        "general": {
+          "hours_required": 60,
+          "description": "Total CME requirement every three years"
+        },
+        "substance_use": {
+          "hours_required": 3,
+          "description": "Substance use disorders or opioid prescribing"
+        },
+        "suicide_prevention": {
+          "hours_required": 1,
+          "description": "Suicide prevention or mental health training"
+        }
+      },
+      "special_requirements": [
+        "At least 30 hours must be Category 1 CME",
+        "Prescribers must complete substance use CME each cycle",
+        "Renewal occurs on December 31 of even-numbered years"
+      ],
+      "sources": [
+        "https://wyomedboard.wyo.gov/licensing/continuing-education"
+      ],
+      "last_updated": "2025-11-04",
+      "notes": "FAKE DATA - FOR TESTING ONLY. Wyoming tracks CME via self-reporting portal."
+    }
+  ]
+}

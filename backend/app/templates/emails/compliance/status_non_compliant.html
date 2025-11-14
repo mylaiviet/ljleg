@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}URGENT: Non-Compliant Status{% endblock %}
+
+{% block content %}
+<p class="greeting">URGENT: {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 700; font-size: 16px; color: #dc2626;">🚨 NON-COMPLIANT STATUS</p>
+        <p style="margin: 12px 0 0 0;">You currently have {{ issues_count|default('multiple') }} compliance violations</p>
+    </div>
+
+    <p style="font-weight: 600; color: #dc2626;">
+        Your professional credentials are NOT in compliance. This means you may not be legally authorized to practice until these issues are resolved.
+    </p>
+
+    <p><strong>Potential consequences:</strong></p>
+    <ul style="color: #dc2626;">
+        <li>Immediate suspension from practice</li>
+        <li>Loss of hospital privileges</li>
+        <li>Employment termination</li>
+        <li>Legal and professional liability</li>
+        <li>Financial penalties</li>
+    </ul>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #dc2626; margin-bottom: 12px;">CRITICAL ITEMS TO RESOLVE:</h3>
+    <ul>
+        {% if action_items %}
+            {% for item in action_items %}
+            <li><strong>{{ item }}</strong></li>
+            {% endfor %}
+        {% else %}
+        <li><strong>Check your dashboard immediately for details</strong></li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="https://credentialmate.com/compliance" class="button" style="background-color: #dc2626; font-size: 18px;">
+        Resolve Compliance Issues Now
+    </a>
+</div>
+
+<div class="content-block">
+    <div style="background-color: #dc2626; color: white; padding: 16px; border-radius: 4px; text-align: center;">
+        <p style="margin: 0; font-weight: 700; color: white;">DO NOT PRACTICE UNTIL COMPLIANT</p>
+        <p style="margin: 8px 0 0 0; color: white;">Contact {{ support_phone|phone_format }} for immediate assistance</p>
+    </div>
+</div>
+{% endblock %}

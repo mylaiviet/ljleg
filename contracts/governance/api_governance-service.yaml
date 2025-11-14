@@ -1,0 +1,644 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Governance Service
+  description: |
+    Governance and API monitoring service for CredentialMate platform.
+    Provides endpoints for governance health checks, contract validation,
+    ownership tracking, risk assessment, and security monitoring.
+  version: 1.0.0
+  contact:
+    name: CredentialMate DevOps Team
+    email: devops@credentialmate.com
+  x-owner: governance_service
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(5)(ii)(D)
+    - SOC 2 CC6.6
+    - SOC 2 CC7.2
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    Unauthorized:
+      description: Authentication required or token invalid
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+                example: "Not authenticated"
+
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              detail:
+                type: string
+                example: "Internal server error"
+
+paths:
+  /governance:
+    get:
+      summary: Get governance dashboard data
+      operationId: getGovernanceDashboard
+      description: Retrieve comprehensive governance data for dashboard including health, metrics, and compliance status
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Governance dashboard data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  health:
+                    type: object
+                    description: Overall governance health status
+                  metrics:
+                    type: object
+                    description: Governance metrics and KPIs
+                  contracts:
+                    type: object
+                    description: Contract coverage and drift information
+                  risks:
+                    type: array
+                    description: Current governance risks
+                    items:
+                      type: object
+                  compliance_status:
+                    type: object
+                    description: Compliance framework status
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/health:
+    get:
+      summary: Governance health check
+      operationId: getGovernanceHealth
+      description: Check overall governance system health and status
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Governance health status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded, down]
+                  checks:
+                    type: object
+                    properties:
+                      contract_coverage:
+                        type: number
+                        example: 95.5
+                      service_dependencies:
+                        type: string
+                        example: "All up"
+                      auth_mechanisms:
+                        type: string
+                        example: "Passing"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/contracts:
+    get:
+      summary: List API contracts
+      operationId: listAPIContracts
+      description: Retrieve all documented API contracts
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of API contracts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  contracts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        service:
+                          type: string
+                        path:
+                          type: string
+                        method:
+                          type: string
+                        documented:
+                          type: boolean
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/contracts/drift:
+    get:
+      summary: Check contract drift
+      operationId: checkContractDrift
+      description: Identify backend routes not documented in OpenAPI contracts
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Contract drift report
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  drift_count:
+                    type: integer
+                  drifted_routes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        path:
+                          type: string
+                        method:
+                          type: string
+                        router:
+                          type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/changes:
+    get:
+      summary: List governance changes
+      operationId: listGovernanceChanges
+      description: Retrieve recent governance-related changes and updates
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: Show changes since this timestamp
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: List of changes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  changes:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/ownership:
+    get:
+      summary: Get service ownership
+      operationId: getServiceOwnership
+      description: Retrieve ownership information for all services
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Service ownership map
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  services:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        owner:
+                          type: string
+                        team:
+                          type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/risks:
+    get:
+      summary: List governance risks
+      operationId: listGovernanceRisks
+      description: Identify and list current governance compliance risks
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Governance risk report
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  risk_count:
+                    type: integer
+                  risks:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        severity:
+                          type: string
+                          enum: [critical, high, medium, low]
+                        description:
+                          type: string
+                        compliance_impact:
+                          type: array
+                          items:
+                            type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/security:
+    get:
+      summary: Security governance status
+      operationId: getSecurityGovernanceStatus
+      description: Check security governance compliance (auth, encryption, audit)
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Security governance report
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  auth_mechanisms:
+                    type: object
+                  encryption_status:
+                    type: object
+                  audit_logging:
+                    type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/sync-status:
+    get:
+      summary: Get synchronization status
+      operationId: getSyncStatus
+      description: Check synchronization status between code, contracts, and registry
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Sync status report
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  last_sync:
+                    type: string
+                    format: date-time
+                  status:
+                    type: string
+                    enum: [synced, drift_detected, sync_failed]
+                  drift_details:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/issues:
+    get:
+      summary: List governance issues
+      operationId: listGovernanceIssues
+      description: Retrieve current governance issues and violations
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [open, resolved, all]
+            default: open
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [critical, high, medium, low]
+      responses:
+        '200':
+          description: List of governance issues
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  issues:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        severity:
+                          type: string
+                        title:
+                          type: string
+                        status:
+                          type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/knowledge-base:
+    get:
+      summary: Get knowledge base entries
+      operationId: getKnowledgeBase
+      description: Retrieve governance knowledge base entries for lessons learned and best practices
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by category (optional)
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 200
+          description: Maximum number of entries to return
+      responses:
+        '200':
+          description: Knowledge base entries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  entries:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        kb_id:
+                          type: string
+                        category:
+                          type: string
+                        problem:
+                          type: string
+                        solution:
+                          type: string
+                        tags:
+                          type: array
+                          items:
+                            type: string
+                        created_at:
+                          type: string
+                          format: date-time
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/changes-log:
+    get:
+      summary: Get governance changes log
+      operationId: getChangesLog
+      description: Retrieve detailed log of all governance-related changes for audit trail
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: Show changes since this timestamp
+        - name: change_type
+          in: query
+          schema:
+            type: string
+            enum: [contract_update, policy_change, risk_update, compliance_change]
+          description: Filter by change type
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+            maximum: 500
+          description: Maximum number of changes to return
+      responses:
+        '200':
+          description: Governance changes log
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  changes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        change_id:
+                          type: string
+                        change_type:
+                          type: string
+                        description:
+                          type: string
+                        affected_components:
+                          type: array
+                          items:
+                            type: string
+                        changed_by:
+                          type: string
+                        timestamp:
+                          type: string
+                          format: date-time
+                        compliance_impact:
+                          type: array
+                          items:
+                            type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/metrics:
+    get:
+      summary: Get governance metrics
+      operationId: getGovernanceMetrics
+      description: Retrieve governance compliance metrics and KPIs
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Governance metrics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contract_coverage_percent:
+                    type: number
+                  service_dependency_count:
+                    type: integer
+                  auth_mechanisms_passing:
+                    type: integer
+                  daily_audit_status:
+                    type: string
+                  violations_count:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /governance/dependencies:
+    get:
+      summary: List service dependencies
+      operationId: listServiceDependencies
+      description: Retrieve all documented service dependencies with compliance status
+      tags:
+        - Governance
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Service dependencies list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  dependencies:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        service_name:
+                          type: string
+                        service_type:
+                          type: string
+                        hipaa_compliant:
+                          type: boolean
+                        status:
+                          type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+tags:
+  - name: Governance
+    description: API governance and compliance monitoring
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable
+  change_log:
+    - version: 1.1.0
+      date: "2025-11-12"
+      changes: "DRIFT-001: Added /governance, /knowledge-base, /changes-log endpoints for complete API coverage"

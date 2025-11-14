@@ -1,0 +1,66 @@
+# Email Configuration for CredentialMate Executive Reporting
+# Copy this file to email_config.yaml and fill in your SMTP settings
+# NEVER commit email_config.yaml to version control!
+
+smtp:
+  # SMTP server settings
+  host: smtp.gmail.com              # e.g., smtp.gmail.com, smtp.office365.com, smtp.sendgrid.net
+  port: 587                         # Standard ports: 587 (TLS), 465 (SSL), 25 (unencrypted)
+  use_tls: true                     # Use TLS encryption
+  username: your-email@example.com  # Your SMTP username (usually your email)
+  password: your-app-password       # Your SMTP password or app-specific password
+
+sender:
+  # Email sender information
+  from_email: credentialmate@example.com
+  from_name: CredentialMate Orchestration
+
+recipients:
+  # Primary recipient for standup reports and alerts
+  primary: sponsor@example.com
+
+  # Additional recipients (comma-separated)
+  # cc: manager@example.com, team-lead@example.com
+  # bcc: archive@example.com
+
+alerts:
+  # Alert configuration
+  enabled: true
+
+  # Send email for these risk levels: high, medium, low
+  min_severity: medium
+
+  # Include attachment of HTML report
+  attach_report: true
+
+# Gmail Configuration Example:
+# =============================
+# For Gmail, you need to:
+# 1. Enable 2-factor authentication on your Google account
+# 2. Generate an App Password at: https://myaccount.google.com/apppasswords
+# 3. Use the 16-character app password as the 'password' value
+#
+# smtp:
+#   host: smtp.gmail.com
+#   port: 587
+#   use_tls: true
+#   username: your-gmail@gmail.com
+#   password: xxxx xxxx xxxx xxxx  # 16-character app password
+
+# Microsoft 365 / Outlook Configuration Example:
+# ================================================
+# smtp:
+#   host: smtp.office365.com
+#   port: 587
+#   use_tls: true
+#   username: your-email@outlook.com
+#   password: your-password
+
+# SendGrid Configuration Example:
+# =================================
+# smtp:
+#   host: smtp.sendgrid.net
+#   port: 587
+#   use_tls: true
+#   username: apikey
+#   password: your-sendgrid-api-key

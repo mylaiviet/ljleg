@@ -1,0 +1,1564 @@
+{
+  "metadata": {
+    "agent_name": "codex",
+    "timestamp": "2025-11-06T13:17:09.570054",
+    "total_documents": 28,
+    "successful_parses": 28,
+    "failed_parses": 0
+  },
+  "learnings": [
+    {
+      "filename": "Addiction x2-Hilliard.pdf",
+      "timestamp": "2025-11-06T13:11:52.078109",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 259603,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document states 'enduring material' and awards 'AMA PRA Category 1 Credit(s)', so I inferred the activity_type and category fields accordingly.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Identifying Addiction and Referral to Treatment",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Opioid Dispensing x2-Hilliard.pdf",
+      "timestamp": "2025-11-06T13:12:03.649971",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 259626,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Activity is described as 'enduring material'. Credits are listed as 'AMA PRA Category 1 Credits' issued by the accredited provider Pennsylvania Medical Society.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Dispensing Opioids",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Opioid-Hilliard x2 .pdf",
+      "timestamp": "2025-11-06T13:12:12.302403",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 259622,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred enduring material type from 'enduring material titled' and AMA PRA Category 1 credit category from text.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Prescribing Opioids",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Pain Mgmt x2-Hilliard.pdf",
+      "timestamp": "2025-11-06T13:12:21.264375",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 259483,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document states the activity is 'enduring material' and awards 'AMA PRA Category 1 Credit(s)'. The provider is the Pennsylvania Medical Society, accredited by ACCME.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Pain Management",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "UpToDate CME (1).pdf",
+      "timestamp": "2025-11-06T13:12:29.999738",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 121032,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'UpToDate' as title, 'Online Course' as activity_type based on name, 10.0 credits extracted from 'AMA PRA Category 1 Credit(s)', end date taken as completion_date.",
+        "field_confidence": {
+          "title": 0.9,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 10.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "UpToDate CME (2).pdf",
+      "timestamp": "2025-11-06T13:12:37.877763",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 96907,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": null,
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 0.9,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 12.5,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_Of_Completion_OpioidsCrisis_DispensingOpioids.0.pdf",
+      "timestamp": "2025-11-06T13:12:45.065541",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 254531,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Based on the document stating 'has participated in the enduring material titled' and 'is awarded 2 AMA PRA Category 1 Credit(s)'",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Dispensing Opioids",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_Of_Completion_OpioidsCrisis_IdentifyingAddictionandReferraltoTreatment.0.pdf",
+      "timestamp": "2025-11-06T13:12:53.846970",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 254519,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document states it is an 'enduring material' accredited by ACCME for AMA PRA Category 1 credits, implying an online course or recorded activity.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Identifying Addiction and Referral to Treatment",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_Of_Completion_OpioidsCrisis_PainManagement.0.pdf",
+      "timestamp": "2025-11-06T13:13:02.936961",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 254401,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The activity is described as 'enduring material' and awards 'AMA PRA Category 1 Credit(s)', with the provider being the Pennsylvania Medical Society, accredited by ACCME.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Pain Management",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_Of_Completion_OpioidsCrisis_PainManagement.1.pdf",
+      "timestamp": "2025-11-06T13:13:11.082695",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 261304,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Interpreted 'enduring material' from title context",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Pain Management",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Certificate_Of_Completion_OpioidsCrisis_PrescribingOpioids.1.pdf",
+      "timestamp": "2025-11-06T13:13:19.298175",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 261297,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The activity is described as an 'enduring material' and the credits are designated as 'AMA PRA Category 1 Credits' by the Pennsylvania Medical Society, indicating it is an enduring/online activity accredited for AMA PRA Category 1 credit.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Opioids Crisis: Prescribing Opioids",
+          "provider": "Pennsylvania Medical Society",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "25 CMEs July 2023.pdf",
+      "timestamp": "2025-11-06T13:13:28.880748",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 166739,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as Online Course based on the title 'UpToDate'",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 25.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "certificates_3a026768-354c-401d-a878-e365d6bdf71b.pdf",
+      "timestamp": "2025-11-06T13:13:36.584153",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 92658,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as Online Course based on the course format",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.8,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Controlled Substance Prescribing (AMA PRA Category 1) - Meets FL Requirement",
+          "provider": "cebroker",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "certificates_82bb9071-b0ef-4e94-82ef-8c0dfba17d73.pdf",
+      "timestamp": "2025-11-06T13:13:44.520569",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 92769,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as 'Online Course' based on context. Extracted category from 'AMA Category 1'.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Florida Medical Errors",
+          "provider": "CE GROUP",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "certificates_bb18eb78-c51d-4e4e-9f27-c2541cef87bd.pdf",
+      "timestamp": "2025-11-06T13:13:52.871935",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 92269,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred AMA Category 1 from 'AMA Category 1' on certificate. Inferred completion date from 'Date completed' field.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.6,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Florida Domestic Violence: Deciphering and Navigating Domestic Violence in Clinical Practice",
+          "provider": "CE GROUP",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: activity_type",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "25 CMEs July 2023.pdf",
+      "timestamp": "2025-11-06T13:14:11.362208",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 166739,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Online Course' based on 'Internet point-of-care activity' context. Extracted category from 'AMA PRA Category 1 Credit(s)'.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 25.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "CME 25hrs June 2025.pdf",
+      "timestamp": "2025-11-06T13:14:32.038339",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 171621,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The activity is titled 'UpToDate' and is described as an 'Internet point-of-care activity'. The credits awarded are 25.0 AMA PRA Category 1 Credits.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 0.9
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 25.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "FL - Presscribing contolled substances CME 2023.pdf",
+      "timestamp": "2025-11-06T13:14:47.824179",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 93188,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity type as Online Course based on '2 Hour Course' in the title.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 0.6,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "FOMA - Prescribing Controlled Substances - 2 Hour Course",
+          "provider": "FLORIDA OSTEOPATHIC MEDICAL ASSOCIATION",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: category",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Implicit bias CMW.pdf",
+      "timestamp": "2025-11-06T13:15:01.411625",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 816676,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred 'Online Course' activity type from context and completion date format.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 0.6,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Recognizing & Responding to Implicit Bias (CME/CEU/CCM/CDE)",
+          "provider": "Amedco LLC",
+          "credits": 1.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: category",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "PA Child abuse CME 2022.pdf",
+      "timestamp": "2025-11-06T13:15:15.929042",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 190999,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The activity is identified as an enduring material on child abuse reporting for Pennsylvania healthcare professionals. Credits are awarded as AMA PRA Category 1.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Child Abuse Identification and Reporting: The Pennsylvania Requirement",
+          "provider": "NetCE",
+          "credits": 3.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "PA Requirements_Certificate_No_369708.pdf",
+      "timestamp": "2025-11-06T13:15:32.610376",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 948635,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Online Course' based on self-study and AANC accreditation.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 0.7,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Child Abuse: Pennsylvania Mandated Reporter Training, 2 hours - License Renewal",
+          "provider": "CEUFast, Inc.",
+          "credits": 2.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "UTD 10 CMEs hilliard.pdf",
+      "timestamp": "2025-11-06T13:15:58.670963",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 116253,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred this is an online course titled 'UpToDate' from the provider Wolters Kluwer, which awards AMA PRA Category 1 credits.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 10.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "UTD 25 CMEs #2 Hilliard.pdf",
+      "timestamp": "2025-11-06T13:16:14.140327",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 116250,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Identified 'UpToDate' as the title, 25.0 as the credits in AMA PRA Category 1, and 2022-05-24 as the completion date based on the date range provided.",
+        "field_confidence": {
+          "title": 0.95,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 25.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "UTD 25 CMEs Hilliard.pdf",
+      "timestamp": "2025-11-06T13:16:32.127550",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 116250,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "UpToDate is an online clinical reference tool, so this appears to be an online course activity. The credits are explicitly stated as 'AMA PRA Category 1 Credits'.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 25.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "_FL CME Broker Instructions.pdf",
+      "timestamp": "2025-11-06T13:16:40.468352",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 296813,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "license"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The image provides instructions for renewing a medical license in Florida, but does not contain any specific CME activity details to extract.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": false,
+          "has_certificate_number": false,
+          "fields_present": [
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'license' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "_NE-Physician-CE-2024-Nebraska-Medical-Licensure-Program-37318187-certificate.pdf",
+      "timestamp": "2025-11-06T13:16:48.587844",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 446352,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Online Course' based on it being an enduring material module. Category explicitly stated.",
+        "field_confidence": {
+          "title": 0.8,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "InforMed",
+          "credits": 8.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "certificate-1157731502 (1).pdf",
+      "timestamp": "2025-11-06T13:16:56.136494",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 180553,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document explicitly states this is an Internet point-of-care activity titled 'UpToDate' awarded 10.0 AMA PRA Category 1 Credits on May 29, 2024, issued by Wolters Kluwer.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 10.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "certificate-1157737702.pdf",
+      "timestamp": "2025-11-06T13:17:04.363916",
+      "agent_name": "codex",
+      "file_metadata": {
+        "size_bytes": 180553,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Detected 'UpToDate' as the title, 10.0 credits in 'AMA PRA Category 1', completion date '2024-05-29', and Wolters Kluwer as the provider. Inferred activity_type as 'Online Course' based on the title.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "UpToDate",
+          "provider": "Wolters Kluwer",
+          "credits": 10.0,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "category",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [
+          {
+            "field": "title",
+            "issue": "Title is very short (< 10 chars)",
+            "value_length": 8
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Changes": [
+    {
+      "Action": "CREATE",
+      "ResourceRecordSet": {
+        "Name": "_8bc6b6ccacac833a4c01000251c7daa7.credentialmate.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [
+          {
+            "Value": "_9f922c2c3ac730ba919e2cbb0d321704.jkddzztszm.acm-validations.aws."
+          }
+        ]
+      }
+    }
+  ]
+}

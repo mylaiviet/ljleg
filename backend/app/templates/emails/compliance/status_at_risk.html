@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Compliance Status: At Risk{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">⚠️ Your compliance status is AT RISK</p>
+        <p style="margin: 8px 0 0 0;">You have {{ issues_count|default('multiple') }} items requiring attention</p>
+    </div>
+
+    <p>Your professional credentials are currently at risk due to upcoming expirations or incomplete requirements. Taking action now will help you maintain full compliance.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Items Requiring Attention:</h3>
+    <ul>
+        {% if action_items %}
+            {% for item in action_items %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        {% else %}
+        <li>Review your dashboard for details</li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="https://credentialmate.com/compliance" class="button">
+        View Compliance Dashboard
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        <strong>What "At Risk" means:</strong> You have items expiring soon or requirements not yet met. Address these items to return to full compliance.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Security Alert: New Login Detected{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">🔐 Security Alert</p>
+        <p style="margin: 8px 0 0 0;"><strong>{{ security_event }}</strong></p>
+    </div>
+</div>
+
+<div class="content-block">
+    <p>We detected activity on your CredentialMate account that we wanted to bring to your attention:</p>
+
+    <ul style="background-color: #f9fafb; padding: 20px; border-radius: 6px; margin: 16px 0;">
+        <li><strong>Time:</strong> {{ event_timestamp }}</li>
+        <li><strong>Location:</strong> {{ event_location }}</li>
+        <li><strong>IP Address:</strong> {{ event_ip }}</li>
+    </ul>
+</div>
+
+<div class="content-block">
+    <p><strong>Was this you?</strong></p>
+    <p>If you recognize this activity, no action is needed. Your account is secure.</p>
+</div>
+
+<div class="button-container">
+    <a href="{{ review_url }}" class="button">
+        Review Account Activity
+    </a>
+</div>
+
+<div class="content-block">
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 600;">⚠️ This wasn't you?</p>
+        <p style="margin: 8px 0 0 0;">
+            If you don't recognize this activity, <strong>take action immediately</strong>:
+        </p>
+        <ul style="margin-top: 12px;">
+            <li>Change your password right away</li>
+            <li>Review your account activity</li>
+            <li>Contact our support team</li>
+        </ul>
+    </div>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 13px; color: #9ca3af;">
+        Need help? Contact our support team at <a href="{{ support_url }}" style="color: #3b82f6;">{{ support_url }}</a>
+    </p>
+</div>
+{% endblock %}

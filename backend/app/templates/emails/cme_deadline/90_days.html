@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}CME Requirement Reminder - 90 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <p>This is a reminder about your Continuing Medical Education (CME) requirements for your <strong>{{ license_type }}</strong>.</p>
+
+    <div class="info-box">
+        <p style="margin: 0;"><strong>CME Deadline:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Required Hours:</strong> {{ cme_hours_required }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Completed Hours:</strong> {{ cme_hours_completed }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Remaining Hours:</strong> {{ cme_hours_required - cme_hours_completed }}</p>
+    </div>
+
+    <p>You have {{ days_remaining }} days to complete your remaining CME credits. Plan your coursework now to avoid last-minute stress.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Recommended Next Steps:</h3>
+    <ul>
+        <li>Review available CME courses in your specialty</li>
+        <li>Schedule time in your calendar for coursework</li>
+        <li>Track your progress in CredentialMate</li>
+        <li>Upload certificates as you complete courses</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ cme_tracker_url|default('https://credentialmate.com/cme') }}" class="button">
+        View CME Tracker
+    </a>
+</div>
+{% endblock %}

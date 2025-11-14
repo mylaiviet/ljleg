@@ -1,0 +1,82 @@
+Item_Type,Path,Method,Name,Owner,Auth_Required,Dependencies,File,Details
+Backend_Endpoint,/api/auth/register,POST,register,auth,no,limiter (rate limiting),auth.py,UserRegister -> UserResponse
+Backend_Endpoint,/api/auth/login,POST,login,auth,no,"limiter (rate limiting), AuthService",auth.py,UserLogin -> TokenResponse
+Backend_Endpoint,/api/auth/refresh,POST,refresh_token,auth,no,"limiter (rate limiting), AuthService",auth.py,RefreshTokenRequest -> TokenResponse
+Backend_Endpoint,/api/auth/me,GET,get_current_user,auth,yes,"AuthService, get_db",auth.py,None -> UserDetailResponse
+Backend_Endpoint,/api/auth/logout,POST,logout,auth,yes,"AuthService, get_db",auth.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/auth/health,GET,health_check,auth,no,None,auth.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/admin/providers,GET,list_providers,admin,yes,"get_db, User, License, UserRole",admin.py,None -> ProviderListResponse
+Backend_Endpoint,/api/admin/compliance/overview,GET,get_compliance_overview,admin,yes,"get_db, License, CMEActivity",admin.py,None -> ComplianceOverviewResponse
+Backend_Endpoint,/api/admin/providers/{provider_id}/compliance,GET,get_provider_compliance,admin,yes,"get_db, calculate_compliance_status",admin.py,None -> Dict
+Backend_Endpoint,/api/admin/email-templates/list,GET,list_email_templates,admin,yes,None,admin.py,None -> Dict
+Backend_Endpoint,/api/admin/email-templates/preview/{template_id:path},GET,preview_email_template,admin,yes,"TemplateService, Jinja2",admin.py,None -> HTMLResponse
+Backend_Endpoint,/api/admin/dashboard/providers,GET,get_dashboard_providers,admin,yes,"get_db, License, CMEActivity",admin.py,None -> Dict
+Backend_Endpoint,/api/admin/dashboard/licenses,GET,get_dashboard_licenses,admin,yes,"get_db, License",admin.py,None -> Dict
+Backend_Endpoint,/api/admin/dashboard/cme,GET,get_dashboard_cme,admin,yes,"get_db, CMEActivity, CMERequirement",admin.py,None -> Dict
+Backend_Endpoint,/api/admin/dashboard/documents,GET,get_dashboard_documents,admin,yes,"get_db, Document",admin.py,None -> Dict
+Backend_Endpoint,/api/upload/parse-document,POST,parse_document,upload,yes,"DocumentParserService, AWS Bedrock, limiter",upload.py,"UploadFile, Literal[license|cme_certificate] -> DocumentParseResponse"
+Backend_Endpoint,/api/upload/parse-document-auto,POST,parse_document_auto,upload,yes,"DocumentParserService, AWS Bedrock, data_validator",upload.py,UploadFile -> Dict
+Backend_Endpoint,/api/upload/supported-formats,GET,get_supported_formats,upload,no,DocumentParserService,upload.py,None -> Dict
+Backend_Endpoint,/api/upload/save-document,POST,save_document,upload,yes,"FileValidationService, S3StorageService, FileStorageService, Document, User",upload.py,"UploadFile, str, str, float, str -> DocumentResponse"
+Backend_Endpoint,/api/upload/health,GET,health_check,upload,no,DocumentParserService,upload.py,None -> Dict
+Backend_Endpoint,/api/licenses,POST,create_license,licenses,yes,"get_db, License, LicenseStatus",licenses.py,LicenseCreate -> LicenseResponse
+Backend_Endpoint,/api/licenses,GET,list_licenses,licenses,yes,"get_db, License",licenses.py,None -> List[LicenseResponse]
+Backend_Endpoint,/api/licenses/{license_id},GET,get_license,licenses,yes,"get_db, License",licenses.py,None -> LicenseResponse
+Backend_Endpoint,/api/licenses/{license_id},PUT,update_license,licenses,yes,"get_db, License, LicenseStatus",licenses.py,LicenseUpdate -> LicenseResponse
+Backend_Endpoint,/api/licenses/{license_id},DELETE,delete_license,licenses,yes,"get_db, License",licenses.py,None -> None
+Backend_Endpoint,/api/cme-activities,POST,create_cme_activity,cme,yes,"get_db, CMEActivity",cme_activities.py,CMEActivityCreate -> CMEActivityResponse
+Backend_Endpoint,/api/cme-activities,GET,list_cme_activities,cme,yes,"get_db, CMEActivity",cme_activities.py,None -> List[CMEActivityResponse]
+Backend_Endpoint,/api/cme-activities/{activity_id},GET,get_cme_activity,cme,yes,"get_db, CMEActivity",cme_activities.py,None -> CMEActivityResponse
+Backend_Endpoint,/api/cme-activities/{activity_id},PUT,update_cme_activity,cme,yes,"get_db, CMEActivity",cme_activities.py,CMEActivityUpdate -> CMEActivityResponse
+Backend_Endpoint,/api/cme-activities/{activity_id},DELETE,delete_cme_activity,cme,yes,"get_db, CMEActivity",cme_activities.py,None -> None
+Backend_Endpoint,/api/compliance/status,GET,get_compliance_status,compliance,yes,"get_db, License, CMEActivity, StateRequirementsProvider",compliance.py,None -> Dict
+Backend_Endpoint,/api/compliance/gap-analysis,GET,get_gap_analysis,compliance,yes,"get_db, License, CMEActivity",compliance.py,None -> Dict
+Backend_Endpoint,/api/compliance/reports/summary,GET,get_summary_report,compliance,yes,get_db,compliance.py,None -> Dict
+Backend_Endpoint,/api/compliance/reports/activities,GET,export_activities_csv,compliance,yes,"get_db, CMEActivity",compliance.py,None -> StreamingResponse
+Backend_Endpoint,/api/compliance/state-requirements,GET,get_all_state_requirements,compliance,yes,None,compliance.py,None -> Dict
+Backend_Endpoint,/api/compliance/check,GET,check_compliance,compliance,yes,"get_db, License, CMEActivity, ComplianceChecker, StateRequirementsProvider",compliance.py,"state_code, license_type, renewal_date (query params) -> ComplianceReport"
+Backend_Endpoint,/api/provider/dashboard/licenses,GET,get_provider_licenses,compliance,yes,"get_db, License",compliance.py,None -> Dict
+Backend_Endpoint,/api/provider/dashboard/cme,GET,get_provider_cme,compliance,yes,"get_db, CMEActivity, CMERequirement",compliance.py,None -> Dict
+Backend_Endpoint,/api/provider/dashboard/documents,GET,get_provider_documents,compliance,yes,"get_db, Document",compliance.py,None -> Dict
+Backend_Endpoint,/api/provider/dashboard/deadlines,GET,get_provider_deadlines,compliance,yes,"get_db, License",compliance.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/states,GET,list_states,cme_requirements,yes,"get_db, StateCMEBaseRequirement",cme_requirements.py,"None (query params: board_type, provider_type) -> Dict"
+Backend_Endpoint,/api/cme-requirements/states/{state_code},GET,get_state_requirements,cme_requirements,yes,"get_db, StateCMEBaseRequirement, ContentSpecificCME, ExemptionEquivalent, SpecialPopulationRequirement",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/content,GET,list_content_requirements,cme_requirements,yes,"get_db, ContentSpecificCME",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/exemptions,GET,list_exemptions,cme_requirements,yes,"get_db, ExemptionEquivalent",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/special,GET,list_special_requirements,cme_requirements,yes,"get_db, SpecialPopulationRequirement",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/boards,GET,list_board_contacts,cme_requirements,yes,"get_db, StateBoardContact",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/cme-requirements/export/csv/base-requirements,GET,export_base_requirements_csv,cme_requirements,yes,"get_db, StateCMEBaseRequirement",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/export/csv/content-requirements,GET,export_content_requirements_csv,cme_requirements,yes,"get_db, ContentSpecificCME",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/export/csv/exemptions,GET,export_exemptions_csv,cme_requirements,yes,"get_db, ExemptionEquivalent",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/export/csv/special-requirements,GET,export_special_requirements_csv,cme_requirements,yes,"get_db, SpecialPopulationRequirement",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/export/csv/board-contacts,GET,export_board_contacts_csv,cme_requirements,yes,"get_db, StateBoardContact",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/export/csv/complete,GET,export_complete_dataset_csv,cme_requirements,yes,"get_db, zipfile, all CME models",cme_requirements.py,None -> StreamingResponse
+Backend_Endpoint,/api/cme-requirements/statistics,GET,get_statistics,cme_requirements,yes,"get_db, all CME models",cme_requirements.py,None -> Dict
+Backend_Endpoint,/api/delegation/assign,POST,assign_delegate,delegation,yes,"get_db, Delegation, User",delegation.py,AssignDelegateRequest -> DelegationResponse
+Backend_Endpoint,/api/delegation/revoke/{delegation_id},DELETE,revoke_delegation,delegation,yes,"get_db, Delegation",delegation.py,None -> RevokeDelegationResponse
+Backend_Endpoint,/api/delegation/delegations,GET,list_delegations,delegation,yes,"get_db, Delegation, User",delegation.py,None -> ListDelegationsResponse
+Backend_Endpoint,/api/delegation/assigned-providers,GET,get_assigned_providers,delegation,yes,"get_db, Delegation, User",delegation.py,None -> AssignedProvidersResponse
+Backend_Endpoint,/api/documents,GET,list_documents,documents,yes,"get_db, Document",documents.py,None (query params) -> DocumentListResponse
+Backend_Endpoint,/api/documents/{document_id},GET,get_document,documents,yes,"get_db, Document",documents.py,None -> DocumentResponse
+Backend_Endpoint,/api/documents/{document_id},PATCH,update_document,documents,yes,"get_db, Document",documents.py,DocumentUpdate -> DocumentResponse
+Backend_Endpoint,/api/documents/{document_id},DELETE,delete_document,documents,yes,"get_db, Document, S3StorageService, FileStorageService",documents.py,None -> None
+Backend_Endpoint,/api/documents/{document_id}/download,GET,download_document,documents,yes,"get_db, Document, S3StorageService, FileStorageService",documents.py,None -> RedirectResponse or StreamingResponse
+Backend_Endpoint,/api/documents/health,GET,health_check,documents,no,FileStorageService,documents.py,None -> Dict
+Backend_Endpoint,/api/governance,GET,get_governance_data,governance,no,"YAML, Markdown file I/O",governance.py,"None -> Dict[str, Any]"
+Backend_Endpoint,/api/governance/changes,GET,get_changes,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/risks,GET,get_risks,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/security,GET,get_security_checklist,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/ownership,GET,get_ownership,governance,no,YAML file I/O,governance.py,"None -> Dict[str, Any]"
+Backend_Endpoint,/api/governance/contracts,GET,get_contracts,governance,no,YAML file I/O,governance.py,"None -> Dict[str, Any]"
+Backend_Endpoint,/api/governance/sync-status,GET,get_sync_status,governance,no,"subprocess, Python script execution",governance.py,"None -> Dict[str, Any]"
+Backend_Endpoint,/api/governance/issues,GET,get_issues_log,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/changes-log,GET,get_changes_log,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/knowledge-base,GET,get_knowledge_base,governance,no,Markdown file I/O,governance.py,"None -> Dict[str, str]"
+Backend_Endpoint,/api/governance/health,GET,health_check,governance,no,None,governance.py,None -> Dict
+Backend_Endpoint,/api/settings/notifications,GET,get_settings,settings,yes,get_db,notification_settings.py,None -> Dict
+Backend_Endpoint,/api/settings/notifications,PUT,update_settings,settings,yes,get_db,notification_settings.py,Dict -> Dict
+Backend_Endpoint,/api/password-reset/request,POST,request_password_reset,password_reset,no,"limiter (rate limiting), PasswordResetService",password_reset.py,PasswordResetRequest -> Dict
+Backend_Endpoint,/api/password-reset/verify,POST,verify_reset_token,password_reset,no,PasswordResetService,password_reset.py,Dict -> Dict
+Backend_Endpoint,/api/password-reset/reset,POST,reset_password,password_reset,no,"PasswordResetService, get_db",password_reset.py,PasswordResetPayload -> Dict
+Backend_Endpoint,/api/system/info,GET,get_system_info,system,no,None,system.py,None -> Dict
+Backend_Endpoint,/api/system/health,GET,health_check,system,no,get_db,system.py,None -> Dict

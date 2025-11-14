@@ -1,0 +1,6 @@
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       7944
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       6356
+  TCP    [::]:5432              [::]:0                 LISTENING       7944
+  TCP    [::]:5432              [::]:0                 LISTENING       6356
+  TCP    [::1]:5432             [::1]:60959            ESTABLISHED     7944
+  TCP    [::1]:60959            [::1]:5432             ESTABLISHED     32464

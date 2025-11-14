@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}CRITICAL: License Expiring in 7 Days!{% endblock %}
+
+{% block content %}
+<p class="greeting">URGENT: {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 700; font-size: 18px; color: #dc2626;">⛔ CRITICAL ALERT ⛔</p>
+        <p style="margin: 12px 0 0 0; font-size: 16px; font-weight: 600;">Your license expires in ONE WEEK!</p>
+        <p style="margin: 12px 0 0 0;"><strong>{{ license_type }}</strong> in <strong>{{ state }}</strong></p>
+        <p style="margin: 8px 0 0 0;"><strong>Expiration Date:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0; font-size: 18px; font-weight: 700; color: #dc2626;"><strong>Days Remaining: {{ days_remaining }}</strong></p>
+    </div>
+
+    <p style="font-size: 16px; font-weight: 600; color: #dc2626;">
+        This is your FINAL reminder. Your license will expire in 7 days. Working with an expired license is illegal and can result in:
+    </p>
+
+    <ul style="color: #dc2626;">
+        <li>Immediate suspension from practice</li>
+        <li>Termination of employment</li>
+        <li>Legal penalties and fines</li>
+        <li>Professional liability</li>
+        <li>Damage to your career and reputation</li>
+    </ul>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #dc2626; margin-bottom: 12px;">EMERGENCY ACTION REQUIRED:</h3>
+    <ul>
+        <li><strong>Stop what you're doing and renew NOW</strong></li>
+        <li>Call your licensing board for emergency/expedited processing</li>
+        <li>Pay for rush processing if available</li>
+        <li>Notify your employer immediately</li>
+        <li>Do NOT practice after expiration date</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ renewal_url|default('https://credentialmate.com/dashboard') }}" class="button" style="background-color: #dc2626; font-size: 18px; padding: 16px 40px;">
+        🚨 RENEW NOW 🚨
+    </a>
+</div>
+
+<div class="content-block">
+    <div style="background-color: #dc2626; color: white; padding: 16px; border-radius: 4px; text-align: center;">
+        <p style="margin: 0; font-weight: 700; color: white;">URGENT SUPPORT AVAILABLE</p>
+        <p style="margin: 8px 0 0 0; color: white;">Call {{ support_phone|phone_format }} immediately for emergency assistance</p>
+    </div>
+</div>
+{% endblock %}

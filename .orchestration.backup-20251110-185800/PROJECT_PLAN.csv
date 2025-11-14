@@ -1,0 +1,123 @@
+Task_ID,Task_Name,Description,Agent,Status,Priority,Dependencies,Module,Estimated_Hours,Created_At,Updated_At,Owner
+AUTH-001,User Authentication Backend,User Authentication Backend,Claude Code,✅ Completed by Claude Code at 2025-11-04 19:15 CST,🔴 Critical,None,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Claude Code
+AUTH-002,Authentication UI,Authentication UI,Cursor AI,✅ COMPLETE (2025-11-05),🔴 Critical,AUTH-001 ✅ (COMPLETE),Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+LICENSE-001,License Model & API,License Model & API,Claude Code,✅ COMPLETED by Claude Code at 2025-11-04 20:43 CST,🟡 High,AUTH-001 (user FK) ✅,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Claude Code
+LICENSE-002,License Management UI,License Management UI,Cursor AI,✅ COMPLETE - Ready for real API integration testing,🟡 High,LICENSE-001 (working with MOCK data until backend ready),Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+CME-001,CME Activity Model & API,CME Activity Model & API,Claude Code,✅ COMPLETED by Claude Code at 2025-11-04 20:23 CST,🟡 High,AUTH-001 (user FK) ✅,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Claude Code
+CME-002,CME Tracking UI,CME Tracking UI,Cursor AI,✅ COMPLETE - Ready for real API integration testing,🟡 High,CME-001 (working with MOCK data until backend ready),Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+SEED-001,Test Data Generation,Test Data Generation,ChatGPT Codex,✅ Completed by ChatGPT Codex at 2025-11-05 02:15 CST,🟢 Medium,"AUTH-001, LICENSE-001, CME-001",Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,ChatGPT Codex
+SEED-002,Enhanced Test Data & Compliance Snapshots,Enhanced Test Data & Compliance Snapshots,ChatGPT Codex,Backlog,🟡 High,"SEED-001 ✅, STATE-002 ✅ (NOW COMPLETE - UNBLOCKED!)",Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,ChatGPT Codex
+STATE-001,State CME Requirements & Expanded Seed Data,State CME Requirements & Expanded Seed Data,ChatGPT Codex,✅ COMPLETED by ChatGPT Codex at 2025-11-04 21:25 CST,🟡 High,"AUTH-001 ✅, LICENSE-001 ✅, CME-001 ✅",Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,ChatGPT Codex
+STATE-002,Detailed CME Requirement Metadata,Detailed CME Requirement Metadata,ChatGPT Codex,✅ COMPLETED by ChatGPT Codex at 2025-11-04 22:20 CST,🟡 High,STATE-001 ✅,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,ChatGPT Codex
+LICENSE-002,License Management UI,License Management UI,Cursor AI,✅ COMPLETED,🟡 High,None,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+CME-002,CME Tracking UI,CME Tracking UI,Cursor AI,✅ COMPLETED,🟡 High,None,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+TEST-003,Frontend Test Stabilization,Frontend Test Stabilization,ChatGPT Codex,✅ COMPLETED,🟡 High,None,Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,ChatGPT Codex
+COMPLIANCE-002,Compliance Dashboard UI,Compliance Dashboard UI,Cursor AI,✅ COMPLETED by Cursor AI at 2025-11-05 01:30 CST,🟡 High,COMPLIANCE-001 ✅ (COMPLETE),Core,0,2025-11-08 22:36:55 CST,2025-11-08 22:36:55 CST,Cursor AI
+DOC-001,Document Upload & Storage,Document upload API with S3/Azure Blob storage integration,Claude Code,✅ Completed (70% TDD - service tests passing),🔴 Critical,AUTH-001 ✅,Documents,16,2025-11-09 08:45:00 CST,2025-11-09 22:32:00 CST,Claude Code
+DOC-002,Document OCR Integration,OCR processing for uploaded credential documents,Claude Code,Planned,🔴 Critical,DOC-001,Documents,24,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+DOC-003,Document Classification AI,ML model for classifying document types (license vs CME vs other),Claude Code,Planned,🔴 Critical,DOC-002,Documents,32,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+DOC-004,Document Data Extraction,Intelligent extraction of fields from classified documents,Claude Code,Planned,🔴 Critical,DOC-003,Documents,40,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+DOC-005,Document Upload UI,Frontend interface for document upload and preview,Cursor AI,Planned,🟡 High,DOC-001,Documents,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+DOC-006,Document Validation UI,UI for reviewing and correcting extracted document data,Cursor AI,Planned,🟡 High,DOC-004,Documents,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+DOC-007,Document Version History,Track document versions and changes,Claude Code,Planned,🟢 Low,DOC-001,Documents,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+DOC-008,Document Sharing,Share documents with practice managers,Claude Code,Planned,🟢 Medium,"DOC-001, DELEG-001",Documents,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+NOTIF-001,Notification System Backend,Email and in-app notification infrastructure,Claude Code,Planned,🟡 High,AUTH-001 ✅,Notifications,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+NOTIF-002,License Expiration Alerts,Automated alerts for upcoming license expirations,Claude Code,In Progress,🔴 Critical,"NOTIF-001, LICENSE-001 ✅",Notifications,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+NOTIF-003,CME Deadline Reminders,Reminders for state CME reporting deadlines,Claude Code,Planned,🟡 High,"NOTIF-001, CME-001 ✅, STATE-002 ✅",Notifications,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+NOTIF-004,Notification Preferences UI,User settings for notification preferences,Cursor AI,Planned,🟢 Medium,NOTIF-001,Notifications,6,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+COMP-001,Gap Analysis Algorithm,Calculate CME gaps per state requirements,Claude Code,In Progress,🔴 Critical,"STATE-002 ✅, CME-001 ✅",Compliance,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+COMP-002,Compliance Status Tracking,Real-time compliance status for all states,Claude Code,Planned,🔴 Critical,COMP-001,Compliance,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+COMP-003,Multi-State Compliance View,Dashboard showing compliance across all licensed states,Cursor AI,Planned,🟡 High,COMP-002,Compliance,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+COMP-004,Compliance Report Generation,Generate compliance reports for state boards,Claude Code,Planned,🟡 High,COMP-002,Compliance,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+REPORT-001,CME Certificate Generation,Generate printable CME certificates,Claude Code,Planned,🟢 Medium,CME-001 ✅,Reporting,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+REPORT-002,State Board Reporting,Automated report generation for state medical boards,Claude Code,Planned,🔴 Critical,COMP-004,Reporting,20,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+REPORT-003,Personal Dashboard Analytics,Personal analytics and insights dashboard,Cursor AI,Planned,🟢 Medium,"CME-001 ✅, LICENSE-001 ✅",Reporting,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+DELEG-001,Delegation Model & API,Administrative delegation for practice managers,Claude Code,Planned,🟡 High,AUTH-001 ✅,Delegation,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+DELEG-002,Provider Switching UI,Switch between delegated provider accounts,Cursor AI,Planned,🟡 High,DELEG-001,Delegation,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+DELEG-003,Bulk Operations for Delegates,Batch operations across multiple providers,Claude Code,Planned,🟢 Medium,DELEG-001,Delegation,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+SEARCH-001,Advanced Search & Filtering,Global search across licenses and CME activities,Claude Code,Planned,🟢 Medium,"LICENSE-001 ✅, CME-001 ✅",Search,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+SEARCH-002,Saved Searches & Views,Save custom filters and dashboard views,Cursor AI,Planned,🟢 Low,SEARCH-001,Search,6,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+MOBILE-001,Mobile Responsive Design,Ensure all views work on mobile devices,Cursor AI,In Progress,🟡 High,None,Mobile,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+MOBILE-002,Mobile Document Capture,Camera-based document upload on mobile,Cursor AI,Planned,🟢 Medium,DOC-005,Mobile,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+AUDIT-001,Audit Log System,Track all data changes for compliance,Claude Code,Planned,🟡 High,AUTH-001 ✅,Audit,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+AUDIT-002,Audit Trail UI,View audit history for licenses and CME,Cursor AI,Planned,🟢 Medium,AUDIT-001,Audit,6,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+SECURITY-001,Two-Factor Authentication,2FA for enhanced account security,Claude Code,Planned,🟡 High,AUTH-001 ✅,Security,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+SECURITY-002,Role-Based Access Control,Granular permissions system,Claude Code,Planned,🟡 High,AUTH-001 ✅,Security,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+SECURITY-003,Data Encryption at Rest,Encrypt sensitive data in database,Claude Code,Planned,🔴 Critical,None,Security,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+SECURITY-004,HIPAA Compliance Audit,Security audit for HIPAA compliance,External,Planned,🔴 Critical,SECURITY-003,Security,40,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,External
+EXPORT-001,Data Export Functionality,Export all data to CSV/Excel,Claude Code,Planned,🟢 Medium,None,Export,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+EXPORT-002,PDF Report Generation,Generate PDF reports and summaries,Claude Code,Planned,🟢 Medium,EXPORT-001,Export,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+IMPORT-001,Bulk Data Import,Import existing licenses and CME from spreadsheets,Claude Code,Planned,🟡 High,"LICENSE-001 ✅, CME-001 ✅",Import,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+IMPORT-002,Import Validation & Preview,Preview and validate data before import,Cursor AI,Planned,🟢 Medium,IMPORT-001,Import,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+CALENDAR-001,Calendar Integration,Sync deadlines to Google/Outlook calendar,Claude Code,Planned,🟡 High,"LICENSE-001 ✅, CME-001 ✅",Calendar,12,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Claude Code
+CALENDAR-002,Calendar View UI,Visual calendar of all upcoming deadlines,Cursor AI,Planned,🟡 High,CALENDAR-001,Calendar,8,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Cursor AI
+ONBOARD-001,User Onboarding Flow,Guided setup for new users,Cursor AI,Planned,🔴 Critical,AUTH-002 ✅,Onboarding,12,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Cursor AI
+ONBOARD-002,Tutorial & Help System,In-app tutorials and contextual help,Cursor AI,Planned,🟢 Medium,ONBOARD-001,Onboarding,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+DEPLOY-001,Production Environment Setup,AWS/Azure production infrastructure,DevOps,In Progress,🔴 Critical,None,Deployment,24,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,DevOps
+DEPLOY-002,CI/CD Pipeline,Automated testing and deployment pipeline,DevOps,Planned,🔴 Critical,DEPLOY-001,Deployment,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,DevOps
+DEPLOY-003,Database Migration Strategy,Zero-downtime database migrations,DevOps,Planned,🟡 High,DEPLOY-001,Deployment,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,DevOps
+DEPLOY-004,Monitoring & Logging,Application monitoring and error tracking,DevOps,Planned,🟡 High,DEPLOY-001,Deployment,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,DevOps
+DEPLOY-005,Backup & Disaster Recovery,Automated backups and recovery procedures,DevOps,Planned,🔴 Critical,DEPLOY-001,Deployment,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,DevOps
+TEST-001,Backend Integration Tests,Comprehensive API integration test suite,ChatGPT Codex,In Progress,🟡 High,None,Testing,20,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,ChatGPT Codex
+TEST-002,End-to-End Testing,E2E tests for critical user flows,ChatGPT Codex,Planned,🟡 High,TEST-001,Testing,24,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,ChatGPT Codex
+TEST-004,Performance Testing,Load testing and optimization,ChatGPT Codex,Planned,🟢 Medium,DEPLOY-001,Testing,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,ChatGPT Codex
+TEST-005,Security Penetration Testing,Security vulnerability assessment,External,Planned,🔴 Critical,SECURITY-004,Testing,32,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,External
+BILLING-001,Subscription Management,Stripe/payment integration for subscriptions,Claude Code,Planned,🔴 Critical,AUTH-001 ✅,Billing,20,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+BILLING-002,Billing Dashboard,View invoices and payment history,Cursor AI,Planned,🟡 High,BILLING-001,Billing,8,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+BILLING-003,Team/Organization Plans,Multi-user subscription tiers,Claude Code,Planned,🟢 Medium,BILLING-001,Billing,16,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+ANALYTICS-001,Usage Analytics Backend,Track user engagement and feature usage,Claude Code,Planned,🟢 Low,None,Analytics,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Claude Code
+ANALYTICS-002,Admin Analytics Dashboard,Product analytics for admin users,Cursor AI,Planned,🟢 Low,ANALYTICS-001,Analytics,12,2025-11-09 08:45:00 CST,2025-11-09 08:45:00 CST,Cursor AI
+PROD-001,HIPAA Compliance Verification Checklist,Complete HIPAA compliance checklist verification,Claude Code,Planned,🔴 Critical,SECURITY-004,Production,8,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Claude Code
+PROD-002,Disaster Recovery Drill,Test disaster recovery procedures and runbooks,DevOps,Planned,🔴 Critical,DEPLOY-005,Production,16,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,DevOps
+PROD-003,Beta User Onboarding Workflow,Create workflow and materials for onboarding 10+ beta users,ChatGPT Codex,Planned,🟡 High,ONBOARD-001,Production,8,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,ChatGPT Codex
+PROD-004,Production Runbook,Document production operations and troubleshooting procedures,Claude Code,Planned,🟡 High,DEPLOY-004,Production,12,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Claude Code
+PROD-005,Backup Restoration Testing,Test and validate backup restoration procedures,DevOps,Planned,🔴 Critical,DEPLOY-005,Production,8,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,DevOps
+PROD-006,Email Notification Templates,Create and test email templates for all notification types,Cursor AI,Planned,🟡 High,NOTIF-001,Production,6,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Cursor AI
+PROD-007,On-Call Rotation Setup,Setup on-call rotation schedule and incident response process,DevOps,Planned,🟡 High,DEPLOY-004,Production,4,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,DevOps
+PROD-008,BAA Tracking System,Implement system to track Business Associate Agreements,Claude Code,Planned,🔴 Critical,None,Production,8,2025-11-09 09:30:00 CST,2025-11-09 09:30:00 CST,Claude Code
+DASH-001,Create Initiative Tracking CSV,Create INITIATIVE_DASHBOARD_ENHANCEMENT.csv with all tasks,Claude Code (Sonnet 4.5),✅ Completed,🔴 Critical,None,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:54:00 CST,Claude Code
+DASH-002,Start Governance Session,Start tracked session for this enhancement work,Claude Code (Sonnet 4.5),✅ Completed,🔴 Critical,None,Orchestration,0.1,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-003,Create Feature Branch,Create feature/dashboard-enhancement branch,Claude Code (Sonnet 4.5),✅ Completed,🟢 Medium,None,Orchestration,0.1,2025-11-10 18:52:14 CST,2025-11-10 18:55:00 CST,Claude Code
+DASH-004,Install Dependencies,Install tsx chart.js fuse.js,Claude Code (Sonnet 4.5),✅ Completed,🟡 High,None,Orchestration,0.2,2025-11-10 18:52:14 CST,2025-11-10 18:57:00 CST,Claude Code
+DASH-005,Backup Orchestration Files,Backup .orchestration/ directory,Claude Code (Sonnet 4.5),Planned,🟡 High,None,Orchestration,0.1,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-006,Migrate SESSIONS.csv Schema,Update to 13-field schema with two-timezone system,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-005,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-007,Update Session Start Command,Add Start_DateTime Git_Commit_Start fields,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-006,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-008,Update Session End Command,Add End_DateTime duration calculation,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-007,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-009,Add Session Show Command,Implement credctl session show command,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-008,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-010,Add Session List Command,Implement credctl session list with filters,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-009,Orchestration,0.3,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-011,Test Session Lifecycle,Test complete start/end/show/list workflow,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-010,Orchestration,0.3,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-012,Create Timezone Utils,Build timezone_utils.py with CST/UTC functions,Claude Code (Sonnet 4.5),Planned,🟡 High,None,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-013,Create Git Utils,Build git_utils.py for commit tracking,Claude Code (Sonnet 4.5),Planned,🟡 High,None,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-014,Update CSV Utils,Add filter and query methods to csv_utils.py,Claude Code (Sonnet 4.5),Planned,🟡 High,None,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-015,Create Dashboard Generator Skeleton,TypeScript generator with CSV parsing,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-004,Orchestration,1,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-016,Build HTML Template,Dashboard structure with Tailwind CSS,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-015,Orchestration,1,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-017,Implement 6 Chart.js Charts,Status Priority Timeline Velocity Severity Workload charts,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-016,Orchestration,1.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-018,Add Fuse.js Search,Global fuzzy search functionality,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-016,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-019,Create 7 Tab Views,Active Blocked Completed Issues Sessions Deployments Compliance tabs,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-016,Orchestration,1,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-020,Add Sortable Tables,Click-to-sort table headers,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-019,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-021,Add Export Functionality,Export to CSV JSON PDF,Claude Code (Sonnet 4.5),Planned,🟢 Medium,DASH-019,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-022,Test Dashboard Generation,Generate and verify dashboard.html output,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-021,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-023,Create Modal Component,Session drill-down modal structure,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-019,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-024,Load Session Details,Fetch and display complete session metadata,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-023,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-025,Test Modal with Real Data,Verify drill-down shows correct information,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-024,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-026,Create Pre-Commit Validation,check_active_session.py script,Claude Code (Sonnet 4.5),Planned,🔴 Critical,None,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-027,Create Post-Commit Hook,Auto-update Git_Commit_End in sessions,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-026,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-028,Install Git Hooks,Copy hooks to .git/hooks/ directory,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-027,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029,Test Hook Enforcement,Verify commit blocked without session,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-028,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029A,Create CSV Write Hooks,csv_hooks.py with validation decorators,Claude Code (Sonnet 4.5),Planned,🔴 Critical,None,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029B,Implement AI Enforcement,AI agent validation wrapper,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-029A,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029C,Session Counter Auto-Increment,Auto-update Tasks_Completed Issues_Logged,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-029A,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029D,Dashboard Auto-Regeneration,Debounced trigger system for dashboard updates,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-029A,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029E,Enhanced Post-Commit Hook,Add CHANGES_LOG and dashboard regen triggers,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-027,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029F,CSV Integrity Validator,Check referential integrity and orphans,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-029A,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029G,Create AUTOMATION_LOG,Log all automated actions and violations,Claude Code (Sonnet 4.5),Planned,🟢 Medium,DASH-029A,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-029H,Deep Drill-Down Links,VSCode links and CSV viewer in dashboard,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-024,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-030,Create Session Validator,validate_session_compliance.py script,Claude Code (Sonnet 4.5),Planned,🟡 High,None,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-031,Create GitHub Actions Workflow,orchestration-guardrails.yml with CI validation,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-030,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-032,Test Workflow Locally,Verify CI validation passes,Claude Code (Sonnet 4.5),Planned,🟢 Medium,DASH-031,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-033,Update GOVERNANCE_QUICKSTART,Add dashboard usage and new session commands,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-022,Orchestration,0.5,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-034,Create DASHBOARD_USER_GUIDE,Complete dashboard user documentation,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-022,Orchestration,0.75,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-035,Update README,Add dashboard section and quick start,Claude Code (Sonnet 4.5),Planned,🟢 Medium,DASH-034,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-036,Generate Final Dashboard,Create dashboard showing this initiative,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-033,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-037,End Session with Metrics,Complete session with full summary,Claude Code (Sonnet 4.5),Planned,🔴 Critical,DASH-036,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code
+DASH-038,Export Initiative Report,Generate complete audit trail report,Claude Code (Sonnet 4.5),Planned,🟡 High,DASH-037,Orchestration,0.25,2025-11-10 18:52:14 CST,2025-11-10 18:52:14 CST,Claude Code

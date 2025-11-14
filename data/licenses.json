@@ -1,0 +1,3009 @@
+{
+  "licenses": [
+    {
+      "user_id": 11,
+      "state": "OR",
+      "license_number": "OR-5376736",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-02-25",
+      "expiration_date": "2025-02-24",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 2,
+      "state": "HI",
+      "license_number": "HI-1627547",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2018-08-17",
+      "expiration_date": "2021-08-16",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 38,
+      "state": "UT",
+      "license_number": "UT-4759920",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2016-04-07",
+      "expiration_date": "2018-04-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 39,
+      "state": "FL",
+      "license_number": "FL-4883443",
+      "license_type": "MD",
+      "status": "expired",
+      "issue_date": "2019-09-02",
+      "expiration_date": "2020-09-01",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 7,
+      "state": "TN",
+      "license_number": "TN-7900711",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-12-11",
+      "expiration_date": "2024-12-10",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 40,
+      "state": "ME",
+      "license_number": "ME-3746955",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-08-06",
+      "expiration_date": "2018-08-06",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 4,
+      "state": "IL",
+      "license_number": "IL-3528976",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2020-08-02",
+      "expiration_date": "2023-08-02",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 99,
+      "state": "NY",
+      "license_number": "NY-2588497",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2021-04-19",
+      "expiration_date": "2023-04-19",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 31,
+      "state": "MO",
+      "license_number": "MO-5756913",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2016-08-22",
+      "expiration_date": "2017-08-22",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 34,
+      "state": "NM",
+      "license_number": "NM-7804027",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2021-11-19",
+      "expiration_date": "2024-11-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 90,
+      "state": "PA",
+      "license_number": "PA-2421868",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2018-04-13",
+      "expiration_date": "2020-04-12",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 77,
+      "state": "WA",
+      "license_number": "WA-6341954",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2022-01-26",
+      "expiration_date": "2023-01-26",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 90,
+      "state": "MA",
+      "license_number": "MA-1165383",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-12-31",
+      "expiration_date": "2021-12-31",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 23,
+      "state": "ND",
+      "license_number": "ND-4275511",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2024-09-17",
+      "expiration_date": "2026-09-17",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 24,
+      "state": "MO",
+      "license_number": "MO-1274312",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2022-02-08",
+      "expiration_date": "2023-02-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 15,
+      "state": "AK",
+      "license_number": "AK-7000152",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2018-04-12",
+      "expiration_date": "2021-04-11",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 31,
+      "state": "WA",
+      "license_number": "WA-6642337",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-10-13",
+      "expiration_date": "2021-10-12",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "CT",
+      "license_number": "CT-9000079",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-05-10",
+      "expiration_date": "2023-05-10",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 30,
+      "state": "AZ",
+      "license_number": "AZ-6644180",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2019-10-26",
+      "expiration_date": "2020-10-25",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 35,
+      "state": "TX",
+      "license_number": "TX-3287635",
+      "license_type": "MD",
+      "status": "suspended",
+      "issue_date": "2018-12-04",
+      "expiration_date": "2021-12-03",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 90,
+      "state": "GA",
+      "license_number": "GA-1769909",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2016-11-16",
+      "expiration_date": "2017-11-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 78,
+      "state": "FL",
+      "license_number": "FL-4179713",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2022-12-04",
+      "expiration_date": "2023-12-04",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 35,
+      "state": "GA",
+      "license_number": "GA-1037293",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2022-07-04",
+      "expiration_date": "2023-07-04",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 34,
+      "state": "AL",
+      "license_number": "AL-2755763",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-08-05",
+      "expiration_date": "2022-08-04",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 100,
+      "state": "OR",
+      "license_number": "OR-7111344",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-02-10",
+      "expiration_date": "2019-02-10",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 23,
+      "state": "VT",
+      "license_number": "VT-8723806",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2021-10-29",
+      "expiration_date": "2022-10-29",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "NC",
+      "license_number": "NC-3233078",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2019-06-20",
+      "expiration_date": "2020-06-19",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 30,
+      "state": "ME",
+      "license_number": "ME-2911486",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2019-10-09",
+      "expiration_date": "2022-10-08",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 30,
+      "state": "NH",
+      "license_number": "NH-5406380",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2017-07-31",
+      "expiration_date": "2019-07-31",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 94,
+      "state": "CA",
+      "license_number": "CA-2140984",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2018-06-29",
+      "expiration_date": "2021-06-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 81,
+      "state": "RI",
+      "license_number": "RI-3644685",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2016-05-13",
+      "expiration_date": "2017-05-13",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 40,
+      "state": "CA",
+      "license_number": "CA-1760750",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2023-07-17",
+      "expiration_date": "2025-07-16",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 48,
+      "state": "WA",
+      "license_number": "WA-5233851",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2023-12-07",
+      "expiration_date": "2026-12-06",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 68,
+      "state": "OH",
+      "license_number": "OH-7770988",
+      "license_type": "Telemedicine Limited",
+      "status": "pending",
+      "issue_date": "2024-05-05",
+      "expiration_date": "2025-05-05",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 14,
+      "state": "UT",
+      "license_number": "UT-2721141",
+      "license_type": "MD",
+      "status": "pending",
+      "issue_date": "2017-03-15",
+      "expiration_date": "2020-03-14",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 8,
+      "state": "GA",
+      "license_number": "GA-9839067",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-02-08",
+      "expiration_date": "2022-02-07",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "OR",
+      "license_number": "OR-8016851",
+      "license_type": "APRN Collaborator",
+      "status": "inactive",
+      "issue_date": "2019-10-20",
+      "expiration_date": "2020-10-19",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 93,
+      "state": "WA",
+      "license_number": "WA-5841956",
+      "license_type": "MD",
+      "status": "pending",
+      "issue_date": "2022-09-04",
+      "expiration_date": "2024-09-03",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 27,
+      "state": "GA",
+      "license_number": "GA-6483468",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-01-30",
+      "expiration_date": "2021-01-29",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 69,
+      "state": "CA",
+      "license_number": "CA-3818044",
+      "license_type": "MD",
+      "status": "pending",
+      "issue_date": "2017-05-15",
+      "expiration_date": "2020-05-14",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 91,
+      "state": "NH",
+      "license_number": "NH-4964598",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-10-21",
+      "expiration_date": "2021-10-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 15,
+      "state": "NY",
+      "license_number": "NY-1467505",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-12-25",
+      "expiration_date": "2026-12-24",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 48,
+      "state": "NV",
+      "license_number": "NV-2958374",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-04-27",
+      "expiration_date": "2027-04-27",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 4,
+      "state": "MA",
+      "license_number": "MA-6227318",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-11-20",
+      "expiration_date": "2025-11-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 72,
+      "state": "PA",
+      "license_number": "PA-3802387",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2020-03-09",
+      "expiration_date": "2023-03-09",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 1,
+      "state": "OR",
+      "license_number": "OR-6085609",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2025-09-16",
+      "expiration_date": "2028-09-15",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 22,
+      "state": "NH",
+      "license_number": "NH-3717466",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-07-30",
+      "expiration_date": "2026-07-30",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 46,
+      "state": "IL",
+      "license_number": "IL-7127942",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-12-26",
+      "expiration_date": "2026-12-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 20,
+      "state": "NY",
+      "license_number": "NY-7949111",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2019-08-01",
+      "expiration_date": "2020-07-31",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 83,
+      "state": "WV",
+      "license_number": "WV-3881620",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-12-08",
+      "expiration_date": "2021-12-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 37,
+      "state": "ND",
+      "license_number": "ND-5158768",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2016-08-16",
+      "expiration_date": "2018-08-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 50,
+      "state": "MI",
+      "license_number": "MI-4362782",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2020-04-17",
+      "expiration_date": "2021-04-17",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 45,
+      "state": "WA",
+      "license_number": "WA-5122516",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-10-13",
+      "expiration_date": "2021-10-12",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 52,
+      "state": "MD",
+      "license_number": "MD-2392810",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-03-09",
+      "expiration_date": "2027-03-09",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 23,
+      "state": "MN",
+      "license_number": "MN-5301815",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2018-09-05",
+      "expiration_date": "2021-09-04",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 27,
+      "state": "AR",
+      "license_number": "AR-1003170",
+      "license_type": "Telemedicine Limited",
+      "status": "pending",
+      "issue_date": "2022-03-26",
+      "expiration_date": "2024-03-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "FL",
+      "license_number": "FL-6439192",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2025-09-13",
+      "expiration_date": "2026-09-13",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 65,
+      "state": "LA",
+      "license_number": "LA-7908530",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-10-22",
+      "expiration_date": "2024-10-21",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 75,
+      "state": "MA",
+      "license_number": "MA-2986393",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2023-06-22",
+      "expiration_date": "2026-06-21",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 6,
+      "state": "MS",
+      "license_number": "MS-1102749",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2016-01-27",
+      "expiration_date": "2017-01-26",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 33,
+      "state": "MI",
+      "license_number": "MI-2655919",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-07-14",
+      "expiration_date": "2024-07-13",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 65,
+      "state": "HI",
+      "license_number": "HI-9200797",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2021-02-16",
+      "expiration_date": "2024-02-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 51,
+      "state": "NC",
+      "license_number": "NC-9488704",
+      "license_type": "MD",
+      "status": "expired",
+      "issue_date": "2015-11-28",
+      "expiration_date": "2016-11-27",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 22,
+      "state": "HI",
+      "license_number": "HI-4727056",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2022-11-19",
+      "expiration_date": "2025-11-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 100,
+      "state": "AR",
+      "license_number": "AR-5596984",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2022-08-09",
+      "expiration_date": "2024-08-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 59,
+      "state": "CO",
+      "license_number": "CO-4800143",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2018-03-02",
+      "expiration_date": "2020-03-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 50,
+      "state": "WA",
+      "license_number": "WA-5602936",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2024-05-03",
+      "expiration_date": "2027-05-03",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 35,
+      "state": "WA",
+      "license_number": "WA-6876299",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2025-04-04",
+      "expiration_date": "2028-04-03",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 85,
+      "state": "RI",
+      "license_number": "RI-4076587",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2024-02-25",
+      "expiration_date": "2026-02-24",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "NM",
+      "license_number": "NM-5489185",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2021-08-28",
+      "expiration_date": "2022-08-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 84,
+      "state": "CA",
+      "license_number": "CA-4207283",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-02-24",
+      "expiration_date": "2024-02-24",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 47,
+      "state": "WI",
+      "license_number": "WI-9780707",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2017-07-15",
+      "expiration_date": "2020-07-14",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "LA",
+      "license_number": "LA-8432422",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-10-13",
+      "expiration_date": "2021-10-13",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 4,
+      "state": "NC",
+      "license_number": "NC-7595243",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2017-04-30",
+      "expiration_date": "2019-04-30",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 12,
+      "state": "OH",
+      "license_number": "OH-3790538",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-04-12",
+      "expiration_date": "2025-04-12",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 20,
+      "state": "NC",
+      "license_number": "NC-9630785",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-08-14",
+      "expiration_date": "2020-08-13",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 15,
+      "state": "SC",
+      "license_number": "SC-6727711",
+      "license_type": "MD",
+      "status": "inactive",
+      "issue_date": "2024-08-05",
+      "expiration_date": "2026-08-05",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 70,
+      "state": "ND",
+      "license_number": "ND-6512430",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-11-07",
+      "expiration_date": "2023-11-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 55,
+      "state": "WA",
+      "license_number": "WA-6118467",
+      "license_type": "MD",
+      "status": "expired",
+      "issue_date": "2023-04-29",
+      "expiration_date": "2024-04-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 94,
+      "state": "CA",
+      "license_number": "CA-8803470",
+      "license_type": "Telemedicine Limited",
+      "status": "pending",
+      "issue_date": "2020-12-18",
+      "expiration_date": "2021-12-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 45,
+      "state": "ND",
+      "license_number": "ND-3354671",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2021-11-04",
+      "expiration_date": "2022-11-04",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 6,
+      "state": "IA",
+      "license_number": "IA-2885952",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2016-10-05",
+      "expiration_date": "2019-10-05",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 95,
+      "state": "SC",
+      "license_number": "SC-5327679",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2019-06-09",
+      "expiration_date": "2021-06-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 75,
+      "state": "OR",
+      "license_number": "OR-3074868",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2016-06-16",
+      "expiration_date": "2017-06-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 41,
+      "state": "CO",
+      "license_number": "CO-8507322",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2025-07-16",
+      "expiration_date": "2026-07-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 60,
+      "state": "KY",
+      "license_number": "KY-6927520",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-07-01",
+      "expiration_date": "2025-07-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 46,
+      "state": "SD",
+      "license_number": "SD-6002985",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2020-09-15",
+      "expiration_date": "2022-09-15",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 3,
+      "state": "IN",
+      "license_number": "IN-7146039",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2016-01-22",
+      "expiration_date": "2018-01-21",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 26,
+      "state": "NM",
+      "license_number": "NM-9621996",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2020-09-18",
+      "expiration_date": "2023-09-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "VT",
+      "license_number": "VT-9663852",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2015-11-19",
+      "expiration_date": "2017-11-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 21,
+      "state": "ND",
+      "license_number": "ND-8266650",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2017-03-27",
+      "expiration_date": "2019-03-27",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 61,
+      "state": "IN",
+      "license_number": "IN-1968608",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2023-03-17",
+      "expiration_date": "2024-03-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 6,
+      "state": "FL",
+      "license_number": "FL-9579751",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-06-26",
+      "expiration_date": "2019-06-26",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 93,
+      "state": "MI",
+      "license_number": "MI-9014338",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2023-10-07",
+      "expiration_date": "2025-10-06",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 74,
+      "state": "CT",
+      "license_number": "CT-4945522",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2022-08-29",
+      "expiration_date": "2023-08-29",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 82,
+      "state": "ME",
+      "license_number": "ME-2881974",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2019-07-31",
+      "expiration_date": "2020-07-30",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 71,
+      "state": "NM",
+      "license_number": "NM-7541476",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2018-04-14",
+      "expiration_date": "2019-04-14",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 40,
+      "state": "IL",
+      "license_number": "IL-8539685",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2016-03-15",
+      "expiration_date": "2017-03-15",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 49,
+      "state": "WA",
+      "license_number": "WA-8601461",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2017-06-05",
+      "expiration_date": "2018-06-05",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 4,
+      "state": "ID",
+      "license_number": "ID-8432013",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2018-12-14",
+      "expiration_date": "2021-12-13",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 50,
+      "state": "AZ",
+      "license_number": "AZ-6699665",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2020-11-19",
+      "expiration_date": "2022-11-19",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 51,
+      "state": "RI",
+      "license_number": "RI-3495576",
+      "license_type": "Telemedicine Limited",
+      "status": "suspended",
+      "issue_date": "2017-09-30",
+      "expiration_date": "2019-09-30",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "GA",
+      "license_number": "GA-1255712",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-03-02",
+      "expiration_date": "2020-03-01",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 77,
+      "state": "MT",
+      "license_number": "MT-2022062",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2017-12-11",
+      "expiration_date": "2019-12-11",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 67,
+      "state": "TX",
+      "license_number": "TX-8043302",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2022-12-09",
+      "expiration_date": "2025-12-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 67,
+      "state": "NC",
+      "license_number": "NC-3208043",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-04-07",
+      "expiration_date": "2025-04-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 49,
+      "state": "GA",
+      "license_number": "GA-1090561",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2022-09-08",
+      "expiration_date": "2023-09-08",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 81,
+      "state": "IL",
+      "license_number": "IL-3206358",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-05-01",
+      "expiration_date": "2025-04-30",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 35,
+      "state": "IN",
+      "license_number": "IN-5980043",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-09-23",
+      "expiration_date": "2020-09-22",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 46,
+      "state": "MI",
+      "license_number": "MI-7766372",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-07-02",
+      "expiration_date": "2022-07-02",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 61,
+      "state": "CT",
+      "license_number": "CT-2805462",
+      "license_type": "APRN Collaborator",
+      "status": "pending",
+      "issue_date": "2025-02-03",
+      "expiration_date": "2026-02-03",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 3,
+      "state": "OR",
+      "license_number": "OR-9450179",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2025-02-13",
+      "expiration_date": "2028-02-13",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 89,
+      "state": "PA",
+      "license_number": "PA-5482292",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2019-11-25",
+      "expiration_date": "2020-11-24",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 6,
+      "state": "RI",
+      "license_number": "RI-3992918",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2021-04-04",
+      "expiration_date": "2023-04-04",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 35,
+      "state": "PA",
+      "license_number": "PA-6900122",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-02-12",
+      "expiration_date": "2026-02-11",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 2,
+      "state": "MN",
+      "license_number": "MN-6191217",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2015-12-29",
+      "expiration_date": "2016-12-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 39,
+      "state": "PA",
+      "license_number": "PA-1570398",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2025-06-28",
+      "expiration_date": "2028-06-27",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 56,
+      "state": "TN",
+      "license_number": "TN-4413780",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2021-12-12",
+      "expiration_date": "2023-12-12",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 17,
+      "state": "NY",
+      "license_number": "NY-9108352",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-02-06",
+      "expiration_date": "2018-02-06",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 3,
+      "state": "ND",
+      "license_number": "ND-2178222",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-01-02",
+      "expiration_date": "2025-01-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 9,
+      "state": "NE",
+      "license_number": "NE-8399942",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2017-07-20",
+      "expiration_date": "2020-07-19",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 30,
+      "state": "TX",
+      "license_number": "TX-9729642",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2020-02-04",
+      "expiration_date": "2021-02-03",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 16,
+      "state": "MD",
+      "license_number": "MD-9666030",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2024-11-19",
+      "expiration_date": "2026-11-19",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 90,
+      "state": "CO",
+      "license_number": "CO-1172453",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2018-08-17",
+      "expiration_date": "2019-08-17",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 64,
+      "state": "ND",
+      "license_number": "ND-8337591",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2020-08-01",
+      "expiration_date": "2023-08-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 75,
+      "state": "AR",
+      "license_number": "AR-8994464",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2018-06-29",
+      "expiration_date": "2021-06-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 3,
+      "state": "UT",
+      "license_number": "UT-7349044",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2016-05-20",
+      "expiration_date": "2018-05-20",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 7,
+      "state": "TN",
+      "license_number": "TN-6067929",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2023-12-31",
+      "expiration_date": "2026-12-30",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 59,
+      "state": "MN",
+      "license_number": "MN-7100003",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-02-20",
+      "expiration_date": "2020-02-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 31,
+      "state": "CA",
+      "license_number": "CA-6398808",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2019-10-01",
+      "expiration_date": "2020-09-30",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 86,
+      "state": "UT",
+      "license_number": "UT-3050569",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2018-08-15",
+      "expiration_date": "2019-08-15",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 32,
+      "state": "CT",
+      "license_number": "CT-9396731",
+      "license_type": "Telemedicine Limited",
+      "status": "pending",
+      "issue_date": "2015-12-16",
+      "expiration_date": "2018-12-15",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 100,
+      "state": "NH",
+      "license_number": "NH-2950318",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-05-26",
+      "expiration_date": "2024-05-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 46,
+      "state": "OH",
+      "license_number": "OH-6380525",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-04-11",
+      "expiration_date": "2023-04-11",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 37,
+      "state": "MO",
+      "license_number": "MO-3905808",
+      "license_type": "APRN Collaborator",
+      "status": "pending",
+      "issue_date": "2022-01-24",
+      "expiration_date": "2024-01-24",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 45,
+      "state": "MN",
+      "license_number": "MN-3426487",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2020-12-10",
+      "expiration_date": "2021-12-10",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 34,
+      "state": "CT",
+      "license_number": "CT-1367135",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2024-11-20",
+      "expiration_date": "2025-11-20",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 93,
+      "state": "TN",
+      "license_number": "TN-1871919",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2022-01-31",
+      "expiration_date": "2023-01-31",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 25,
+      "state": "TX",
+      "license_number": "TX-6503387",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2025-05-04",
+      "expiration_date": "2028-05-03",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 72,
+      "state": "OH",
+      "license_number": "OH-9685025",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2025-02-06",
+      "expiration_date": "2026-02-06",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 37,
+      "state": "IN",
+      "license_number": "IN-1471945",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2024-04-25",
+      "expiration_date": "2026-04-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 16,
+      "state": "TX",
+      "license_number": "TX-6377683",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2025-07-26",
+      "expiration_date": "2028-07-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 53,
+      "state": "PA",
+      "license_number": "PA-7245519",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-06-19",
+      "expiration_date": "2020-06-18",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 26,
+      "state": "VT",
+      "license_number": "VT-6348842",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2023-11-18",
+      "expiration_date": "2026-11-17",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 90,
+      "state": "CO",
+      "license_number": "CO-2182288",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-06-04",
+      "expiration_date": "2018-06-04",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 76,
+      "state": "DE",
+      "license_number": "DE-4039738",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-09-10",
+      "expiration_date": "2025-09-10",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 41,
+      "state": "TN",
+      "license_number": "TN-2153456",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2020-08-28",
+      "expiration_date": "2023-08-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 87,
+      "state": "TN",
+      "license_number": "TN-8876559",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2018-09-16",
+      "expiration_date": "2019-09-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "MD",
+      "license_number": "MD-2016988",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2019-07-09",
+      "expiration_date": "2022-07-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 95,
+      "state": "WA",
+      "license_number": "WA-4209409",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-09-20",
+      "expiration_date": "2022-09-20",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 1,
+      "state": "OH",
+      "license_number": "OH-5088921",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2024-06-02",
+      "expiration_date": "2027-06-02",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 12,
+      "state": "MA",
+      "license_number": "MA-9113844",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2019-03-08",
+      "expiration_date": "2021-03-07",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 29,
+      "state": "CT",
+      "license_number": "CT-2091706",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2022-05-22",
+      "expiration_date": "2023-05-22",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 43,
+      "state": "MO",
+      "license_number": "MO-6566889",
+      "license_type": "DO",
+      "status": "pending",
+      "issue_date": "2020-04-05",
+      "expiration_date": "2021-04-05",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 88,
+      "state": "SD",
+      "license_number": "SD-5104569",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2016-02-11",
+      "expiration_date": "2017-02-10",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 68,
+      "state": "TX",
+      "license_number": "TX-1969790",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2021-09-24",
+      "expiration_date": "2024-09-23",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 2,
+      "state": "GA",
+      "license_number": "GA-9031179",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2020-10-30",
+      "expiration_date": "2023-10-30",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 68,
+      "state": "UT",
+      "license_number": "UT-6121164",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2019-11-19",
+      "expiration_date": "2020-11-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 32,
+      "state": "PA",
+      "license_number": "PA-2483411",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2023-01-17",
+      "expiration_date": "2026-01-16",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 80,
+      "state": "LA",
+      "license_number": "LA-9494614",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2020-02-08",
+      "expiration_date": "2022-02-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 72,
+      "state": "WY",
+      "license_number": "WY-6998114",
+      "license_type": "MD",
+      "status": "suspended",
+      "issue_date": "2017-07-07",
+      "expiration_date": "2019-07-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 84,
+      "state": "OK",
+      "license_number": "OK-5902522",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2021-09-02",
+      "expiration_date": "2023-09-02",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 70,
+      "state": "NV",
+      "license_number": "NV-3055406",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2017-09-20",
+      "expiration_date": "2019-09-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 94,
+      "state": "NE",
+      "license_number": "NE-4006132",
+      "license_type": "DO",
+      "status": "suspended",
+      "issue_date": "2020-04-01",
+      "expiration_date": "2021-04-01",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 88,
+      "state": "OK",
+      "license_number": "OK-5675203",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-04-18",
+      "expiration_date": "2022-04-17",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 41,
+      "state": "MS",
+      "license_number": "MS-1278127",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2022-03-27",
+      "expiration_date": "2024-03-26",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 48,
+      "state": "KY",
+      "license_number": "KY-3468314",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2022-11-21",
+      "expiration_date": "2024-11-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 10,
+      "state": "AR",
+      "license_number": "AR-4666646",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-07-11",
+      "expiration_date": "2020-07-10",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 94,
+      "state": "NC",
+      "license_number": "NC-4659276",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-09-13",
+      "expiration_date": "2023-09-13",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 93,
+      "state": "MT",
+      "license_number": "MT-9401360",
+      "license_type": "DO",
+      "status": "expired",
+      "issue_date": "2020-04-25",
+      "expiration_date": "2021-04-25",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 18,
+      "state": "NH",
+      "license_number": "NH-8647424",
+      "license_type": "APRN Collaborator",
+      "status": "inactive",
+      "issue_date": "2016-06-21",
+      "expiration_date": "2018-06-21",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 57,
+      "state": "NJ",
+      "license_number": "NJ-4507001",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2018-07-01",
+      "expiration_date": "2019-07-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 43,
+      "state": "NJ",
+      "license_number": "NJ-4735627",
+      "license_type": "Telemedicine Limited",
+      "status": "expired",
+      "issue_date": "2020-11-05",
+      "expiration_date": "2021-11-05",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 2,
+      "state": "AK",
+      "license_number": "AK-8586704",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2018-10-29",
+      "expiration_date": "2020-10-28",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 77,
+      "state": "OK",
+      "license_number": "OK-6962735",
+      "license_type": "APRN Collaborator",
+      "status": "expired",
+      "issue_date": "2023-10-19",
+      "expiration_date": "2024-10-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 11,
+      "state": "NC",
+      "license_number": "NC-5939674",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2016-10-08",
+      "expiration_date": "2017-10-08",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 34,
+      "state": "RI",
+      "license_number": "RI-7146704",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2022-04-26",
+      "expiration_date": "2025-04-25",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 41,
+      "state": "WA",
+      "license_number": "WA-8033656",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2019-05-30",
+      "expiration_date": "2022-05-29",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 37,
+      "state": "WV",
+      "license_number": "WV-9375573",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2017-08-22",
+      "expiration_date": "2020-08-21",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 40,
+      "state": "HI",
+      "license_number": "HI-3100883",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2017-02-18",
+      "expiration_date": "2019-02-18",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 26,
+      "state": "SC",
+      "license_number": "SC-5597701",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2020-03-25",
+      "expiration_date": "2022-03-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 96,
+      "state": "OK",
+      "license_number": "OK-1157850",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2022-09-09",
+      "expiration_date": "2023-09-09",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 99,
+      "state": "CT",
+      "license_number": "CT-2411407",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2020-02-05",
+      "expiration_date": "2021-02-04",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 80,
+      "state": "ID",
+      "license_number": "ID-4875191",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2021-03-08",
+      "expiration_date": "2024-03-07",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 70,
+      "state": "MA",
+      "license_number": "MA-3104153",
+      "license_type": "Telemedicine Limited",
+      "status": "suspended",
+      "issue_date": "2018-03-01",
+      "expiration_date": "2019-03-01",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Pediatrics",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 59,
+      "state": "NV",
+      "license_number": "NV-9347373",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2020-06-23",
+      "expiration_date": "2023-06-23",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 97,
+      "state": "TN",
+      "license_number": "TN-6185014",
+      "license_type": "Telemedicine Limited",
+      "status": "inactive",
+      "issue_date": "2022-10-08",
+      "expiration_date": "2024-10-07",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 17,
+      "state": "WA",
+      "license_number": "WA-7420649",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2023-07-19",
+      "expiration_date": "2026-07-18",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 10,
+      "state": "AR",
+      "license_number": "AR-5862007",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2022-09-01",
+      "expiration_date": "2025-08-31",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 64,
+      "state": "OH",
+      "license_number": "OH-4103190",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2024-06-27",
+      "expiration_date": "2027-06-27",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "GA",
+      "license_number": "GA-8532884",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2022-08-01",
+      "expiration_date": "2024-07-31",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 65,
+      "state": "WV",
+      "license_number": "WV-7074714",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2018-07-11",
+      "expiration_date": "2020-07-10",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 30,
+      "state": "AR",
+      "license_number": "AR-3888005",
+      "license_type": "DO",
+      "status": "active",
+      "issue_date": "2019-06-25",
+      "expiration_date": "2022-06-24",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 66,
+      "state": "IL",
+      "license_number": "IL-5440847",
+      "license_type": "Telemedicine Limited",
+      "status": "pending",
+      "issue_date": "2022-09-20",
+      "expiration_date": "2023-09-20",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Internal Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 25,
+      "state": "IA",
+      "license_number": "IA-5414464",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2022-11-06",
+      "expiration_date": "2024-11-05",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Surgery",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 59,
+      "state": "CT",
+      "license_number": "CT-6467472",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2024-08-13",
+      "expiration_date": "2025-08-13",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 39,
+      "state": "MO",
+      "license_number": "MO-3710195",
+      "license_type": "MD",
+      "status": "active",
+      "issue_date": "2021-09-26",
+      "expiration_date": "2024-09-25",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Emergency Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 6,
+      "state": "NC",
+      "license_number": "NC-7923313",
+      "license_type": "APRN Collaborator",
+      "status": "suspended",
+      "issue_date": "2022-02-03",
+      "expiration_date": "2025-02-02",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": false,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 94,
+      "state": "WY",
+      "license_number": "WY-6455192",
+      "license_type": "Telemedicine Limited",
+      "status": "active",
+      "issue_date": "2021-12-23",
+      "expiration_date": "2023-12-23",
+      "is_primary": false,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Psychiatry",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    },
+    {
+      "user_id": 51,
+      "state": "TX",
+      "license_number": "TX-5245311",
+      "license_type": "APRN Collaborator",
+      "status": "active",
+      "issue_date": "2017-06-27",
+      "expiration_date": "2019-06-27",
+      "is_primary": true,
+      "metadata": {
+        "board_certified": true,
+        "specialty": "Family Medicine",
+        "note": "FAKE DATA - FOR TESTING ONLY"
+      }
+    }
+  ],
+  "metadata": {
+    "total_count": 200,
+    "generated_at": "1993-08-16T06:38:33.158256",
+    "note": "FAKE DATA - FOR TESTING ONLY"
+  }
+}

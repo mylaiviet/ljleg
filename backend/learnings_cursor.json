@@ -1,0 +1,917 @@
+{
+  "metadata": {
+    "agent_name": "cursor_ai",
+    "timestamp": "2025-11-06T04:37:51.250244",
+    "total_documents": 15,
+    "successful_parses": 14,
+    "failed_parses": 1
+  },
+  "learnings": [
+    {
+      "filename": "20251029_DEA-Reg-Receipt_W25158913C_20251029-171419164.pdf",
+      "timestamp": "2025-11-06T04:17:37.781883",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 357278,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "dea"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "This appears to be an application form for registration under the Controlled Substances Act rather than a CME certificate or transcript.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": false,
+          "has_certificate_number": false,
+          "fields_present": [
+            "activity_type",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'dea' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "20251030_DEA-Cert-223_FN6220975_20251104-032418553.pdf",
+      "timestamp": "2025-11-06T04:17:46.002666",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 2920564,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "dea"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "This appears to be a controlled substance registration certificate from the DEA, not a typical CME certificate. The category field contains schedules for controlled substances.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 0.0,
+          "completion_date": 1.0,
+          "activity_type": 0.0,
+          "category": 1.0,
+          "provider": 0.0
+        },
+        "parsed_data_summary": {
+          "title": "PRACTITIONER",
+          "provider": null,
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "title",
+            "completion_date",
+            "category",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'dea' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "20251030_DEA-Cert-223_FN6220975_20251105-060535469.pdf",
+      "timestamp": "2025-11-06T04:17:54.845746",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 2920564,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.8,
+        "document_type": "controlled_substance"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a controlled substance registration certificate issued by the United States Department of Justice Drug Enforcement Administration, not a CME certificate. The 'Issue Date' field is interpreted as the completion date, and the 'Business Activity' field is mapped to the activity type.",
+        "field_confidence": {
+          "title": 0.6,
+          "credits": 0.6,
+          "completion_date": 0.9,
+          "activity_type": 0.9,
+          "category": 0.6,
+          "provider": 0.7
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "completion_date",
+            "activity_type",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: title, credits, category",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'controlled_substance' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "ABIM IM.png",
+      "timestamp": "2025-11-06T04:18:03.538601",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 1678678,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "board_certification"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a certification from The American Board of Internal Medicine for the specialty of Internal Medicine.",
+        "field_confidence": {
+          "title": 0.8,
+          "credits": 0.7,
+          "completion_date": 0.7,
+          "activity_type": 1.0,
+          "category": 0.8,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "The American Board of Internal Medicine",
+          "credits": null,
+          "has_completion_date": false,
+          "has_certificate_number": true,
+          "fields_present": [
+            "activity_type",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'board_certification' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "BNDD.pdf",
+      "timestamp": "2025-11-06T04:18:12.333143",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 241677,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.7,
+        "document_type": "dea"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "This appears to be a registration/license document for controlled substances, not a CME certificate. The 'activity_type' is mapped from the 'Description' field, and the 'category' is mapped from the 'Drug Schedules' field.",
+        "field_confidence": {
+          "title": 0.2,
+          "credits": 0.2,
+          "completion_date": 0.9,
+          "activity_type": 0.8,
+          "category": 0.9,
+          "provider": 0.2
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "completion_date",
+            "activity_type",
+            "category",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: title, credits, provider",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'dea' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Continuing Medical Education (CME) _ ACP Online.pdf",
+      "timestamp": "2025-11-06T04:18:21.251911",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 191575,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 1.0,
+        "document_type": "cme"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Inferred activity_type as 'Online Course' based on the title containing 'Module'. Used provider name 'American College of Physicians' based on the ACP acronym in the header.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 0.8,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "ACP Pain Management Module 7: Opioid Use Disorder",
+          "provider": "American College of Physicians",
+          "credits": 5.0,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "credits",
+            "completion_date",
+            "activity_type",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Fellowship Cert.png",
+      "timestamp": "2025-11-06T04:18:33.977786",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 1326985,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "training"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Completion date was extracted from the text 'for a period of 12 months ending on the 31st day of October, 2021'. The activity type is Fellowship in Geriatric Medicine. The provider is the University of Missouri-Kansas City School of Medicine.",
+        "field_confidence": {
+          "title": 0.6,
+          "credits": 0.6,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 0.6,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "University of Missouri-Kansas City School of Medicine",
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "completion_date",
+            "activity_type",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: title, credits, category",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'training' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Geriatric Board.png",
+      "timestamp": "2025-11-06T04:18:42.131729",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 4108193,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "board_certification"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a certification credential from The American Board of Internal Medicine certifying Tricia H. Nguyen as a Diplomate in Geriatric Medicine. The activity type is inferred from the certification title.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "The American Board of Internal Medicine",
+          "credits": null,
+          "has_completion_date": false,
+          "has_certificate_number": true,
+          "fields_present": [
+            "activity_type",
+            "provider",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'board_certification' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Medical School.png",
+      "timestamp": "2025-11-06T04:18:52.339280",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 1247525,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "training"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a degree completion certificate from the University of Missouri, so the 'completion_date' is interpreted as the degree conferral date.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "University of Missouri",
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "completion_date",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'training' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Missouri Medical License.png",
+      "timestamp": "2025-11-06T04:19:00.025888",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 197031,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "license"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Detected 'ORIGINAL ISSUE DATE' as completion_date based on context of medical licensing.",
+        "field_confidence": {
+          "title": 0.0,
+          "credits": 0.1,
+          "completion_date": 1.0,
+          "activity_type": 0.1,
+          "category": 0.1,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "Missouri Division of Professional Registration",
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "completion_date",
+            "provider",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "low_field_confidence",
+            "description": "Low confidence on fields: credits, activity_type, category",
+            "impact": "Data may be inaccurate",
+            "suggested_fix": "Review AI extraction for these field types"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'license' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Nguyen certificate UTHSC.pdf",
+      "timestamp": "2025-11-06T04:19:08.494721",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 54127,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "training"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a certificate of completion for a residency program in Medicine and Pediatrics at the University of Tennessee Health Science Center from June 23, 1996 to June 30, 2000.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": "Resident in Medicine and Pediatrics",
+          "provider": "The University of Tennessee Health Science Center",
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "title",
+            "completion_date",
+            "provider",
+            "state",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'training' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Residency and Internship.png",
+      "timestamp": "2025-11-06T04:19:16.802117",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 2562045,
+        "type": ".png"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.9,
+        "document_type": "training"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "The document appears to be a residency certificate, so 'Resident in Medicine and Pediatrics' is mapped to activity_type. The completion date is explicitly stated.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 0.8,
+          "completion_date": 1.0,
+          "activity_type": 0.9,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": "The University of Tennessee Health Science Center",
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": false,
+          "fields_present": [
+            "completion_date",
+            "activity_type",
+            "provider",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'training' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "THE UNIVERSITY OF TENNESSEE.pdf",
+      "timestamp": "2025-11-06T04:19:25.726100",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 7703493,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": false,
+        "confidence_score": null,
+        "document_type": null
+      },
+      "error_info": {
+        "type": "parsing_failed",
+        "message": "Validation error: AWS Bedrock error: messages.0.content.0.image.source.base64: image exceeds 5 MB maximum: 11084360 bytes > 5242880 bytes"
+      },
+      "ai_analysis": {
+        "reasoning": null,
+        "field_confidence": null,
+        "parsed_data_summary": null
+      },
+      "learnings": {
+        "edge_cases": [],
+        "data_quality_issues": [],
+        "parsing_challenges": [
+          {
+            "type": "image_size_limit",
+            "description": "Image exceeds AWS Bedrock 5MB limit",
+            "root_cause": "Large image from phone/screenshot",
+            "current_fix": "Compress images before sending to LLM",
+            "improvement_needed": "Already implemented"
+          }
+        ],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Trica Nguyen Photo.jpeg",
+      "timestamp": "2025-11-06T04:37:38.933557",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 23012,
+        "type": ".jpeg"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.2,
+        "document_type": "other"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "Image does not contain any text describing CME details, only a headshot photo.",
+        "field_confidence": {
+          "title": 0.0,
+          "credits": 0.0,
+          "completion_date": 0.0,
+          "activity_type": 0.0,
+          "category": 0.0,
+          "provider": 0.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": false,
+          "has_certificate_number": false,
+          "fields_present": [
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "sparse_optional_fields",
+            "description": "Multiple optional fields missing: category, state, certificate_number",
+            "impact": "Reduced data richness",
+            "suggested_fix": "Enhance AI prompt to extract optional fields"
+          },
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'other' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    },
+    {
+      "filename": "Tricia Drivers License Mo exp 2031.pdf",
+      "timestamp": "2025-11-06T04:37:46.134888",
+      "agent_name": "cursor_ai",
+      "file_metadata": {
+        "size_bytes": 148210,
+        "type": ".pdf"
+      },
+      "parsing_result": {
+        "success": true,
+        "confidence_score": 0.95,
+        "document_type": "license"
+      },
+      "error_info": null,
+      "ai_analysis": {
+        "reasoning": "This appears to be a driver's license from Missouri, not a CME certificate or transcript. But I have extracted the relevant date and ID fields.",
+        "field_confidence": {
+          "title": 1.0,
+          "credits": 1.0,
+          "completion_date": 1.0,
+          "activity_type": 1.0,
+          "category": 1.0,
+          "provider": 1.0
+        },
+        "parsed_data_summary": {
+          "title": null,
+          "provider": null,
+          "credits": null,
+          "has_completion_date": true,
+          "has_certificate_number": true,
+          "fields_present": [
+            "completion_date",
+            "state",
+            "certificate_number",
+            "metadata",
+            "confidence_score",
+            "field_confidence"
+          ]
+        }
+      },
+      "learnings": {
+        "edge_cases": [
+          {
+            "type": "document_type_mismatch",
+            "description": "Document type is 'license' but parsed as CME",
+            "impact": "Wrong schema used",
+            "suggested_fix": "Pre-classify document type before parsing"
+          }
+        ],
+        "data_quality_issues": [
+          {
+            "field": "provider",
+            "issue": "Provider missing or generic",
+            "suggested_fix": "Extract from issuing organization"
+          }
+        ],
+        "parsing_challenges": [],
+        "suggested_improvements": []
+      }
+    }
+  ]
+}

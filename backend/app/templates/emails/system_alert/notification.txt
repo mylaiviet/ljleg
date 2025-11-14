@@ -1,0 +1,18 @@
+Hi {{ first_name }},
+
+{{ alert_title|upper }}
+{% for _ in alert_title %}={% endfor %}
+
+{{ alert_message }}
+
+{% if alert_action_url and alert_action_text %}
+{{ alert_action_text }}: {{ alert_action_url }}
+{% endif %}
+
+We appreciate your patience and understanding. If you have any questions or concerns, please don't hesitate to reach out to our support team.
+
+Need help? Contact our support team at {{ support_url }}
+
+---
+CredentialMate - Professional License & Credential Management
+© {{ current_year }} CredentialMate. All rights reserved.

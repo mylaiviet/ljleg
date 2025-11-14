@@ -1,0 +1,44 @@
+Hi {{ first_name }},
+
+YOUR WEEKLY CREDENTIALMATE SUMMARY
+===================================
+{{ summary_period }}
+
+{% if licenses_expiring_count > 0 %}
+LICENSES EXPIRING SOON ({{ licenses_expiring_count }})
+==============================
+{% for license in licenses_expiring %}
+• {{ license.type }} ({{ license.state }}) - {{ license.days_remaining }} days remaining
+{% endfor %}
+
+{% endif %}
+CME PROGRESS
+============
+{{ cme_hours_completed }} of {{ cme_hours_required }} hours completed ({{ cme_progress_percent }}%)
+
+{% if cme_progress_percent < 50 %}You're {{ 100 - cme_progress_percent }}% away from your goal. Keep it up!
+{% endif %}
+
+COMPLIANCE STATUS
+=================
+{% if compliance_status == 'Compliant' %}✓ Compliant
+Great job! You're meeting all compliance requirements.
+{% elif compliance_status == 'At Risk' %}⚠️ At Risk
+Some items need attention to maintain compliance.
+{% else %}✗ Non-Compliant
+Urgent action required to restore compliance.
+{% endif %}
+
+{% if pending_tasks_count > 0 %}
+PENDING TASKS
+=============
+You have {{ pending_tasks_count }} pending tasks that need your attention.
+
+{% endif %}
+View your dashboard: {{ dashboard_url }}
+
+Need help? Contact our support team at {{ support_url }}
+
+---
+CredentialMate - Professional License & Credential Management
+© {{ current_year }} CredentialMate. All rights reserved.

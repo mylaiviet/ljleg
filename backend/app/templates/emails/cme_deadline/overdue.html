@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}CRITICAL: CME Requirements Past Due{% endblock %}
+
+{% block content %}
+<p class="greeting">URGENT: {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 700; font-size: 16px; color: #dc2626;">🚨 CME REQUIREMENTS PAST DUE</p>
+        <p style="margin: 12px 0 0 0;"><strong>Original Deadline:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Days Overdue:</strong> {{ days_overdue|default('N/A') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Outstanding Hours:</strong> {{ cme_hours_required - cme_hours_completed }}</p>
+    </div>
+
+    <p style="font-weight: 600; color: #dc2626;">
+        Your CME requirements are now OVERDUE. This may result in:
+    </p>
+
+    <ul style="color: #dc2626;">
+        <li>Inability to renew your license</li>
+        <li>License suspension or lapse</li>
+        <li>Additional fees or penalties</li>
+        <li>Delayed return to practice</li>
+    </ul>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #dc2626; margin-bottom: 12px;">IMMEDIATE ACTION REQUIRED:</h3>
+    <ul>
+        <li><strong>Complete remaining CME hours immediately</strong></li>
+        <li>Contact your licensing board about late submission</li>
+        <li>Ask about grace periods or penalty waivers</li>
+        <li>Submit all documentation as soon as completed</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ cme_tracker_url|default('https://credentialmate.com/cme') }}" class="button" style="background-color: #dc2626;">
+        Complete CME Now
+    </a>
+</div>
+
+<div class="content-block">
+    <div style="background-color: #dc2626; color: white; padding: 16px; border-radius: 4px;">
+        <p style="margin: 0; font-weight: 700; color: white;">URGENT ASSISTANCE AVAILABLE</p>
+        <p style="margin: 8px 0 0 0; color: white;">Contact support immediately at {{ support_phone|phone_format }}</p>
+    </div>
+</div>
+{% endblock %}

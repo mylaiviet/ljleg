@@ -1,0 +1,148 @@
+# Example: Python FastAPI + Next.js Application
+# Modern full-stack with FastAPI backend and Next.js frontend
+
+project:
+  name: "credentialmate"
+  production_url: "https://credentialmate.com"
+
+  ports:
+    backend: 8001  # Non-standard to avoid conflicts
+    frontend: 3001
+
+  infrastructure:
+    provider: "aws"
+    region: "us-east-1"
+
+images:
+  backend:
+    enabled: true
+    name: "credentialmate-backend"
+    dockerfile: "backend/Dockerfile"
+    context: "backend/"
+    base_image: "python:3.11-slim"
+    port: 8000  # Container port (mapped to 8001 on host)
+
+    build_args:
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"
+      - name: "GIT_COMMIT"
+        value: "{{ git_commit }}"
+      - name: "GIT_BRANCH"
+        value: "{{ git_branch }}"
+
+    health_check:
+      enabled: true
+      endpoint: "/health"
+      interval: 30
+      timeout: 10
+      retries: 3
+
+    required_env_vars:
+      - DATABASE_URL
+      - SECRET_KEY
+
+    optional_env_vars:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_REGION
+      - S3_BUCKET_NAME
+
+  frontend:
+    enabled: true
+    name: "credentialmate-frontend"
+    dockerfile: "frontend/Dockerfile.prod"
+    context: "frontend/"
+    base_image: "node:18-alpine"
+    port: 3000  # Container port (mapped to 3001 on host)
+
+    build_args:
+      - name: "NEXT_PUBLIC_API_URL"
+        value: "{{ production_url }}/api"
+      - name: "BUILD_DATE"
+        value: "{{ timestamp }}"
+      - name: "GIT_COMMIT"
+        value: "{{ git_commit }}"
+
+    health_check:
+      enabled: false
+
+validation:
+  required_files:
+    - "backend/Dockerfile"
+    - "frontend/Dockerfile.prod"
+    - "docker-compose.prod.yml"
+    - "backend/requirements.txt"
+    - "frontend/package.json"
+
+  dockerignore_must_exclude:
+    - ".env"
+    - ".env.local"
+    - "__pycache__"
+    - "node_modules"
+    - ".venv"
+    - "uploads/"
+
+  production_forbidden_patterns:
+    - "localhost:8000"
+    - "localhost:8001"
+    - "localhost:3000"
+    - "127.0.0.1"
+    - "http://localhost"
+
+  min_disk_space_gb: 5
+  min_docker_version: "20.10.0"
+
+build:
+  tags:
+    - "latest"
+    - "{{ timestamp }}"
+    - "{{ git_commit }}"
+
+  options:
+    pull: true
+    compress: true
+
+  post_build:
+    verify_image: true
+    generate_report: true
+
+deployment:
+  backup:
+    enabled: true
+    tag_prefix: "backup-"
+    keep_last_n: 5
+
+  environments:
+    local:
+      api_url: "http://localhost:8000"
+
+    production:
+      api_url: "{{ production_url }}/api"
+      require_approval: true
+
+monitoring:
+  enabled: true
+
+  health_endpoints:
+    - name: "Backend Health"
+      url: "{{ production_url }}/api/health"
+      expected_status: 200
+      expected_body: '{"status":"healthy"}'
+
+    - name: "Frontend Health"
+      url: "{{ production_url }}/"
+      expected_status: 200
+
+documentation:
+  auto_generate:
+    enabled: true
+    output_dir: "docs/"
+
+    templates:
+      - name: "Docker Rebuild Checklist"
+        template: "templates/CHECKLIST_TEMPLATE.md"
+        output: "docs/checklists/DOCKER_REBUILD_CHECKLIST.md"
+
+      - name: "Production Deployment Runbook"
+        template: "templates/RUNBOOK_TEMPLATE.md"
+        output: "docs/runbooks/PRODUCTION_DEPLOYMENT.md"

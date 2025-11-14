@@ -1,0 +1,181 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Admin Service (Extended)
+  description: Multi-provider administration and dashboard API
+  version: 1.0.0
+  x-owner: Agent 2 (Backend)
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(5)(ii)(C) - Admin Oversight
+    - SOC 2 CC6.1 - Logical Access Controls
+
+paths:
+  /admin/providers:
+    get:
+      summary: List Providers
+      operationId: listProviders
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: skip
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+            maximum: 1000
+        - name: role_filter
+          in: query
+          schema:
+            type: string
+            enum: [provider, admin, delegate]
+        - name: active_only
+          in: query
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Providers list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: {type: integer}
+                  skip: {type: integer}
+                  limit: {type: integer}
+                  providers: {type: array, items: {type: object}}
+        '403':
+          description: Forbidden - must have ADMIN or DELEGATE role
+
+  /admin/compliance/overview:
+    get:
+      summary: Get Compliance Overview
+      operationId: getComplianceOverview
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Compliance overview
+
+  /admin/providers/{provider_id}/compliance:
+    get:
+      summary: Get Provider Compliance Details
+      operationId: getProviderComplianceDetails
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: provider_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Provider compliance details
+        '403':
+          description: Forbidden
+        '404':
+          description: Provider not found
+
+  /admin/email-templates/list:
+    get:
+      summary: List Email Templates
+      operationId: listEmailTemplates
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of available templates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  templates: {type: array, items: {type: string}}
+                  count: {type: integer}
+
+  /admin/email-templates/preview/{template_id}:
+    get:
+      summary: Preview Email Template
+      operationId: previewEmailTemplate
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: template_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: HTML preview
+          content:
+            text/html: {}
+        '404':
+          description: Template not found
+
+  /admin/dashboard/providers:
+    get:
+      summary: Get Dashboard Providers
+      operationId: getDashboardProviders
+      tags: [Admin Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Provider metrics
+
+  /admin/dashboard/licenses:
+    get:
+      summary: Get Dashboard Licenses
+      operationId: getDashboardLicenses
+      tags: [Admin Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: License statistics by state
+
+  /admin/dashboard/cme:
+    get:
+      summary: Get Dashboard CME
+      operationId: getDashboardCME
+      tags: [Admin Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CME compliance by state
+
+  /admin/dashboard/documents:
+    get:
+      summary: Get Dashboard Documents
+      operationId: getDashboardDocuments
+      tags: [Admin Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Documents by status
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  stability: stable

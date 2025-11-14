@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Urgent: CME Requirements Due in 30 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="warning-box">
+        <p style="margin: 0; font-weight: 600;">⚠️ CME deadline approaching!</p>
+        <p style="margin: 8px 0 0 0;"><strong>Deadline:</strong> {{ expiration_date|date_format('%B %d, %Y') }} (30 days)</p>
+        <p style="margin: 8px 0 0 0;"><strong>Hours Still Needed:</strong> {{ cme_hours_required - cme_hours_completed }} of {{ cme_hours_required }}</p>
+    </div>
+
+    <p>You have <strong>one month</strong> to complete your CME requirements. Incomplete CME credits may delay or prevent your license renewal.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Immediate Actions:</h3>
+    <ul>
+        <li><strong>Complete {{ cme_hours_required - cme_hours_completed }} hours immediately</strong></li>
+        <li>Prioritize quick online courses if available</li>
+        <li>Submit all certificates to your licensing board</li>
+        <li>Verify completion with your board before the deadline</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ cme_tracker_url|default('https://credentialmate.com/cme') }}" class="button">
+        Find CME Courses Now
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; color: #6b7280;">
+        <strong>Reminder:</strong> License renewal cannot proceed without completed CME requirements.
+    </p>
+</div>
+{% endblock %}

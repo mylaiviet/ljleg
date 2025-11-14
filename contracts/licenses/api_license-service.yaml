@@ -1,0 +1,382 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate License Service
+  description: Professional license management and tracking API
+  version: 1.1.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: license_service
+  x-compliance:
+    - HIPAA 45 CFR 164.312(b)
+    - SOC 2 CC7.2
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /licenses:
+    post:
+      summary: Create new license
+      operationId: createLicense
+      description: Register a new professional license for the user
+      tags:
+        - Licenses
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - state
+                - license_number
+                - license_type
+                - issue_date
+                - expiration_date
+              properties:
+                state:
+                  type: string
+                  pattern: '^[A-Z]{2}$'
+                  description: US state code (e.g., CA, NY)
+                license_number:
+                  type: string
+                  minLength: 1
+                  maxLength: 50
+                license_type:
+                  type: string
+                  enum:
+                    - MD
+                    - DO
+                    - RN
+                    - PA
+                issue_date:
+                  type: string
+                  format: date
+                expiration_date:
+                  type: string
+                  format: date
+                renewal_cycle_months:
+                  type: integer
+                  minimum: 1
+                  description: License renewal cycle in months
+                metadata:
+                  type: object
+                  description: Additional license metadata
+      responses:
+        '201':
+          description: License created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/License'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: User already has license in this state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    get:
+      summary: List user licenses
+      operationId: listLicenses
+      description: Retrieve all licenses for authenticated user
+      tags:
+        - Licenses
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state
+          in: query
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+          description: Filter by state code
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - ACTIVE
+              - EXPIRED
+              - INACTIVE
+              - SUSPENDED
+          description: Filter by license status
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of licenses retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  licenses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/License'
+                  total_count:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /licenses/{license_id}:
+    get:
+      summary: Get license details
+      operationId: getLicense
+      description: Retrieve details for a specific license
+      tags:
+        - Licenses
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: License retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/License'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      summary: Update license
+      operationId: updateLicense
+      description: Update existing license information
+      tags:
+        - Licenses
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                license_number:
+                  type: string
+                  minLength: 1
+                license_type:
+                  type: string
+                status:
+                  type: string
+                  enum:
+                    - ACTIVE
+                    - EXPIRED
+                    - INACTIVE
+                    - SUSPENDED
+                expiration_date:
+                  type: string
+                  format: date
+                metadata:
+                  type: object
+      responses:
+        '200':
+          description: License updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/License'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      summary: Delete license
+      operationId: deleteLicense
+      description: Remove a license from user's portfolio
+      tags:
+        - Licenses
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: License deleted successfully
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    License:
+      type: object
+      description: Professional license record
+      required:
+        - id
+        - user_id
+        - state
+        - license_number
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        state:
+          type: string
+          pattern: '^[A-Z]{2}$'
+        license_number:
+          type: string
+        license_type:
+          type: string
+          enum:
+            - MD
+            - DO
+            - RN
+            - PA
+        status:
+          type: string
+          enum:
+            - ACTIVE
+            - EXPIRED
+            - INACTIVE
+            - SUSPENDED
+        issue_date:
+          type: string
+          format: date
+        expiration_date:
+          type: string
+          format: date
+        renewal_cycle_months:
+          type: integer
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+        - timestamp
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-compliance-controls:
+  HIPAA-002:
+    description: License audit logging - all CRUD operations logged
+    implementation: AuditLoggingMiddleware captures user, action, timestamp
+  HIPAA-012:
+    description: Data integrity - license records immutable with change tracking
+    implementation: ChangeEvent model tracks all mutations
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable

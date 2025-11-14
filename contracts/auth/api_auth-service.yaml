@@ -1,0 +1,346 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Auth Service
+  description: User authentication and token management API
+  version: 1.0.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: auth_service
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(5)(ii)(D)
+    - SOC 2 CC6.6
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /auth/register:
+    post:
+      summary: Register new user
+      operationId: registerUser
+      description: Create a new user account with email and password
+      tags:
+        - Authentication
+      x-auth-required: false
+      x-rate-limit: 3/hour
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+                - first_name
+                - last_name
+              properties:
+                email:
+                  type: string
+                  format: email
+                  description: User email address
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                  pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$'
+                  description: Password (min 8 chars, uppercase, lowercase, digit)
+                first_name:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                last_name:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: string
+                    format: uuid
+                  email:
+                    type: string
+                  created_at:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/login:
+    post:
+      summary: Authenticate user
+      operationId: loginUser
+      description: Authenticate with email/password and receive JWT tokens
+      tags:
+        - Authentication
+      x-auth-required: false
+      x-rate-limit: 5/15min
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Login successful
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                example: access_token=abcdef123456; HttpOnly; Secure; SameSite=Strict
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    enum:
+                      - bearer
+                  expires_in:
+                    type: integer
+                    description: Token expiration in seconds
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      operationId: refreshToken
+      description: Use refresh token to obtain new access token
+      tags:
+        - Authentication
+      x-auth-required: true
+      x-rate-limit: 10/min
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                  expires_in:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/me:
+    get:
+      summary: Get current user profile
+      operationId: getCurrentUser
+      description: Retrieve authenticated user's profile information
+      tags:
+        - Authentication
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/logout:
+    post:
+      summary: Logout user
+      operationId: logoutUser
+      description: Invalidate tokens and end session
+      tags:
+        - Authentication
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/health:
+    get:
+      summary: Health check
+      operationId: authHealthCheck
+      description: Check if auth service is operational
+      tags:
+        - System
+      x-auth-required: false
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - healthy
+                      - degraded
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    UserProfile:
+      type: object
+      description: Authenticated user profile
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+        last_name:
+          type: string
+        role:
+          type: string
+          enum:
+            - PROVIDER
+            - ADMIN
+            - DELEGATE
+        is_active:
+          type: boolean
+        is_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        last_login:
+          type: string
+          format: date-time
+          nullable: true
+
+    ErrorResponse:
+      type: object
+      description: Standard error response
+      required:
+        - error
+        - message
+        - timestamp
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+          description: Unique request identifier for audit logging
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Authentication required or failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Conflict:
+      description: Resource already exists
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    TooManyRequests:
+      description: Rate limit exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token in Authorization header
+
+x-compliance-controls:
+  HIPAA-008:
+    description: XSS Protection via httpOnly cookies
+    implementation: Set-Cookie headers with HttpOnly and SameSite=Strict
+  HIPAA-015:
+    description: Strong password requirements
+    implementation: Password policy with length, uppercase, lowercase, digit
+  HIPAA-005:
+    description: Token revocation on logout
+    implementation: Token added to blacklist on logout endpoint
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable

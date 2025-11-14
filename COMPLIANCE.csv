@@ -1,0 +1,5 @@
+Tracker_ID,Compliance_Type,Requirement,Implementation,Status,Evidence
+TRK-7A039A58,HIPAA,45 CFR 164.312(b) - Audit Controls,AuditLoggingMiddleware + API Registry tracking,Implemented,"contracts/*/api_*.yaml, GOVERNANCE/API_REGISTRY.csv"
+TRK-7A039A58,HIPAA,45 CFR 164.308(a)(1)(ii)(D) - Activity Review,Prometheus metrics + audit logging,Implemented,"api_governance_phase_prompts.md, contracts/*/api_*.yaml"
+TRK-7A039A58,SOC 2,CC6.6 - Change Management,Pre-commit enforcement + contract validation,Implemented,".pre-commit-config.yaml, scripts/api_*.py"
+TRK-7A039A58,SOC 2,CC7.2 - Monitoring & Observability,Prometheus metrics + governance scripts,Implemented,"observability/api_census.json, scripts/api_*.py"

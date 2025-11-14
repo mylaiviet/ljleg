@@ -1,0 +1,16 @@
+endpoint: activities
+method: GET
+path: /api/activities
+description: CME activities management and tracking API
+auth_required: true
+auth_dependency: bearerAuth
+request_schema: None
+response_schema: application/json
+owner: Activities
+version: 1.0.0
+last_updated: '2025-11-12T19:14:42.930520'
+security: JWT
+status: Documented
+compliance_tags:
+- HIPAA
+- SOC2

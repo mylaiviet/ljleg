@@ -1,0 +1,44 @@
+Component_File,Line_Number,HTTP_Method,API_Endpoint,Component_Function,Purpose,Has_Error_Handling,Response_Type
+hooks/use-compliance.ts,22,GET,/api/compliance/status,useComplianceStatus,Fetch compliance status data,yes,JSON
+hooks/use-compliance.ts,39,GET,/api/compliance/gap-analysis,useGapAnalysis,Fetch gap analysis data,yes,JSON
+hooks/use-compliance.ts,57,GET,/api/compliance/reports/summary,useComplianceSummaryReport,Fetch compliance summary report,yes,JSON
+hooks/use-compliance.ts,74,GET,/api/compliance/reports/activities,downloadActivitiesCSV,Download CME activities as CSV file,yes,CSV_BLOB
+hooks/use-documents.ts,38,GET,/api/documents,fetchDocuments,Fetch documents list with pagination,yes,JSON
+hooks/use-documents.ts,45,GET,/api/documents/{documentId},fetchDocument,Fetch single document by ID,yes,JSON
+hooks/use-documents.ts,52,PATCH,/api/documents/{documentId},updateDocument,Update document metadata,yes,JSON
+hooks/use-documents.ts,62,DELETE,/api/documents/{documentId},deleteDocument,Delete document,yes,void
+hooks/use-licenses.ts,71,GET,/api/licenses,fetchLicenses,Fetch licenses list,yes,JSON
+hooks/use-licenses.ts,92,POST,/api/licenses,createLicenseApi,Create new license,yes,JSON
+hooks/use-licenses.ts,122,PUT,/api/licenses/{id},updateLicenseApi,Update license details,yes,JSON
+hooks/use-licenses.ts,139,DELETE,/api/licenses/{id},deleteLicenseApi,Delete license,yes,void
+hooks/use-cme-activities.ts,102,GET,/api/cme-activities,fetchCMEActivities,Fetch CME activities list,yes,JSON
+hooks/use-cme-activities.ts,123,POST,/api/cme-activities,createActivityApi,Create new CME activity,yes,JSON
+hooks/use-cme-activities.ts,153,PUT,/api/cme-activities/{id},updateActivityApi,Update CME activity,yes,JSON
+hooks/use-cme-activities.ts,170,DELETE,/api/cme-activities/{id},deleteActivityApi,Delete CME activity,yes,void
+hooks/use-governance.ts,25,GET,/api/governance,useGovernanceData,Fetch all governance data,yes,JSON
+hooks/use-governance.ts,37,GET,/api/governance/changes,useChanges,Fetch change dashboard markdown,yes,JSON
+hooks/use-governance.ts,49,GET,/api/governance/risks,useRisks,Fetch risk register markdown,yes,JSON
+hooks/use-governance.ts,62,GET,/api/governance/security,useSecurityChecklist,Fetch security checklist markdown,yes,JSON
+hooks/use-governance.ts,75,GET,/api/governance/ownership,useOwnership,Fetch agent ownership configuration,yes,JSON
+hooks/use-governance.ts,88,GET,/api/governance/contracts,useContracts,Fetch API contract versions,yes,JSON
+hooks/use-governance.ts,111,GET,/api/governance/sync-status,useSyncStatus,Fetch sync status and run checker,yes,JSON
+hooks/use-auth.ts,30,POST,/api/auth/register,registerMutation,Register new user account,yes,JSON
+hooks/use-auth.ts,69,POST,/api/auth/login,loginMutation,Authenticate user and get JWT tokens,yes,JSON
+hooks/use-auth.ts,100,GET,/api/auth/me,useAuth (background fetch),Fetch authenticated user profile,yes,JSON
+hooks/use-document-upload.ts,92,POST,/api/upload/parse-document,useDocumentUpload,Parse single document and extract data,yes,JSON
+hooks/use-batch-document-upload.ts,173,POST,/api/upload/parse-document-auto,processDocumentMutation,Auto-detect document type and extract data,yes,JSON
+hooks/use-batch-document-upload.ts (via component),235,POST,/api/upload/save-document,BatchUploadPageContent.onSave,Save parsed document to backend,yes,JSON
+hooks/use-notification-settings.ts,N/A,GET,/api/settings/notifications,useNotificationSettings,Fetch user notification preferences,yes,JSON
+hooks/use-notification-settings.ts,N/A,PUT,/api/settings/notifications,updateNotificationSettings,Update notification preferences,yes,JSON
+app/forgot-password/page.tsx,31,POST,/api/password-reset/request,ForgotPasswordPage.handleSubmit,Request password reset email,yes,JSON
+app/reset-password/page.tsx,43,POST,/api/password-reset/verify,ResetPasswordForm (useEffect),Verify password reset token validity,yes,JSON
+app/reset-password/page.tsx,106,POST,/api/password-reset/reset,ResetPasswordForm.handleSubmit,Submit new password and complete reset,yes,JSON
+components/system/mock-data-banner.tsx,33,GET,/api/system/info,MockDataBanner,Fetch system environment and mock data status,yes,JSON
+hooks/use-admin-dashboard-data.ts,79,GET,/api/admin/dashboard/providers,useAdminDashboardData,Fetch admin provider metrics and portfolio,yes,JSON
+hooks/use-admin-dashboard-data.ts,80,GET,/api/admin/dashboard/licenses,useAdminDashboardData,Fetch admin license distribution and status,yes,JSON
+hooks/use-admin-dashboard-data.ts,81,GET,/api/admin/dashboard/cme,useAdminDashboardData,Fetch admin CME compliance metrics by state,yes,JSON
+hooks/use-admin-dashboard-data.ts,82,GET,/api/admin/dashboard/documents,useAdminDashboardData,Fetch admin document processing status summary,yes,JSON
+hooks/use-provider-dashboard-data.ts,103,GET,/api/provider/dashboard/licenses,useProviderDashboardData,Fetch provider license list with expiration,yes,JSON
+hooks/use-provider-dashboard-data.ts,104,GET,/api/provider/dashboard/cme,useProviderDashboardData,Fetch provider CME activities and progress,yes,JSON
+hooks/use-provider-dashboard-data.ts,105,GET,/api/provider/dashboard/documents,useProviderDashboardData,Fetch provider document upload and status,yes,JSON
+hooks/use-provider-dashboard-data.ts,106,GET,/api/provider/dashboard/deadlines,useProviderDashboardData,Fetch provider upcoming compliance deadlines,yes,JSON

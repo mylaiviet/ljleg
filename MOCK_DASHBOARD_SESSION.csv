@@ -1,0 +1,1 @@
+Session_ID,Start_DateTime,End_DateTime,Session_Type,Agent,Role,Status,Summary,Tasks_Completed,Issues_Logged,Git_Commit_Start,Git_Commit_End,Duration_Minutes,Notes,Duration_sec

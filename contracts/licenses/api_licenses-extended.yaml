@@ -1,0 +1,139 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate Licenses Service
+  description: Professional licenses management API
+  version: 1.0.0
+  x-owner: licenses_service
+  x-compliance:
+    - HIPAA 45 CFR 164.308(a)(5)(ii)(D)
+    - SOC 2 CC6.6
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /licenses/{license_id}:
+    get:
+      summary: Get license details
+      operationId: getLicenseById
+      tags: [Licenses]
+      x-auth-required: true
+      security: [bearerAuth: []]
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: License details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  license_id: {type: string, format: uuid}
+                  provider_id: {type: string, format: uuid}
+                  license_number: {type: string}
+                  state: {type: string}
+                  status: {type: string}
+                  issued_date: {type: string, format: date}
+                  expiry_date: {type: string, format: date}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+    put:
+      summary: Update license
+      operationId: updateLicense
+      tags: [Licenses]
+      x-auth-required: true
+      security: [bearerAuth: []]
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                license_number: {type: string}
+                status: {type: string}
+                expiry_date: {type: string, format: date}
+      responses:
+        '200':
+          description: License updated
+          content:
+            application/json:
+              schema: {type: object}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+    delete:
+      summary: Delete license
+      operationId: deleteLicense
+      tags: [Licenses]
+      x-auth-required: true
+      security: [bearerAuth: []]
+      parameters:
+        - name: license_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '204': {description: License deleted}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error, message, timestamp]
+      properties:
+        error: {type: string}
+        message: {type: string}
+        timestamp: {type: string, format: date-time}
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable

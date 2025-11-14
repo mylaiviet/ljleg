@@ -1,0 +1,33 @@
+Hi {{ first_name }},
+
+SECURITY ALERT
+==============
+{{ security_event }}
+
+We detected activity on your CredentialMate account that we wanted to bring to your attention:
+
+Time: {{ event_timestamp }}
+Location: {{ event_location }}
+IP Address: {{ event_ip }}
+
+Was this you?
+=============
+If you recognize this activity, no action is needed. Your account is secure.
+
+Review your account activity: {{ review_url }}
+
+THIS WASN'T YOU?
+================
+If you don't recognize this activity, take action immediately:
+
+• Change your password right away
+• Review your account activity
+• Contact our support team
+
+We take your security seriously and want to keep your account protected.
+
+Need help? Contact our support team at {{ support_url }}
+
+---
+CredentialMate - Professional License & Credential Management
+© {{ current_year }} CredentialMate. All rights reserved.

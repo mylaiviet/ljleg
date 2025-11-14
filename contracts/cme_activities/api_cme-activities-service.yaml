@@ -1,0 +1,366 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate CME Activities Service
+  description: |
+    Continuing Medical Education (CME) activity tracking API.
+    Manages user CME activities with state-specific compliance tracking.
+  version: 1.0.0
+  contact:
+    name: CredentialMate Team
+    email: support@credentialmate.com
+  x-owner: Agent 2 (Backend)
+  x-compliance:
+    - HIPAA 45 CFR 164.312(a)(2)(i) - Audit Controls
+    - SOC 2 CC7.2 - Monitoring & Detection
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /cme-activities:
+    post:
+      summary: Create CME Activity
+      description: Create a new CME activity for the authenticated user
+      operationId: createCMEActivity
+      tags: [CME Activities]
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMEActivityCreate'
+      responses:
+        '201':
+          description: CME activity created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CMEActivityResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+
+    get:
+      summary: List CME Activities
+      description: List all CME activities for the authenticated user
+      operationId: listCMEActivities
+      tags: [CME Activities]
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: state
+          in: query
+          description: Filter by state code (case-insensitive)
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+      responses:
+        '200':
+          description: List of CME activities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CMEActivityResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /cme-activities/{activity_id}:
+    get:
+      summary: Get CME Activity
+      description: Retrieve a specific CME activity by ID
+      operationId: getCMEActivity
+      tags: [CME Activities]
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: activity_id
+          in: path
+          required: true
+          description: CME activity UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: CME activity details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CMEActivityResponse'
+        '400':
+          description: Invalid UUID format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Activity belongs to another user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      summary: Update CME Activity
+      description: Update a specific CME activity
+      operationId: updateCMEActivity
+      tags: [CME Activities]
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: activity_id
+          in: path
+          required: true
+          description: CME activity UUID
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMEActivityCreate'
+      responses:
+        '200':
+          description: CME activity updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CMEActivityResponse'
+        '400':
+          description: Invalid UUID format or request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Activity belongs to another user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      summary: Delete CME Activity
+      description: Delete a CME activity permanently
+      operationId: deleteCMEActivity
+      tags: [CME Activities]
+      x-auth-required: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: activity_id
+          in: path
+          required: true
+          description: CME activity UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Activity deleted successfully
+        '400':
+          description: Invalid UUID format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Activity belongs to another user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    CMEActivityCreate:
+      type: object
+      required:
+        - title
+        - provider
+        - activity_type
+        - category
+        - credits
+        - completion_date
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: CME activity title
+        provider:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Provider or organization name
+        activity_type:
+          type: string
+          minLength: 1
+          maxLength: 50
+          description: Type of activity (e.g., Course, Conference, Self-Study)
+        category:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Activity category (e.g., Clinical, Ethics, Pain Management)
+        credits:
+          type: number
+          format: float
+          exclusiveMinimum: 0
+          description: Credit hours earned
+        completion_date:
+          type: string
+          format: date
+          description: Date activity was completed (ISO 8601)
+        state:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: Two-letter US state code
+        certificate_url:
+          type: string
+          format: uri
+          maxLength: 500
+          description: URL to certificate or proof of completion
+        notes:
+          type: string
+          description: Additional notes or comments
+        metadata:
+          type: object
+          description: Additional metadata (flexible schema)
+        state_requirement_topic_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Related state requirement topics
+
+    CMEActivityResponse:
+      allOf:
+        - $ref: '#/components/schemas/CMEActivityCreate'
+        - type: object
+          required:
+            - id
+            - user_id
+            - created_at
+            - updated_at
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Unique activity identifier
+            user_id:
+              type: string
+              format: uuid
+              description: Owner of the activity
+            created_at:
+              type: string
+              format: date-time
+              description: Activity creation timestamp
+            updated_at:
+              type: string
+              format: date-time
+              description: Last update timestamp
+            compliance_last_checked:
+              type: string
+              format: date-time
+              nullable: true
+              description: Last compliance verification timestamp
+            compliance_status:
+              type: string
+              nullable: true
+              enum:
+                - pending
+                - verified
+                - rejected
+              description: Current compliance status
+
+    ErrorResponse:
+      type: object
+      required: [error, message, timestamp]
+      properties:
+        error:
+          type: string
+          description: Error type/code
+        message:
+          type: string
+          description: Detailed error message
+        timestamp:
+          type: string
+          format: date-time
+          description: Error timestamp
+        request_id:
+          type: string
+          description: Unique request identifier for tracking
+
+  responses:
+    BadRequest:
+      description: Invalid request parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Authentication required or failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    UnprocessableEntity:
+      description: Request body validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token obtained from authentication endpoint
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable
+  change_log:
+    - version: 1.0.0
+      date: "2025-11-12"
+      changes: "Initial release with full CRUD operations"

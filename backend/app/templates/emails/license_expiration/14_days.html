@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}URGENT: License Expiring in 14 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <div class="error-box">
+        <p style="margin: 0; font-weight: 700; font-size: 16px;">🚨 URGENT: Your license expires in 14 days!</p>
+        <p style="margin: 12px 0 0 0;"><strong>{{ license_type }}</strong> in <strong>{{ state }}</strong></p>
+        <p style="margin: 8px 0 0 0;"><strong>Expiration Date:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Days Remaining:</strong> {{ days_remaining }} days</p>
+    </div>
+
+    <p><strong>Immediate action required.</strong> If your license expires, you will not be able to practice legally until it is renewed. This can impact your employment, patient care, and professional standing.</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #dc2626; margin-bottom: 12px;">Take These Steps NOW:</h3>
+    <ul>
+        <li><strong>Contact your licensing board immediately</strong> if you haven't submitted your renewal</li>
+        <li>Expedite any pending applications or payments</li>
+        <li>Request priority processing if available</li>
+        <li>Inform your employer of your renewal status</li>
+        <li>Consider suspension of practice if renewal won't complete in time</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ renewal_url|default('https://credentialmate.com/dashboard') }}" class="button" style="background-color: #dc2626;">
+        Renew Immediately
+    </a>
+</div>
+
+<div class="content-block">
+    <p style="font-size: 14px; background-color: #fef3c7; padding: 12px; border-radius: 4px;">
+        <strong>Need Help?</strong> Contact our support team at {{ support_email|default('support@credentialmate.com') }} or {{ support_phone|phone_format }} for urgent assistance.
+    </p>
+</div>
+{% endblock %}

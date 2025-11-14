@@ -1,0 +1,88 @@
+openapi: 3.0.0
+info:
+  title: CredentialMate System Service
+  description: System information and health check APIs
+  version: 1.0.0
+  x-owner: system_service
+  x-compliance:
+    - SOC 2 CC7.2
+
+servers:
+  - url: http://localhost:8000/api
+    description: Local development
+  - url: https://api.credentialmate.com/api
+    description: Production
+
+paths:
+  /system/health:
+    get:
+      summary: Health check endpoint
+      operationId: systemHealthCheck
+      description: Basic health check endpoint to verify system availability and database connectivity
+      tags: [System]
+      x-auth-required: false
+      responses:
+        '200':
+          description: System is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded, unhealthy]
+                  timestamp:
+                    type: string
+                    format: date-time
+                  database:
+                    type: string
+                    enum: [connected, disconnected]
+        '500': {$ref: '#/components/responses/InternalServerError'}
+
+  /system/info:
+    get:
+      summary: Get system information
+      operationId: getSystemInfo
+      description: Retrieve system version, environment, and runtime information
+      tags: [System]
+      x-auth-required: false
+      responses:
+        '200':
+          description: System information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version: {type: string}
+                  environment: {type: string}
+                  uptime: {type: integer}
+                  timestamp: {type: string, format: date-time}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error, message, timestamp]
+      properties:
+        error: {type: string}
+        message: {type: string}
+        timestamp: {type: string, format: date-time}
+
+  responses:
+    InternalServerError:
+      description: Server error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+
+x-governance:
+  reviewed_at: "2025-11-12"
+  next_review: "2025-12-12"
+  stability: stable
+  change_log:
+    - version: 1.1.0
+      date: "2025-11-12"
+      changes: "Added /health endpoint for system health checks (DRIFT-001 resolution)"

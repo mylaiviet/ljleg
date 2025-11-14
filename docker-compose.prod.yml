@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    image: credentialmate-backend:latest
+    container_name: credentialmate-backend-prod
+    restart: always
+    env_file:
+      - backend.env
+    ports:
+      - "8001:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - credentialmate-network
+
+  frontend:
+    image: credentialmate-frontend:latest
+    container_name: credentialmate-frontend-prod
+    restart: always
+    env_file:
+      - frontend.env
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+    networks:
+      - credentialmate-network
+
+networks:
+  credentialmate-network:
+    driver: bridge

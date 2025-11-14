@@ -1,0 +1,82 @@
+HTTP_Method,Endpoint_Path,Router_File,Handler_Function,Auth_Required,Auth_Dependency,Request_Model,Response_Model,External_Dependencies,Module_Owner,Line_Number
+POST,/api/auth/register,auth.py,register,no,None,UserRegister,UserResponse,limiter (rate limiting),auth,37
+POST,/api/auth/login,auth.py,login,no,None,UserLogin,TokenResponse,"limiter (rate limiting), AuthService",auth,82
+POST,/api/auth/refresh,auth.py,refresh_token,no,None,RefreshTokenRequest,TokenResponse,"limiter (rate limiting), AuthService",auth,149
+GET,/api/auth/me,auth.py,get_current_user,yes,get_current_user_id,None,UserDetailResponse,"AuthService, get_db",auth,187
+POST,/api/auth/logout,auth.py,logout,yes,get_current_user_id,None,"Dict[str, str]","AuthService, get_db",auth,224
+GET,/api/auth/health,auth.py,health_check,no,None,None,"Dict[str, str]",None,auth,293
+GET,/api/admin/providers,admin.py,list_providers,yes,require_admin_or_delegate,None,ProviderListResponse,"get_db, User, License, UserRole",admin,81
+GET,/api/admin/compliance/overview,admin.py,get_compliance_overview,yes,require_admin_or_delegate,None,ComplianceOverviewResponse,"get_db, License, CMEActivity",admin,167
+GET,/api/admin/providers/{provider_id}/compliance,admin.py,get_provider_compliance,yes,require_admin_or_delegate,None,Dict,"get_db, calculate_compliance_status",admin,251
+GET,/api/admin/email-templates/list,admin.py,list_email_templates,yes,require_admin_or_delegate,None,Dict,None,admin,290
+GET,/api/admin/email-templates/preview/{template_id:path},admin.py,preview_email_template,yes,require_admin_or_delegate,None,HTMLResponse,"TemplateService, Jinja2",admin,321
+GET,/api/admin/dashboard/providers,admin.py,get_dashboard_providers,yes,require_admin_or_delegate,None,Dict,"get_db, License, CMEActivity",admin,374
+GET,/api/admin/dashboard/licenses,admin.py,get_dashboard_licenses,yes,require_admin_or_delegate,None,Dict,"get_db, License",admin,453
+GET,/api/admin/dashboard/cme,admin.py,get_dashboard_cme,yes,require_admin_or_delegate,None,Dict,"get_db, CMEActivity, CMERequirement",admin,498
+GET,/api/admin/dashboard/documents,admin.py,get_dashboard_documents,yes,require_admin_or_delegate,None,Dict,"get_db, Document",admin,534
+POST,/api/upload/parse-document,upload.py,parse_document,yes,get_current_user_id,"UploadFile, Literal[license|cme_certificate]",DocumentParseResponse,"DocumentParserService, AWS Bedrock, limiter",upload,54
+POST,/api/upload/parse-document-auto,upload.py,parse_document_auto,yes,get_current_user_id,UploadFile,Dict,"DocumentParserService, AWS Bedrock, data_validator",upload,202
+GET,/api/upload/supported-formats,upload.py,get_supported_formats,no,None,None,Dict,DocumentParserService,upload,395
+POST,/api/upload/save-document,upload.py,save_document,yes,get_current_user_id,"UploadFile, str, str, float, str",DocumentResponse,"FileValidationService, S3StorageService, FileStorageService, Document, User",upload,412
+GET,/api/upload/health,upload.py,health_check,no,None,None,Dict,DocumentParserService,upload,613
+POST,/api/licenses,licenses.py,create_license,yes,get_current_user,LicenseCreate,LicenseResponse,"get_db, License, LicenseStatus",licenses,169
+GET,/api/licenses,licenses.py,list_licenses,yes,get_current_user,None,List[LicenseResponse],"get_db, License",licenses,225
+GET,/api/licenses/{license_id},licenses.py,get_license,yes,get_current_user,None,LicenseResponse,"get_db, License",licenses,252
+PUT,/api/licenses/{license_id},licenses.py,update_license,yes,get_current_user,LicenseUpdate,LicenseResponse,"get_db, License, LicenseStatus",licenses,283
+DELETE,/api/licenses/{license_id},licenses.py,delete_license,yes,get_current_user,None,None,"get_db, License",licenses,335
+POST,/api/cme-activities,cme_activities.py,create_cme_activity,yes,get_current_user,CMEActivityCreate,CMEActivityResponse,"get_db, CMEActivity",cme,44
+GET,/api/cme-activities,cme_activities.py,list_cme_activities,yes,get_current_user,None,List[CMEActivityResponse],"get_db, CMEActivity",cme,77
+GET,/api/cme-activities/{activity_id},cme_activities.py,get_cme_activity,yes,get_current_user,None,CMEActivityResponse,"get_db, CMEActivity",cme,99
+PUT,/api/cme-activities/{activity_id},cme_activities.py,update_cme_activity,yes,get_current_user,CMEActivityUpdate,CMEActivityResponse,"get_db, CMEActivity",cme,139
+DELETE,/api/cme-activities/{activity_id},cme_activities.py,delete_cme_activity,yes,get_current_user,None,None,"get_db, CMEActivity",cme,195
+GET,/api/compliance/status,compliance.py,get_compliance_status,yes,get_current_user,None,Dict,"get_db, License, CMEActivity, StateRequirementsProvider",compliance,264
+GET,/api/compliance/gap-analysis,compliance.py,get_gap_analysis,yes,get_current_user,None,Dict,"get_db, License, CMEActivity",compliance,285
+GET,/api/compliance/reports/summary,compliance.py,get_summary_report,yes,get_current_user,None,Dict,get_db,compliance,405
+GET,/api/compliance/reports/activities,compliance.py,export_activities_csv,yes,get_current_user,None,StreamingResponse,"get_db, CMEActivity",compliance,429
+GET,/api/compliance/state-requirements,compliance.py,get_all_state_requirements,yes,get_current_user,None,Dict,None,compliance,474
+GET,/api/compliance/check,compliance.py,check_compliance,yes,get_current_user,"state_code, license_type, renewal_date (query params)",ComplianceReport,"get_db, License, CMEActivity, ComplianceChecker, StateRequirementsProvider",compliance,495
+GET,/api/provider/dashboard/licenses,compliance.py,get_provider_licenses,yes,get_current_user,None,Dict,"get_db, License",compliance,610
+GET,/api/provider/dashboard/cme,compliance.py,get_provider_cme,yes,get_current_user,None,Dict,"get_db, CMEActivity, CMERequirement",compliance,654
+GET,/api/provider/dashboard/documents,compliance.py,get_provider_documents,yes,get_current_user,None,Dict,"get_db, Document",compliance,696
+GET,/api/provider/dashboard/deadlines,compliance.py,get_provider_deadlines,yes,get_current_user,None,Dict,"get_db, License",compliance,721
+GET,/api/cme-requirements/states,cme_requirements.py,list_states,yes,get_current_user_id,"None (query params: board_type, provider_type)",Dict,"get_db, StateCMEBaseRequirement",cme_requirements,44
+GET,/api/cme-requirements/states/{state_code},cme_requirements.py,get_state_requirements,yes,get_current_user_id,None,Dict,"get_db, StateCMEBaseRequirement, ContentSpecificCME, ExemptionEquivalent, SpecialPopulationRequirement",cme_requirements,79
+GET,/api/cme-requirements/content,cme_requirements.py,list_content_requirements,yes,get_current_user_id,None,Dict,"get_db, ContentSpecificCME",cme_requirements,138
+GET,/api/cme-requirements/exemptions,cme_requirements.py,list_exemptions,yes,get_current_user_id,None,Dict,"get_db, ExemptionEquivalent",cme_requirements,174
+GET,/api/cme-requirements/special,cme_requirements.py,list_special_requirements,yes,get_current_user_id,None,Dict,"get_db, SpecialPopulationRequirement",cme_requirements,210
+GET,/api/cme-requirements/boards,cme_requirements.py,list_board_contacts,yes,get_current_user_id,None,Dict,"get_db, StateBoardContact",cme_requirements,243
+GET,/api/cme-requirements/export/csv/base-requirements,cme_requirements.py,export_base_requirements_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, StateCMEBaseRequirement",cme_requirements,273
+GET,/api/cme-requirements/export/csv/content-requirements,cme_requirements.py,export_content_requirements_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, ContentSpecificCME",cme_requirements,315
+GET,/api/cme-requirements/export/csv/exemptions,cme_requirements.py,export_exemptions_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, ExemptionEquivalent",cme_requirements,357
+GET,/api/cme-requirements/export/csv/special-requirements,cme_requirements.py,export_special_requirements_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, SpecialPopulationRequirement",cme_requirements,397
+GET,/api/cme-requirements/export/csv/board-contacts,cme_requirements.py,export_board_contacts_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, StateBoardContact",cme_requirements,436
+GET,/api/cme-requirements/export/csv/complete,cme_requirements.py,export_complete_dataset_csv,yes,get_current_user_id,None,StreamingResponse,"get_db, zipfile, all CME models",cme_requirements,474
+GET,/api/cme-requirements/statistics,cme_requirements.py,get_statistics,yes,get_current_user_id,None,Dict,"get_db, all CME models",cme_requirements,556
+POST,/api/delegation/assign,delegation.py,assign_delegate,yes,require_provider,AssignDelegateRequest,DelegationResponse,"get_db, Delegation, User",delegation,79
+DELETE,/api/delegation/revoke/{delegation_id},delegation.py,revoke_delegation,yes,require_provider,None,RevokeDelegationResponse,"get_db, Delegation",delegation,147
+GET,/api/delegation/delegations,delegation.py,list_delegations,yes,require_provider,None,ListDelegationsResponse,"get_db, Delegation, User",delegation,194
+GET,/api/delegation/assigned-providers,delegation.py,get_assigned_providers,yes,get_current_user,None,AssignedProvidersResponse,"get_db, Delegation, User",delegation,235
+GET,/api/documents,documents.py,list_documents,yes,get_current_user_id,None (query params),DocumentListResponse,"get_db, Document",documents,43
+GET,/api/documents/{document_id},documents.py,get_document,yes,get_current_user_id,None,DocumentResponse,"get_db, Document",documents,149
+PATCH,/api/documents/{document_id},documents.py,update_document,yes,get_current_user_id,DocumentUpdate,DocumentResponse,"get_db, Document",documents,225
+DELETE,/api/documents/{document_id},documents.py,delete_document,yes,get_current_user_id,None,None,"get_db, Document, S3StorageService, FileStorageService",documents,326
+GET,/api/documents/{document_id}/download,documents.py,download_document,yes,get_current_user_id,None,RedirectResponse or StreamingResponse,"get_db, Document, S3StorageService, FileStorageService",documents,395
+GET,/api/documents/health,documents.py,health_check,no,None,None,Dict,FileStorageService,documents,511
+GET,/api/governance,governance.py,get_governance_data,no,None,None,"Dict[str, Any]","YAML, Markdown file I/O",governance,86
+GET,/api/governance/changes,governance.py,get_changes,no,None,None,"Dict[str, str]",Markdown file I/O,governance,110
+GET,/api/governance/risks,governance.py,get_risks,no,None,None,"Dict[str, str]",Markdown file I/O,governance,123
+GET,/api/governance/security,governance.py,get_security_checklist,no,None,None,"Dict[str, str]",Markdown file I/O,governance,136
+GET,/api/governance/ownership,governance.py,get_ownership,no,None,None,"Dict[str, Any]",YAML file I/O,governance,149
+GET,/api/governance/contracts,governance.py,get_contracts,no,None,None,"Dict[str, Any]",YAML file I/O,governance,160
+GET,/api/governance/sync-status,governance.py,get_sync_status,no,None,None,"Dict[str, Any]","subprocess, Python script execution",governance,171
+GET,/api/governance/issues,governance.py,get_issues_log,no,None,None,"Dict[str, str]",Markdown file I/O,governance,182
+GET,/api/governance/changes-log,governance.py,get_changes_log,no,None,None,"Dict[str, str]",Markdown file I/O,governance,193
+GET,/api/governance/knowledge-base,governance.py,get_knowledge_base,no,None,None,"Dict[str, str]",Markdown file I/O,governance,204
+GET,/api/governance/health,governance.py,health_check,no,None,None,Dict,None,governance,215
+GET,/api/settings/notifications,notification_settings.py,get_settings,yes,get_current_user,None,Dict,get_db,settings,28
+PUT,/api/settings/notifications,notification_settings.py,update_settings,yes,get_current_user,Dict,Dict,get_db,settings,58
+POST,/api/password-reset/request,password_reset.py,request_password_reset,no,None,PasswordResetRequest,Dict,"limiter (rate limiting), PasswordResetService",password_reset,41
+POST,/api/password-reset/verify,password_reset.py,verify_reset_token,no,None,Dict,Dict,PasswordResetService,password_reset,88
+POST,/api/password-reset/reset,password_reset.py,reset_password,no,None,PasswordResetPayload,Dict,"PasswordResetService, get_db",password_reset,117
+GET,/api/system/info,system.py,get_system_info,no,None,None,Dict,None,system,24
+GET,/api/system/health,system.py,health_check,no,None,None,Dict,get_db,system,45

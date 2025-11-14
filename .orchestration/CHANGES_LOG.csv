@@ -1,0 +1,118 @@
+Change_ID,Timestamp,Agent,Title,Modules,Status,Related,Context,Changes_Made,Files_Modified,Testing,Hash
+CHG-DEPLOY-001,2025-11-12 10:15:00,Claude Code (Session: 20251112-DEPLOY-A),Phase 1.1: Generated Fernet Encryption Key for PHI Encryption,AWS Secrets Manager / HIPAA Security,✅ COMPLETED,HIPAA-007,Generated production encryption key using Fernet for HIPAA-compliant PHI field encryption (NPI SSN). Following TDD methodology: RED→GREEN→VERIFY all tests passed.,Generated 44-character base64 Fernet key. Validated encryption/decryption for NPI and SSN test data. Key persistence through encode/decode cycles verified.,test_encryption_key_tdd.py (NEW - 130 lines),TDD: All encryption tests PASSED ✅,114d926
+CHG-DEPLOY-002,2025-11-12 10:20:00,Claude Code (Session: 20251112-DEPLOY-A),Phase 1.2: Created Production Secret in AWS Secrets Manager,AWS Secrets Manager,✅ COMPLETED,HIPAA-004 CHG-DEPLOY-001,Created comprehensive production secret 'credentialmate/production/secrets' with 5 keys: DATABASE_URL SECRET_KEY ENCRYPTION_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY. TDD methodology: RED→GREEN→VERIFY.,Created secret with tags (Application=CredentialMate Environment=Production HIPAA=true). Retrieved and validated all 5 keys match expected values.,create_production_secret_tdd.py (NEW - 120 lines),TDD: Secret creation and retrieval verified ✅. ARN: arn:aws:secretsmanager:us-east-1:051826703172:secret:credentialmate/production/secrets-fX6b6l,114d926
+CHG-DEPLOY-003,2025-11-12 10:30:00,Claude Code (Session: 20251112-DEPLOY-A),Phase 1.3: Configured EC2 IAM Role for Secrets Manager Access,AWS IAM / EC2 Security,✅ COMPLETED,CHG-DEPLOY-002,Created IAM policy 'CredentialMateSecretsManagerAccess' and attached to EC2 role 'credentialmate-ec2-role'. Grants GetSecretValue and DescribeSecret permissions for production secrets. TDD: RED→GREEN→VERIFY.,Created IAM policy with Secrets Manager read access and KMS decrypt permissions. Attached to credentialmate-ec2-role. Verified policy attachment successful.,configure_ec2_iam_role_tdd.py (NEW - 150 lines),TDD: IAM policy created and attached ✅. Policy ARN: arn:aws:iam::051826703172:policy/CredentialMateSecretsManagerAccess,114d926
+CHG-0001,2025-11-08 21:05:00 CST,Claude Code (Session: 20251108-205617),CRITICAL FIX: Register Documents Router in Main Application,Backend API Routing,✅ COMPLETED,,The documents router was created in session 20251108-145817 but was **never registered** in `backend/app/main.py`. This caused all document-related API calls to return 404 errors:,Registered the documents router in `backend/app/main.py`:,"1. `backend/app/main.py` (lines 12-23, 58)",- Backend auto-reloads with updated router registration,aeef3ee4
+CHG-0002,2025-11-08 20:56:00 CST,Claude Code (Session: 20251108-205617),✅ FIX: Simplified Document Save Flow - Redirect to Documents Page,Document Upload Flow,✅ COMPLETED,,"After verifying and saving a document, users were automatically redirected to License/CME Management pages with pre-filled creation modals. This was:",Simplified the post-save redirect logic to ALWAYS redirect to `/dashboard/documents` regardless of document type.,1. `frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx` (lines 271-285),- Frontend dev server running on port 3000,f220d696
+CHG-0003,2025-11-08 17:30:00 CST,Claude Code (Session: 20251108-145817),✅ ENHANCEMENT: Improved Controlled Substance Extraction with Category Field,"Document Parser, Frontend Validation UI",✅ COMPLETED,,,**Backend Changes** - Enhanced License Extraction Prompt:,1. `backend/app/services/document_parser.py` (lines 1045-1119),- Backend server auto-reloaded with enhanced prompt,8a83acfc
+CHG-0004,2025-11-08 16:00:00 CST,Claude Code (Session: 20251108-152623),✅ FEATURE: Document → License/CME Handoff Implementation,"Document Upload, Licenses, CME Activities",✅ COMPLETED,,,**1. Post-Save Redirect Based on Document Type** ([BatchUploadPageContent.tsx:264-304](frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx#L264-L304)):,1. `frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx` (lines 264-304),- ✅ Complete end-to-end credentialing workflow now functional,5cd7ad5a
+CHG-0005,2025-11-08 17:05:00 CST,Claude Code (Session: 20251108-145817),✅ FIX: Controlled Substance Documents Now Parse as Licenses,"Document Parser, License Extraction",✅ COMPLETED,,"User uploaded Missouri BNDD controlled substance registration certificate. Document was correctly classified as ""controlled_substance"" but was showing as ""Unknown document type"" with no extracted fields. User feedback: ""this is a certificate for missouri--so, you need to extract it as a license, name of the document is MO BNDD, licenses number (BNDD), effective and expiration date--how do we fix this""",Modified [document_parser.py:654-673](backend/app/services/document_parser.py#L654-L673) to route controlled substance and DEA documents to license extraction:,- `backend/app/services/document_parser.py` (lines 654-673),- Backend server auto-reloaded with changes,0fd8d614
+CHG-0006,2025-11-08 16:00:00 CST,Claude Code (Session: 20251108-144016),✅ FEATURE COMPLETION: Document Save Functionality + Agent Workflow Review (ISSUE-021 RESOLVED),"Document Upload, Frontend/Backend Integration, Workflow Compliance",✅ COMPLETED,"ISSUE-021 (RESOLVED), Session 20251108-145817 (reviewed)","User reported that clicking ""Mark as Reviewed"" did nothing - documents weren't saved to database or file storage. Investigation revealed that another agent (Session 20251108-145817) had implemented backend infrastructure but failed to connect the frontend save button to the backend API.",(This Session):,- `frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx` (lines 205-282),- ✅ Document save functionality now fully working,1fd2a0b3
+CHG-0007,2025-11-08 15:30:00 CST,Claude Code (Session: 20251108-152623),✅ UX IMPROVEMENT: Document Validation UI Updates,"Document Upload, Frontend UI",✅ COMPLETED,,,1.,- `frontend/components/documents/document-validation-view.tsx` (lines 476-482) - UI disclaimer,- ✅ Python syntax validated (no compilation errors),2aeb56a4
+CHG-0008,2025-11-08 16:15:00 CST,Claude Code (Session: 20251108-145817),✅ FEATURE: My Documents Page with Full Document Management System (ISSUE-021 RESOLVED),"Documents, File Storage, Frontend",✅ IMPLEMENTED,ISSUE-021 (Document Save Not Persisted - RESOLVED),,,,,8413f68f
+CHG-0009,2025-11-08 14:45:00 CST,Claude Code (Session: 20251108-144016),✅ CONFIG FIX: Mock Document Parser Was Enabled - Real Parsing Not Working (ISSUE-020),"Document Upload, Environment Configuration",✅ RESOLVED,"ISSUE-020, Document Parsing, Mock Data","User uploaded Tricia Huong Nguyen residency certificate (Resident in Medicine and Pediatrics, 1996-2000) but received mock CME data instead:",,- `backend/.env` (line 20) - Set USE_MOCK_DOCUMENT_PARSER=false,- ✅ Backend: Document parsing now uses real AWS Bedrock API instead of mock data,21e7b6df
+CHG-0010,2025-11-11 19:04:00 CST,Claude Code (Session: 20251111-185816),🚀 PLANNED: Comprehensive Schema Deployment with TDD - DEV and PROD,"Database Schema, Migrations, TDD, Compliance",📋 IN PLANNING,"ISSUE-036, ISSUE-037, SCHEMA-001 through SCHEMA-005, SECURITY-003, DEPLOY-001, DEPLOY-003","Deploying comprehensive schema enhancement from dc-schmema-20251111.md: 15 new tables for multi-state licensing, enhanced CME tracking, AI document extraction audit trail, and HIPAA/SOC2 compliant immutable audit system (keystroke_logs, change_events, audit_immutable_index). Using TDD RED-GREEN-REFACTOR workflow. Deploy once to DEV with full test coverage, export verified schema, then replicate exactly to PROD to guarantee zero schema drift.","**TDD Approach**: (1) RED - Write failing tests for FK constraints, BYTEA encryption fields, immutability constraints; (2) GREEN - Deploy 8 Alembic migrations to DEV, seed reference data, verify tests pass; (3) REFACTOR - Export verified schema with MD5 checksum, replicate to PROD, validate parity with diff and tests. **Risk Mitigation**: Single source of truth (DEV schema verified by tests), mandatory PROD backup before deployment, schema parity validation via MD5 checksums and structure comparison queries.","Created: .orchestration/SCHEMA_DEPLOYMENT_PLAN_20251111.md (comprehensive 300+ line plan); Updated: PROJECT_PLAN.csv (5 new tasks); ISSUES_LOG.csv (2 new issues); TASK_LOG.csv (5 new tasks); backend/tests/test_schema_integrity.py (planned); backend/tests/test_schema_parity.py (planned); backend/alembic/versions/20251111_*.py (8 migration files planned)","🔴 TDD RED phase: Tests to be written; 🟢 GREEN phase: DEV deployment pending; 🔵 REFACTOR phase: PROD replication pending; Estimated: 3.0 hours total",TBD
+CHG-0010,2025-11-08 14:50:00 CST,Claude Code (Session: 20251108-143511),✅ BUG FIX: Application Forms Misclassified as CME Certificates (ISSUE-019),"Document Type Detection, Document Parsing, Conversational Parser",✅ RESOLVED,"ISSUE-019, Document Classification, User Experience","Controlled substance registration **application forms** were being misclassified as ""CME certificates"" by the document type detector, causing incorrect data extraction (CME fields like title, provider, credits, completion date) instead of classifying as ""other"" and providing appropriate user notification.",,,,5d81cb72
+CHG-0011,2025-11-08 14:37:16 CST,Claude Code,✅ INTEGRATION: Week 1 Frontend-Backend Integration Testing Complete,"Backend (FastAPI), Frontend (Next.js), Database (PostgreSQL)",✅ INTEGRATION VERIFIED (98% Complete),"Week 1 MVP Development, Integration Testing","Completed Week 1 integration testing after repository reorganization. Started both backend and frontend servers, verified end-to-end communication, and tested authentication flow. Integration alignment already excellent from previous work.",,,,65c074a0
+CHG-0012,2025-11-07 03:30:00 CST,Claude Code,CI/CD: Fixed Pipeline Failures + Performance Optimizations,"backend/app/services/*, frontend/*, .github/workflows/ci.yml","✅ BACKEND FIXED, ⚠️ FRONTEND PARTIAL","CI/CD pipeline, performance optimization, AWS migration prep","User reported CI/CD pipeline failures. All three jobs (Backend Tests, Frontend Tests, Security Scan) were failing. Debugged and fixed issues to prepare for AWS migration.",,,,82d20fe8
+CHG-0013,2025-11-07 00:00:00 CST,Claude Code,UI/UX: Enhanced Upload Documents Page Visual Design,frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx,✅ COMPLETE,"User experience improvement, visual design enhancement","User requested to make the upload documents page more appealing and update the ""How it works"" section with clearer, more engaging messaging that emphasizes the AI-powered workflow.",,,,196452f9
+CHG-0014,2025-11-06 23:45:00 CST,Claude Code,UI/UX: Enhanced CME Activities Page Upload Experience,frontend/app/dashboard/cme-activities/page.tsx,✅ COMPLETE,"User experience improvement, document upload workflow",User requested improvement to the CME activities page to make the upload button more prominent and informative. The goal was to guide users to the upload page where they can either upload documents or enter data manually.,**docker-compose.yml**:,- `backend/app/services/document_parser.py` (2 changes),"- ⚠️ Code changes complete, needs testing with sample documents",68d33353
+CHG-0015,2025-11-08 01:21:56 CST,Claude Code,️ Orchestration: Complete Repository Reorganization + CSV Migration,"Orchestration, Infrastructure, Governance, Operations, Scripts",✅ COMPLETED,,,,,"CSV integrity ✅, Guardrails ✅, Sync check ✅, Frontend 125/170 passing ✅, Backend paths verified ✅.",796d966b
+CHG-0016,2025-11-08 21:40:00 CST,Claude Code (Session: 20251108-212039),FIX: Resolve Documents API Endpoint URL Resolution Issue,Frontend API Configuration,✅ COMPLETED,,"After uploading, verifying, and saving documents, the My Documents page showed ""No documents found"" with 404/401 errors in the browser console. Documents were being saved successfully to the database, but the frontend could not retrieve them.",1. Added `DOCUMENTS_API` constant to `frontend/lib/api.ts` with full base URL,1. `frontend/lib/api.ts` (lines 108-115),- ✅ My Documents page now functional,cd5d2a80
+CHG-0005,2025-11-09 00:10:00 CST,Claude Code (Session: 20251108-dashboard-build),✅ FEATURE: Complete Local Dashboard with Project Tracking,Dashboard Infrastructure,✅ COMPLETED,,Built comprehensive Streamlit-based local dashboard for project management and tracking,"Created complete dashboard system with: 1) Main app with 7 pages (Overview, Project Progress, Gantt Chart, Task Tracker, Issues Log, Chat & Notes, Sessions), 2) Modular components for each feature, 3) Automatic column mapping for existing CSV data, 4) High-contrast color coding for readability, 5) Auto-start scripts for Windows/macOS/Linux, 6) Health monitoring system, 7) Complete documentation","local_dashboard/app.py, local_dashboard/components/*.py, local_dashboard/scripts/*.ps1, local_dashboard/scripts/*.sh, local_dashboard/README.md, local_dashboard/QUICKSTART.md, local_dashboard/PROJECT_SUMMARY.md",Dashboard running on localhost:8501 with all features functional,dashboard1
+20251109-dashboard-enhancements,2025-11-09 08:50:00,Enhancement,Dashboard & Storybook,"Enhanced Streamlit dashboard with interactive Plotly visualizations (donut charts, stacked bars, funnel, treemap). Configured Storybook with a11y addon and created stories for Badge/Alert/Card components. Built comprehensive Product Roadmap view with dependency tracking, blocker detection, and critical path analysis. Added 59 real planned features to roadmap.","local_dashboard/app.py, local_dashboard/components/*, frontend/.storybook/*, frontend/components/ui/*.stories.tsx, .orchestration/PROJECT_PLAN.csv"
+2025-11-11T01:59:10.043048Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T01:59:10.131853Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T01:59:11.499869Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:11.692415Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:11.876816Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:11.968448Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T01:59:48.199712Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T01:59:48.296787Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T01:59:49.560951Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:49.723747Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:49.928860Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T01:59:50.011587Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T02:00:01.939087Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T02:00:02.042808Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T02:00:03.582095Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T02:00:03.750695Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T02:00:03.903761Z,9f7336e,"[Session: 20251110-185214] DASH-029D: Dashboard auto-regeneration with TDD
+
+Following strict TDD met","scripts/core/dashboard_regen.py, tests/dashboard-regen.test.ts",No,20251108-132432
+2025-11-11T02:00:03.980822Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T02:06:44.775467Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T02:06:44.969907Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T02:06:48.069796Z,c6fcdb0,"[Session: 20251110-185214] DASH-029E: Enhanced post-commit hook with TDD
+
+Following strict TDD metho","scripts/hooks/enhanced_post_commit.py, tests/enhanced-post-commit.test.ts",No,20251108-132432
+2025-11-11T02:06:48.266560Z,c6fcdb0,"[Session: 20251110-185214] DASH-029E: Enhanced post-commit hook with TDD
+
+Following strict TDD metho","scripts/hooks/enhanced_post_commit.py, tests/enhanced-post-commit.test.ts",No,20251108-132432
+2025-11-11T02:06:48.448330Z,c6fcdb0,"[Session: 20251110-185214] DASH-029E: Enhanced post-commit hook with TDD
+
+Following strict TDD metho","scripts/hooks/enhanced_post_commit.py, tests/enhanced-post-commit.test.ts",No,20251108-132432
+2025-11-11T02:06:48.536467Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T02:23:06.516182Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T02:23:06.680221Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T02:23:09.096298Z,e0c78ec,"[Session: 20251110-185214] DASH-029F: CSV integrity validator with TDD
+
+Following strict TDD methodo","scripts/core/csv_integrity.py, tests/csv-integrity.test.ts",No,20251108-132432
+2025-11-11T02:23:09.262958Z,e0c78ec,"[Session: 20251110-185214] DASH-029F: CSV integrity validator with TDD
+
+Following strict TDD methodo","scripts/core/csv_integrity.py, tests/csv-integrity.test.ts",No,20251108-132432
+2025-11-11T02:23:09.442419Z,e0c78ec,"[Session: 20251110-185214] DASH-029F: CSV integrity validator with TDD
+
+Following strict TDD methodo","scripts/core/csv_integrity.py, tests/csv-integrity.test.ts",No,20251108-132432
+2025-11-11T02:23:09.537217Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T02:59:14.531646Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T02:59:14.692409Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T02:59:16.507499Z,196bdd9,"[Session: 20251110-185214] Mark DASH-029G as completed - AUTOMATION_LOG functional
+
+AUTOMATION_LOG.c",.orchestration/PROJECT_PLAN.csv,Yes,20251108-132432
+2025-11-11T02:59:16.653877Z,196bdd9,"[Session: 20251110-185214] Mark DASH-029G as completed - AUTOMATION_LOG functional
+
+AUTOMATION_LOG.c",.orchestration/PROJECT_PLAN.csv,Yes,20251108-132432
+2025-11-11T02:59:16.799820Z,196bdd9,"[Session: 20251110-185214] Mark DASH-029G as completed - AUTOMATION_LOG functional
+
+AUTOMATION_LOG.c",.orchestration/PROJECT_PLAN.csv,Yes,20251108-132432
+2025-11-11T02:59:16.867210Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T03:03:27.689067Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T03:03:27.892771Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T03:03:30.655100Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T03:15:29.980310Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T03:15:30.142389Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T03:15:32.550602Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+2025-11-11T03:21:15.828499Z,abc1234,Test commit message,"file1.py, file2.py",No,20251108-132432
+2025-11-11T03:21:15.995174Z,def5678,Another commit,,No,20251108-132432
+2025-11-11T03:21:17.970362Z,508d19c,"ðŸ“‹ Merge Readiness Report: Dashboard Enhancement Initiative
+
+## Branch Ready for Production Merge
+",MERGE_READINESS_REPORT.md,No,20251108-132432
+2025-11-11T03:21:18.112803Z,508d19c,"ðŸ“‹ Merge Readiness Report: Dashboard Enhancement Initiative
+
+## Branch Ready for Production Merge
+",MERGE_READINESS_REPORT.md,No,20251108-132432
+2025-11-11T03:21:18.266067Z,508d19c,"ðŸ“‹ Merge Readiness Report: Dashboard Enhancement Initiative
+
+## Branch Ready for Production Merge
+",MERGE_READINESS_REPORT.md,No,20251108-132432
+2025-11-11T03:21:18.338129Z,test123,Test,.orchestration/SESSIONS.csv,Yes,20251108-132432
+CHANGE-113,2025-11-11T07:15:00Z,Claude Code,API Configuration Centralization (ADR-006),Frontend API Configuration,Complete,ADR-006,"Eliminated 5 issues: duplicate API_BASE_URL definitions, hardcoded localhost fallbacks, missing SAVE_DOCUMENT endpoint, wrong health check endpoint, no test coverage","Centralized all endpoints in frontend/lib/api.ts, removed inline API_BASE_URL from 3 components, fixed health check endpoint, created 15-test suite, added ADR-006 documentation","frontend/lib/api.ts, frontend/hooks/use-notification-settings.ts, frontend/hooks/use-document-upload.ts, frontend/app/dashboard/documents/upload/BatchUploadPageContent.tsx, docker-compose.prod.yml, tests/api-configuration.test.ts, docs/adr/006-centralized-api-configuration.md","15 test cases - all passing. Risk reduction: HIGH -> LOW. 4 commits session-tracked.",20251110-235811
+CHANGE-114,2025-11-11T14:20:00Z,Claude Code (DevOps),Production Registration Fix - ISSUE-033 Resolution,Frontend Build Configuration & Backend CORS,Complete,ISSUE-033,"Production users unable to register due to three compounding issues: (1) Mixed content error - HTTPS frontend calling HTTP backend blocked by browser security, (2) Double API path - frontend lib/api.ts already appends /api to base URL, (3) Incorrect understanding of production architecture - Nginx reverse proxy with Let's Encrypt SSL already configured","Fixed through 3 deployment iterations: (1) Updated backend CORS_ORIGINS to allow production domains and localhost (for Nginx internal forwarding), (2) Rebuilt frontend Docker image with NEXT_PUBLIC_API_URL=https://www.credentialmate.com (no /api suffix), (3) Leveraged existing Nginx SSL reverse proxy configuration (port 443 → frontend:3001 and /api → backend:8001), (4) Documented correct SSH key usage (credentialmate-prod-key-2025.pem), (5) Added 6 KB entries (KB-053 through KB-058) for future reference","frontend/Dockerfile.prod (rebuild with correct HTTPS API URL), /opt/credentialmate/backend.env (EC2 - CORS_ORIGINS updated), AWS_SSH_KEY_MANAGEMENT.md (new), PRODUCTION_FIX_REGISTRATION_20251111.md (new - detailed timeline), PRODUCTION_FIX_FINAL_20251111.md (new - architecture summary), .orchestration/ISSUES_LOG.csv (ISSUE-033), .orchestration/KNOWLEDGE_BASE.csv (KB-053 to KB-058), .orchestration/TASK_LOG.csv (ISSUE-033 entry)","Production verification: curl test confirmed API accessible via HTTPS, frontend/backend containers running, Nginx SSL valid. User confirmed registration working. Total deployment time: ~50 minutes across 3 iterations. Disk space management required (EC2 95% full, pruned to 86%).",20251111-082456

@@ -1,0 +1,54 @@
+# CredentialMate Code Owners
+# These owners will be requested for review when someone opens a pull request.
+#
+# More info: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# =========================================
+# Backend (Claude Code territory)
+# =========================================
+/backend/**                    @mylai
+/infrastructure/**             @mylai
+/modules/*/backend/**          @mylai
+
+# =========================================
+# Frontend (Cursor AI territory)
+# =========================================
+/frontend/**                   @mylai
+/modules/*/frontend/**         @mylai
+
+# =========================================
+# Governance & Orchestration
+# =========================================
+/.orchestration/**             @mylai
+/.ai/**                        @mylai
+/.claude/**                    @mylai
+/.cursor/**                    @mylai
+/docs/**                       @mylai
+
+# =========================================
+# Root configuration files
+# =========================================
+/.github/**                    @mylai
+/docker-compose.yml            @mylai
+/README.md                     @mylai
+/.gitignore                    @mylai
+/.env.example                  @mylai
+
+# =========================================
+# Security-critical files (require explicit review)
+# =========================================
+/backend/app/core/security.py  @mylai
+/backend/app/core/config.py    @mylai
+/backend/app/database.py       @mylai
+
+# =========================================
+# Scripts and utilities
+# =========================================
+/scripts/**                    @mylai
+/seed_data/**                  @mylai
+
+# =========================================
+# Testing infrastructure
+# =========================================
+/test_integration.sh           @mylai
+/.github/workflows/**          @mylai

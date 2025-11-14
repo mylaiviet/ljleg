@@ -1,0 +1,395 @@
+# AWS Lambda Configuration: Daily Governance Audit
+# Phase 4 - GovernanceGuardian
+# Compliance: HIPAA 45 CFR 164.312(b), SOC 2 CC6.6
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CredentialMate Daily Governance Audit Lambda Function'
+
+Parameters:
+  Environment:
+    Type: String
+    Default: production
+    AllowedValues:
+      - development
+      - staging
+      - production
+    Description: Deployment environment
+
+  DatabaseSecretArn:
+    Type: String
+    Description: ARN of the database credentials secret in Secrets Manager
+
+  PrometheusEndpoint:
+    Type: String
+    Description: Prometheus Pushgateway URL
+
+  GrafanaEndpoint:
+    Type: String
+    Description: Grafana URL
+
+  GrafanaApiKeySecretArn:
+    Type: String
+    Description: ARN of the Grafana API key secret
+
+  GitHubTokenSecretArn:
+    Type: String
+    Description: ARN of the GitHub token secret
+
+Resources:
+  # IAM Role for Lambda Function
+  GovernanceAuditLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: CredentialMateGovernanceAuditLambdaRole
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      Policies:
+        - PolicyName: GovernanceAuditPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Secrets Manager Access
+              - Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                  - secretsmanager:DescribeSecret
+                Resource:
+                  - !Sub 'arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:credentialmate/*'
+                  - !Ref DatabaseSecretArn
+                  - !Ref GrafanaApiKeySecretArn
+                  - !Ref GitHubTokenSecretArn
+
+              # SES Email Sending
+              - Effect: Allow
+                Action:
+                  - ses:SendEmail
+                  - ses:SendRawEmail
+                Resource: '*'
+
+              # CloudWatch Logs
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource:
+                  - !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/credentialmate-daily-governance-audit:*'
+
+              # VPC Network Interface Management
+              - Effect: Allow
+                Action:
+                  - ec2:CreateNetworkInterface
+                  - ec2:DescribeNetworkInterfaces
+                  - ec2:DeleteNetworkInterface
+                  - ec2:AssignPrivateIpAddresses
+                  - ec2:UnassignPrivateIpAddresses
+                Resource: '*'
+
+              # S3 Access (for governance CSVs)
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:ListBucket
+                Resource:
+                  - !Sub 'arn:aws:s3:::credentialmate-governance-${Environment}/*'
+                  - !Sub 'arn:aws:s3:::credentialmate-governance-${Environment}'
+
+  # Lambda Function
+  GovernanceAuditLambdaFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: credentialmate-daily-governance-audit
+      Description: Daily automated governance validation for API compliance (HIPAA/SOC2)
+      Runtime: python3.11
+      Handler: lambda_daily_governance_audit.lambda_handler
+      Role: !GetAtt GovernanceAuditLambdaRole.Arn
+      Timeout: 300  # 5 minutes
+      MemorySize: 512  # MB
+      ReservedConcurrentExecutions: 1  # Only one audit at a time
+
+      Environment:
+        Variables:
+          DATABASE_URL: !Sub '{{resolve:secretsmanager:${DatabaseSecretArn}:SecretString:url}}'
+          PROMETHEUS_PUSHGATEWAY_URL: !Ref PrometheusEndpoint
+          PROMETHEUS_URL: !Sub '${PrometheusEndpoint}/prometheus'
+          BACKEND_URL: !Sub 'https://api.credentialmate.com'
+          GRAFANA_URL: !Ref GrafanaEndpoint
+          GRAFANA_API_KEY: !Sub '{{resolve:secretsmanager:${GrafanaApiKeySecretArn}:SecretString:api_key}}'
+          GITHUB_TOKEN: !Sub '{{resolve:secretsmanager:${GitHubTokenSecretArn}:SecretString:token}}'
+          SES_FROM_EMAIL: governance@credentialmate.com
+          SES_ALERT_EMAIL: compliance-team@credentialmate.com
+          GOVERNANCE_THRESHOLD_FAILURES: '0'  # Alert on ANY failure
+          ENVIRONMENT: !Ref Environment
+
+      VpcConfig:
+        SecurityGroupIds:
+          - !Ref GovernanceAuditSecurityGroup
+        SubnetIds:
+          - !Ref PrivateSubnetA
+          - !Ref PrivateSubnetB
+
+      Code:
+        S3Bucket: !Sub 'credentialmate-lambda-code-${Environment}'
+        S3Key: lambda_daily_governance_audit.zip
+
+      Layers:
+        - !Ref PythonDependenciesLayer
+
+      Tags:
+        - Key: Application
+          Value: CredentialMate
+        - Key: Component
+          Value: GovernanceAudit
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Compliance
+          Value: HIPAA-SOC2
+        - Key: ManagedBy
+          Value: CloudFormation
+
+  # Lambda Layer for Dependencies
+  PythonDependenciesLayer:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      LayerName: credentialmate-governance-audit-dependencies
+      Description: Python dependencies for governance audit (boto3, psycopg2, pyyaml, requests, prometheus_client)
+      Content:
+        S3Bucket: !Sub 'credentialmate-lambda-layers-${Environment}'
+        S3Key: python-dependencies.zip
+      CompatibleRuntimes:
+        - python3.11
+
+  # CloudWatch Event Rule (Cron Schedule)
+  DailyScheduleRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: credentialmate-daily-governance-audit-schedule
+      Description: Trigger daily governance audit at 6 AM UTC
+      ScheduleExpression: 'cron(0 6 * * ? *)'  # 6 AM UTC daily
+      State: ENABLED
+      Targets:
+        - Arn: !GetAtt GovernanceAuditLambdaFunction.Arn
+          Id: GovernanceAuditTarget
+
+  # Permission for EventBridge to invoke Lambda
+  LambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref GovernanceAuditLambdaFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt DailyScheduleRule.Arn
+
+  # Security Group for Lambda
+  GovernanceAuditSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: credentialmate-governance-audit-sg
+      GroupDescription: Security group for governance audit Lambda function
+      VpcId: !Ref VPC
+      SecurityGroupEgress:
+        # Allow HTTPS to AWS services (Secrets Manager, SES, S3)
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS to AWS services
+
+        # Allow PostgreSQL to RDS
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          DestinationSecurityGroupId: !Ref DatabaseSecurityGroup
+          Description: PostgreSQL to RDS
+
+        # Allow Prometheus Pushgateway
+        - IpProtocol: tcp
+          FromPort: 9091
+          ToPort: 9091
+          CidrIp: 10.0.0.0/16  # VPC CIDR
+          Description: Prometheus Pushgateway
+
+        # Allow Grafana API
+        - IpProtocol: tcp
+          FromPort: 3000
+          ToPort: 3000
+          CidrIp: 10.0.0.0/16  # VPC CIDR
+          Description: Grafana API
+      Tags:
+        - Key: Name
+          Value: credentialmate-governance-audit-sg
+        - Key: Application
+          Value: CredentialMate
+        - Key: Environment
+          Value: !Ref Environment
+
+  # CloudWatch Log Group
+  GovernanceAuditLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/credentialmate-daily-governance-audit
+      RetentionInDays: 2190  # 6 years (HIPAA requirement)
+
+  # CloudWatch Alarms
+  GovernanceAuditErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: credentialmate-governance-audit-errors
+      AlarmDescription: Alert when governance audit Lambda errors occur
+      MetricName: Errors
+      Namespace: AWS/Lambda
+      Statistic: Sum
+      Period: 300  # 5 minutes
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GovernanceAuditLambdaFunction
+      AlarmActions:
+        - !Ref SNSTopicGovernanceAlerts
+
+  GovernanceAuditDurationAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: credentialmate-governance-audit-duration
+      AlarmDescription: Alert when governance audit takes too long (>4 minutes)
+      MetricName: Duration
+      Namespace: AWS/Lambda
+      Statistic: Average
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 240000  # 4 minutes in milliseconds
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GovernanceAuditLambdaFunction
+      AlarmActions:
+        - !Ref SNSTopicGovernanceAlerts
+
+  # SNS Topic for Governance Alerts
+  SNSTopicGovernanceAlerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: credentialmate-governance-alerts
+      DisplayName: CredentialMate Governance Alerts
+      Subscription:
+        - Endpoint: compliance-team@credentialmate.com
+          Protocol: email
+
+  # VPC and Subnets (referenced - should already exist)
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      Tags:
+        - Key: Name
+          Value: credentialmate-vpc
+
+  PrivateSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.0.3.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      Tags:
+        - Key: Name
+          Value: credentialmate-private-subnet-a
+
+  PrivateSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.0.4.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+      Tags:
+        - Key: Name
+          Value: credentialmate-private-subnet-b
+
+  DatabaseSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: credentialmate-database-sg
+      GroupDescription: Security group for RDS PostgreSQL
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref GovernanceAuditSecurityGroup
+          Description: PostgreSQL from Lambda
+      Tags:
+        - Key: Name
+          Value: credentialmate-database-sg
+
+Outputs:
+  LambdaFunctionArn:
+    Description: ARN of the governance audit Lambda function
+    Value: !GetAtt GovernanceAuditLambdaFunction.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-LambdaFunctionArn'
+
+  LambdaFunctionName:
+    Description: Name of the governance audit Lambda function
+    Value: !Ref GovernanceAuditLambdaFunction
+    Export:
+      Name: !Sub '${AWS::StackName}-LambdaFunctionName'
+
+  CloudWatchLogGroup:
+    Description: CloudWatch Log Group for Lambda function
+    Value: !Ref GovernanceAuditLogGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-LogGroup'
+
+  ScheduleRuleArn:
+    Description: ARN of the daily schedule rule
+    Value: !GetAtt DailyScheduleRule.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ScheduleRuleArn'
+
+  SNSTopicArn:
+    Description: ARN of the governance alerts SNS topic
+    Value: !Ref SNSTopicGovernanceAlerts
+    Export:
+      Name: !Sub '${AWS::StackName}-SNSTopicArn'
+
+# Deployment Instructions:
+# 1. Package Lambda code:
+#    cd scripts
+#    zip -r lambda_daily_governance_audit.zip lambda_daily_governance_audit.py
+#    aws s3 cp lambda_daily_governance_audit.zip s3://credentialmate-lambda-code-production/
+#
+# 2. Create Python dependencies layer:
+#    mkdir -p python/lib/python3.11/site-packages
+#    pip install boto3 psycopg2-binary pyyaml requests prometheus_client -t python/lib/python3.11/site-packages
+#    zip -r python-dependencies.zip python
+#    aws s3 cp python-dependencies.zip s3://credentialmate-lambda-layers-production/
+#
+# 3. Deploy CloudFormation stack:
+#    aws cloudformation create-stack \
+#      --stack-name credentialmate-governance-audit \
+#      --template-body file://lambda_governance_audit_config.yaml \
+#      --parameters \
+#        ParameterKey=Environment,ParameterValue=production \
+#        ParameterKey=DatabaseSecretArn,ParameterValue=arn:aws:secretsmanager:... \
+#        ParameterKey=PrometheusEndpoint,ParameterValue=http://prometheus:9091 \
+#        ParameterKey=GrafanaEndpoint,ParameterValue=http://grafana:3000 \
+#        ParameterKey=GrafanaApiKeySecretArn,ParameterValue=arn:aws:secretsmanager:... \
+#        ParameterKey=GitHubTokenSecretArn,ParameterValue=arn:aws:secretsmanager:... \
+#      --capabilities CAPABILITY_NAMED_IAM
+#
+# 4. Test Lambda function:
+#    aws lambda invoke \
+#      --function-name credentialmate-daily-governance-audit \
+#      --payload '{}' \
+#      response.json
+#    cat response.json

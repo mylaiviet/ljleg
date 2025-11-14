@@ -1,0 +1,169 @@
+{
+  "total": 14,
+  "correct": 12,
+  "incorrect": 2,
+  "errors": 0,
+  "details": [
+    {
+      "filename": "_FL CME Broker Instructions.pdf",
+      "expected": "other",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "correct": false,
+      "reasoning": "This document appears to be a Florida medical license certificate based on the header 'Medical Doctor #139142', the presence of the Florida state seal, and the requirement for continuing medical education (CME) at the time of renewal.",
+      "processing_time": 6.96504807472229
+    },
+    {
+      "filename": "_NE-Physician-CE-2024-Nebraska-Medical-Licensure-Program-37318187-certificate.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Certificate of Completion issued by InforMed, an ACCME-accredited provider of continuing medical education. It clearly states that the recipient, michael hilliard, has successfully completed the enduring material: '2024 Nebraska Medical Licensure Program and is awarded 8 AMA PRA Category 1 Credits\u2122 consisting of: Substance Use Disorders: A DEA Requirement (Mandatory) - 8 AMA PRA Category 1 Credits\u2122'. This explicit reference to AMA PRA Category 1 Credits meets the criteria for a CME certificate.",
+      "processing_time": 4.801884889602661
+    },
+    {
+      "filename": "25 CMEs July 2023.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. The key features that indicate this are the explicit mention of '25.0 AMA PRA Category 1 Credit(s)TM' and the UpToDate branding/logo, which are hallmarks of a CME certificate.",
+      "processing_time": 3.515101909637451
+    },
+    {
+      "filename": "certificate-1157731502 (1).pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. It explicitly states that the participant, Michael Hilliard, has earned 10.0 AMA PRA Category 1 Credits\u2122 during the specified time period, which is the key requirement for classifying a document as a CME certificate.",
+      "processing_time": 3.910996913909912
+    },
+    {
+      "filename": "certificate-1157737702.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. It explicitly states that the participant, Michael Hilliard, has completed the 'Internet point-of-care activity titled UpToDate' and is awarded 10.0 AMA PRA Category 1 Credit(s), which meets the strict criteria for a CME certificate.",
+      "processing_time": 3.504060745239258
+    },
+    {
+      "filename": "CME 25hrs June 2025.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer for the 'UpToDate' program. The key visual cues that lead to this classification are the 'UpToDate' branding, the explicit mention of '25.0 AMA PRA Category 1 Credit(s)\u2122', and the signature of a Wolters Kluwer executive, indicating this is a valid CME certificate.",
+      "processing_time": 3.3295488357543945
+    },
+    {
+      "filename": "FL - Presscribing contolled substances CME 2023.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Certificate of Completion for a 2-hour FOMA - Prescribing Controlled Substances course, which indicates it is a continuing medical education (CME) certificate. The key visual features supporting this classification include the header 'FLORIDA OSTEOPATHIC MEDICAL ASSOCIATION', the text 'FOMA - Prescribing Controlled Substances - 2 Hour Course', and the explicit mention of 'FOR SUCCESSFULLY COMPLETING' which is indicative of a CME certificate.",
+      "processing_time": 4.600714206695557
+    },
+    {
+      "filename": "Implicit bias CMW.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Certificate of Completion for a continuing medical education (CME) activity titled 'Recognizing & Responding to Implicit Bias (CME/CEU/CCM/CDE)'. It clearly states that the activity is 'jointly accredited' and provides 1.0 AMA PRA Category 1 Credit\u2122, meeting the key criteria for a CME certificate.",
+      "processing_time": 4.760132551193237
+    },
+    {
+      "filename": "PA Child abuse CME 2022.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Certificate of Completion that certifies the recipient has participated in the required continuing education course on Child Abuse Identification and Reporting in Pennsylvania. It explicitly states the course is approved for 3 AMA PRA Category 1 Credits, which meets the criteria for a continuing medical education (CME) certificate.",
+      "processing_time": 5.11017370223999
+    },
+    {
+      "filename": "PA Requirements_Certificate_No_369708.pdf",
+      "expected": "cme",
+      "predicted": "state_license",
+      "confidence": 0.95,
+      "correct": false,
+      "reasoning": "This document appears to be a Pennsylvania Mandated Reporter Training certificate issued by CEUFast, Inc. and approved by the Pennsylvania Department of Human Services and Pennsylvania Department of State. It has all the key features of a state medical license certificate, including the state name (Pennsylvania), the issuing authority (Pennsylvania Mandated Reporter Training), and a license number (369708).",
+      "processing_time": 7.385925531387329
+    },
+    {
+      "filename": "polaris-ht101-certificate-template.png",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Certificate of Completion for Polaris's Human Trafficking 101 Training, which indicates it is a continuing medical education (CME) certificate. The key features that support this classification are the explicit mention of 'Polaris's Human Trafficking 101 Training' and the presence of the 'Certificate of Completion' header, which are typical for CME certificates.",
+      "processing_time": 3.5547850131988525
+    },
+    {
+      "filename": "UTD 10 CMEs hilliard.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. The key features that led to this classification are the explicit mention of 'AMA PRA Category 1 Credit(s)\u2122' and the completion dates of May 24, 2022 to May 24, 2022, indicating this is a CME certificate.",
+      "processing_time": 3.567439556121826
+    },
+    {
+      "filename": "UTD 25 CMEs #2 Hilliard.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. It clearly states that the recipient, Michael Hilliard, has participated in the UpToDate internet point-of-care activity and has been awarded 25.0 AMA PRA Category 1 Credit(s)\u2122, which is the explicit designation required to classify this as a CME certificate.",
+      "processing_time": 4.057110548019409
+    },
+    {
+      "filename": "UTD 25 CMEs Hilliard.pdf",
+      "expected": "cme",
+      "predicted": "cme",
+      "confidence": 0.95,
+      "correct": true,
+      "reasoning": "This document is a Continuing Medical Education (CME) certificate issued by Wolters Kluwer's UpToDate program. It explicitly states that the participant, Michael Hilliard, has completed the required UpToDate activity and is awarded 25.0 AMA PRA Category 1 Credits, which meets the criteria for classification as a CME certificate.",
+      "processing_time": 3.894879102706909
+    }
+  ],
+  "confusion_matrix": {
+    "other": {
+      "state_license": 1
+    },
+    "cme": {
+      "cme": 12,
+      "state_license": 1
+    }
+  },
+  "by_type": {
+    "other": {
+      "correct": 0,
+      "total": 1
+    },
+    "cme": {
+      "correct": 12,
+      "total": 13
+    }
+  },
+  "processing_times": [
+    6.96504807472229,
+    4.801884889602661,
+    3.515101909637451,
+    3.910996913909912,
+    3.504060745239258,
+    3.3295488357543945,
+    4.600714206695557,
+    4.760132551193237,
+    5.11017370223999,
+    7.385925531387329,
+    3.5547850131988525,
+    3.567439556121826,
+    4.057110548019409,
+    3.894879102706909
+  ]
+}

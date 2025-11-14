@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}CME Requirement Reminder - 60 Days{% endblock %}
+
+{% block content %}
+<p class="greeting">Hi {{ first_name }},</p>
+
+<div class="content-block">
+    <p>You have <strong>60 days</strong> remaining to complete your CME requirements for your <strong>{{ license_type }}</strong>.</p>
+
+    <div class="warning-box">
+        <p style="margin: 0;"><strong>CME Deadline:</strong> {{ expiration_date|date_format('%B %d, %Y') }}</p>
+        <p style="margin: 8px 0 0 0;"><strong>Hours Needed:</strong> {{ cme_hours_required - cme_hours_completed }} of {{ cme_hours_required }}</p>
+    </div>
+
+    <p>Now is the time to actively work on completing your remaining credits. Don't leave it until the last minute!</p>
+</div>
+
+<div class="content-block">
+    <h3 style="color: #1f2937; margin-bottom: 12px;">Priority Actions:</h3>
+    <ul>
+        <li>Enroll in courses to complete {{ cme_hours_required - cme_hours_completed }} remaining hours</li>
+        <li>Set weekly goals for course completion</li>
+        <li>Ensure courses are approved by your licensing board</li>
+        <li>Keep certificates organized and upload to CredentialMate</li>
+    </ul>
+</div>
+
+<div class="button-container">
+    <a href="{{ cme_tracker_url|default('https://credentialmate.com/cme') }}" class="button">
+        Complete CME Requirements
+    </a>
+</div>
+{% endblock %}
